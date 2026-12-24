@@ -788,6 +788,7 @@
   body.watchchat #syncCard .chat-head .label .em { width:26px; height:26px; }
   body.watchchat #log { height:30vh; min-height:150px; }
   body.watchchat #status { display:none; }
+  .wl-item button.del { background:transparent; color:var(--mute); width:32px; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -2157,7 +2158,10 @@
       const sm = document.createElement('small'); sm.textContent = hostOf(r.src) + ' · ' + ago(r.at); t.appendChild(sm);
       const go = document.createElement('button'); go.className = 'go'; go.textContent = '▶'; go.title = 'Dobara chalayein';
       go.onclick = () => openVideo(r.kind, r.src, null, true);
-      row.append(t, go); box.appendChild(row);
+      const del = document.createElement('button'); del.className = 'del'; del.title = 'History se hatayein';
+      del.innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      del.onclick = () => { recent = recent.filter(x => x !== r); store.setItem('recent', JSON.stringify(recent)); recentRender(); toast('History se hata diya'); };
+      row.append(t, go, del); box.appendChild(row);
     });
   }
   $('recentClr').onclick = () => { recent = []; store.removeItem('recent'); recentRender(); };
