@@ -849,6 +849,20 @@
   .rs-row { display:flex; gap:8px; } .rs-row input { flex:1; min-width:0; } .rs-row button { padding:0 14px; white-space:nowrap; } .rs-row .btn-main { flex:1; padding:11px; }
   .rs-note { color:var(--mute); font-size:11.5px; text-align:center; }
   body.dark .room-chip { background:#33375a; color:#c3c6ff; } body.dark .room-sheet { background:#23263a; } body.dark .rs-item { background:#2c2f45; } body.dark .rs-item.on { background:#33375a; }
+  /* phone video (native player sits over .nv-box) */
+  .nv-box { width:100%; aspect-ratio:16/9; max-height:62vh; background:#000; display:grid; place-items:center; border-radius:inherit; }
+  .nv-wait { color:#fff; opacity:.8; font-size:14px; }
+  /* see-through window onto the native player behind the page */
+  html:has(body.nvon), body.nvon { background:transparent !important; }
+  body.nvon #stage { background:transparent !important; box-shadow:none !important; }
+  body.nvon .nv-box { background:transparent; }
+  body.nvon .nv-box .nv-wait { background:#000; width:100%; height:100%; display:grid; place-items:center; }
+  .nv-bar { display:flex; align-items:center; gap:10px; margin-top:8px; padding:8px 10px; background:#f6f7fc; border-radius:14px; }
+  .nv-bar button { width:38px; height:38px; padding:0; border-radius:12px; background:var(--p); color:#fff; border:0; font-size:16px; flex:none; }
+  .nv-bar .nv-full { background:#fff; color:var(--p); }
+  .nv-bar .nv-seek { flex:1; min-width:0; accent-color:var(--p); }
+  .nv-bar .nv-time { font-size:12px; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  body.dark .nv-bar { background:#262940; } body.dark .nv-bar .nv-full { background:#33375a; color:#c3c6ff; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1116,7 +1130,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">Saath Dekho · v6 · 24 Dec</p>
+    <p class="appver" id="appVer">Saath Dekho · v7 · 24 Dec</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1461,7 +1475,8 @@
     $('reactCard').classList.remove('hide');
     $('stage').innerHTML = '';
     webAnnounce = !!announce;
-    player = kind === 'yt' ? makeYouTube(src) : kind === 'web' ? makeWeb(src) : makeHtml5(src);
+    player = kind === 'yt' ? makeYouTube(src) : kind === 'web' ? makeWeb(src)
+      : kind === 'file' && String(src).startsWith('native:') ? makeNative(name) : makeHtml5(src);
     if (typeof recentAdd === 'function') recentAdd(kind, src);
     if (announce) {
       pending = null;
@@ -1520,6 +1535,66 @@
     });
     return hlsJs;
   }
+
+  // ---------- 📱 Phone video in Android's own player, laid over the player box ----------
+  let nvP = null;
+  function makeNative(name) {
+    const box = document.createElement('div'); box.className = 'nv-box';
+    box.innerHTML = '<div class="nv-wait">Video khul rahi hai…</div>';
+    $('stage').appendChild(box);
+    const bar = document.createElement('div'); bar.className = 'nv-bar'; bar.id = 'nvBar';
+    bar.innerHTML = '<button type="button" class="nv-pp">▶</button><input type="range" class="nv-seek" min="0" max="1000" value="0"><span class="nv-time">0:00</span><button type="button" class="nv-full" title="Poori screen">⛶</button>';
+    $('stage').after(bar);
+    let pos = 0, playing = false, dur = 0, dragging = false;
+    const pp = bar.querySelector('.nv-pp'), sk = bar.querySelector('.nv-seek'), tm = bar.querySelector('.nv-time');
+    const paint = () => { pp.textContent = playing ? '⏸' : '▶'; if (!dragging && dur) sk.value = Math.round(pos / dur * 1000); tm.textContent = fmt(pos) + ' / ' + fmt(dur); };
+    const poll = setInterval(() => {
+      try { const s = String(Android.nvState()).split(','); pos = +s[0] || 0; playing = s[1] === '1'; dur = +s[2] || dur; } catch (e) {}
+      paint();
+    }, 400);
+    const p = {
+      ready: false,
+      time: () => pos, playing: () => playing,
+      play: () => { Android.nvPlay(); playing = true; paint(); },
+      pause: () => { Android.nvPause(); playing = false; paint(); },
+      seek: s => { Android.nvSeek(s); pos = s; paint(); },
+      apply: (s, pl) => { if (Math.abs(pos - s) > 1) p.seek(s); pl ? p.play() : p.pause(); },
+      destroy: () => { clearInterval(poll); nvP = null; bar.remove(); document.body.classList.remove('nvon'); try { Android.nvClose(); } catch (e) {} },
+      onEvent: e => {
+        switch (e.t) {
+          case 'nv-ready':
+            p.ready = true; dur = +e.dur || 0;
+            if (e.w > 0 && e.h > 0) box.style.aspectRatio = e.w + ' / ' + e.h;
+            box.innerHTML = ''; onReady(); setTimeout(nvDockNow, 60); paint();
+            break;
+          case 'nv-tap': playing = !!e.playing; pos = +e.pos || pos; send({ t: playing ? 'play' : 'pause', pos }); paint(); break;
+          case 'nv-end': playing = false; paint(); break;
+          case 'nv-unfull': nvDockNow(); break;
+          case 'nv-error': box.innerHTML = '<div class="nv-wait">Ye video nahi chal saki 😕</div>'; status('Video nahi chal saki (' + (e.why || '') + ')'); break;
+        }
+      }
+    };
+    pp.onclick = () => { if (!p.ready) return; playing ? p.pause() : p.play(); send({ t: playing ? 'play' : 'pause', pos }); };
+    sk.oninput = () => { dragging = true; if (dur) tm.textContent = fmt(sk.value / 1000 * dur) + ' / ' + fmt(dur); };
+    sk.onchange = () => { dragging = false; if (!p.ready || !dur) return; const s = sk.value / 1000 * dur; p.seek(s); send({ t: 'seek', pos: s, playing }); };
+    bar.querySelector('.nv-full').onclick = () => Android.nvFull(true);
+    nvP = p;
+    document.body.classList.add('nvon');
+    Android.nvOpen();
+    setTimeout(() => $('stageWrap').scrollIntoView({ block: 'start', behavior: 'smooth' }), 300);
+    return p;
+  }
+  function nvDockNow() {
+    if (!nvP || !window.Android) return;
+    const r = $('stage').getBoundingClientRect(), head = document.querySelector('header').getBoundingClientRect().bottom;
+    // The player sits behind the page and shows through the see-through box, so it can follow the box anywhere.
+    if ($('stageWrap').classList.contains('hide') || r.width < 20 || r.bottom < 0 || r.top > innerHeight) { Android.nvHide(); return; }
+    Android.nvDock(r.left, r.top, r.width, r.height);
+  }
+  window.onNativeEvent = e => { if (nvP && e && typeof e.t === 'string') nvP.onEvent(e); };
+  addEventListener('scroll', () => requestAnimationFrame(nvDockNow), { passive: true });
+  addEventListener('resize', nvDockNow);
+  setInterval(nvDockNow, 600);
 
   // Any other website (Facebook, Instagram, Dailymotion, movie sites…): opened in the in-app browser,
   // where inject.js finds the page's video and reports to onPageEvent below.
@@ -1582,7 +1657,7 @@
       scrollBy(0, r.top - head - 8); return setTimeout(() => dockNow(true), 120);
     }
     docked = true; pageIsFull = false;
-    if ($('stageWrap').classList.contains('hide') || r.width < 20 || r.top < head - 30 || r.top > innerHeight - 40) { Android.pageHide(); return; }
+    if ($('stageWrap').classList.contains('hide') || !$('roomSheet').classList.contains('hide') || r.width < 20 || r.top < head - 30 || r.top > innerHeight - 40) { Android.pageHide(); return; }
     Android.pageDock(r.left, r.top, r.width, r.height);
   }
   function dockSoon() { if (!docked) return; cancelAnimationFrame(dockRaf); dockRaf = requestAnimationFrame(dockNow); }
@@ -3185,7 +3260,7 @@
     $('roomRename').value = room ? roomName(room) : '';
   }
   function roomChipUpdate() { $('roomChip').classList.toggle('hide', !room); if (room) $('roomChipTxt').textContent = roomName(room); }
-  $('roomChip').onclick = e => { e.stopPropagation(); roomSheetRender(); $('roomSheet').classList.toggle('hide'); };
+  $('roomChip').onclick = e => { e.stopPropagation(); roomSheetRender(); $('roomSheet').classList.toggle('hide'); if (typeof nvDockNow === 'function') nvDockNow(); if (typeof dockNow === 'function' && docked) dockNow(); };
   $('roomSheet').addEventListener('click', e => e.stopPropagation());
   document.addEventListener('click', () => $('roomSheet').classList.add('hide'));
   $('roomRenameGo').onclick = () => {
@@ -3222,7 +3297,9 @@
     $('fileHint').classList.add('hide');
     if (current && current.src && current.src.startsWith('blob:')) URL.revokeObjectURL(current.src);
     const keep = pending;
-    openVideo('file', URL.createObjectURL(f), f.name, !wasAsked);
+    // On the phone, play it with Android's own player (camera videos in HEVC/HDR show black in the WebView).
+    const useNative = !!(window.Android && Android.nvOpen && Android.nvHasFile && Android.nvHasFile());
+    openVideo('file', useNative ? 'native:' + f.name : URL.createObjectURL(f), f.name, !wasAsked);
     if (wasAsked) { pending = keep; send({ t: 'req' }); }
     e.target.value = '';
   };
