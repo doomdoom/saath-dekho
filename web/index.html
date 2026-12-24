@@ -789,6 +789,12 @@
   body.watchchat #log { height:30vh; min-height:150px; }
   body.watchchat #status { display:none; }
   .wl-item button.del { background:transparent; color:var(--mute); width:32px; }
+  /* long video names stay on one line with … instead of pushing the screen wider */
+  .wl, #wlList, #recentList { min-width:0; max-width:100%; }
+  .wl { grid-template-columns:minmax(0,1fr); }
+  .wl-item { min-width:0; max-width:100%; }
+  .wl-item .t, .wl-item .t small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .msg, .msg .bub, #log .sys { min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
   .hide { display:none !important; }
 </style>
 </head>
