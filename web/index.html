@@ -2058,9 +2058,12 @@
 
   // ---------- 🎮 Tic Tac Toe ----------
   const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const ttt = { board: Array(9).fill(''), me: 'X', turn: 'X', over: false, win: null, score: { me: 0, them: 0 }, last: -1 };
-  function tttReset(iStart) {
-    ttt.board = Array(9).fill(''); ttt.me = iStart ? 'X' : 'O'; ttt.turn = 'X'; ttt.over = false; ttt.win = null; ttt.last = -1;
+  // Every move carries the game id and the whole board, so both phones always show the same game.
+  const ttt = { g: '', xId: '', board: Array(9).fill(''), me: 'X', turn: 'X', over: false, win: null, score: { me: 0, them: 0 }, last: -1, started: 0, scored: false };
+  function tttShow() { showGame('tttBox'); tttRender(); }
+  function tttReset(g, xId) {
+    ttt.g = g; ttt.xId = xId; ttt.me = xId === me ? 'X' : 'O'; ttt.started = Date.now(); ttt.scored = false;
+    ttt.board = Array(9).fill(''); ttt.turn = 'X'; ttt.over = false; ttt.win = null; ttt.last = -1;
     $('tttBox').classList.remove('hide'); $('raceBox').classList.add('hide'); $('qaBox').classList.add('hide'); $('drawBox').classList.add('hide'); $('wheelBox').classList.add('hide'); $('rpsBox').classList.add('hide'); $('todBox').classList.add('hide'); $('noteBox').classList.add('hide'); $('numBox').classList.add('hide');
     tttRender();
   }
@@ -2080,22 +2083,49 @@
     $('tttTxt').textContent = msg;
     $('tttScore').textContent = 'Aap ' + ttt.score.me + ' : ' + ttt.score.them + ' ' + partnerName;
   }
-  function tttPlace(i, mark) {
-    if (ttt.over || ttt.board[i] || ttt.turn !== mark) return false;
-    ttt.board[i] = mark; ttt.last = i; ttt.turn = mark === 'X' ? 'O' : 'X';
-    for (const l of LINES) if (l.every(k => ttt.board[k] === mark)) { ttt.over = true; ttt.win = l; }
+  function tttEval() {
+    ttt.win = null; ttt.over = false;
+    for (const l of LINES) if (ttt.board[l[0]] && l.every(k => ttt.board[k] === ttt.board[l[0]])) { ttt.over = true; ttt.win = l; }
     if (!ttt.over && ttt.board.every(Boolean)) ttt.over = true;
-    if (ttt.over && ttt.win) { if (mark === ttt.me) { ttt.score.me++; heartRain(); } else ttt.score.them++; }
-    vib(30); tttRender();
-    return true;
+    if (ttt.over && ttt.win && !ttt.scored) {
+      ttt.scored = true;
+      if (ttt.board[ttt.win[0]] === ttt.me) { ttt.score.me++; heartRain(); } else ttt.score.them++;
+    }
   }
   function tttTap(i) {
+    if (ttt.over) return toast('Game khatam — "Naya game" dabayein');
+    if (ttt.board[i]) return;
     if (ttt.turn !== ttt.me) return toast('Ruko, ' + partnerName + ' ki baari hai');
-    if (tttPlace(i, ttt.me)) send({ t: 'ttt-move', i });
+    ttt.board[i] = ttt.me; ttt.last = i; ttt.turn = ttt.me === 'X' ? 'O' : 'X';
+    tttEval(); vib(30); tttRender();
+    send({ t: 'ttt-move', g: ttt.g, x: ttt.xId, b: ttt.board.map(v => v || '-').join(''), i, turn: ttt.turn });
   }
-  function tttStart() { send({ t: 'ttt-new' }); tttReset(true); log('🎮 Aap ne Tic Tac Toe shuru kiya'); }
-  $('gTtt').onclick = tttStart;
+  function tttStart() {
+    const g = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    tttReset(g, me); send({ t: 'ttt-new', g, x: me }); log('🎮 Aap ne Tic Tac Toe shuru kiya');
+  }
+  // Opening the game shows the one in progress; only "Naya game" (or a finished game) starts a fresh one.
+  $('gTtt').onclick = () => { if (ttt.g && !ttt.over) tttShow(); else tttStart(); };
   $('tttAgain').onclick = tttStart;
+  function onTttNew(m, who) {
+    if (typeof m.g !== 'string' || typeof m.x !== 'string') return;
+    // Both pressed start at the same moment: keep one game (the smaller id wins), so roles never clash.
+    if (ttt.g && ttt.xId === me && !ttt.board.some(Boolean) && Date.now() - ttt.started < 8000 && ttt.g < m.g) { send({ t: 'ttt-new', g: ttt.g, x: me }); return; }
+    tttReset(m.g, m.x); setTab('play');
+    log('🎮 ' + who + ' ne Tic Tac Toe shuru kiya'); toast('🎮 ' + who + ' ke saath Tic Tac Toe!');
+  }
+  function onTttMove(m) {
+    if (typeof m.b !== 'string' || !/^[XO-]{9}$/.test(m.b) || (m.turn !== 'X' && m.turn !== 'O')) {
+      // older app version: only the square
+      if (Number.isInteger(m.i) && m.i >= 0 && m.i < 9 && !ttt.board[m.i]) { ttt.board[m.i] = ttt.me === 'X' ? 'O' : 'X'; ttt.last = m.i; ttt.turn = ttt.me; tttEval(); vib(30); tttRender(); }
+      return;
+    }
+    if (m.g !== ttt.g && typeof m.g === 'string' && typeof m.x === 'string') { tttReset(m.g, m.x); setTab('play'); }
+    ttt.board = m.b.split('').map(c => c === '-' ? '' : c); ttt.turn = m.turn;
+    ttt.last = Number.isInteger(m.i) ? m.i : -1;
+    tttEval(); vib(30); tttShow();
+    if (!ttt.over) toast('👉 Aapki baari');
+  }
 
   // ---------- ⚡ Kaun pehle tap kare ----------
   let race = null, raceScore = { me: 0, them: 0 };
@@ -2213,8 +2243,11 @@
       case 'count':
         if (player && player.ready && typeof m.pos === 'number') { log('⏱️ ' + who + ' ne 3-2-1 shuru kiya'); runCount(m.pos, who); }
         return true;
-      case 'ttt-new': tttReset(false); setTab('play'); log('🎮 ' + who + ' ne Tic Tac Toe shuru kiya'); toast('🎮 ' + who + ' ke saath Tic Tac Toe!'); return true;
-      case 'ttt-move': if (Number.isInteger(m.i) && m.i >= 0 && m.i < 9) tttPlace(m.i, ttt.me === 'X' ? 'O' : 'X'); return true;
+      case 'ttt-new':
+        if (typeof m.g === 'string') onTttNew(m, who);
+        else { tttReset('old' + Date.now(), 'them'); setTab('play'); toast('🎮 ' + who + ' ke saath Tic Tac Toe!'); }   // older app
+        return true;
+      case 'ttt-move': onTttMove(m); return true;
       case 'race':
         if (typeof m.delay === 'number' && m.delay > 0 && m.delay < 10000) { setTab('play'); toast('⚡ ' + who + ' ne race shuru ki!'); raceStart(m.delay); }
         return true;
