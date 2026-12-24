@@ -781,6 +781,13 @@
   body.dark .days b, body.dark .meet-out .cd b { color:var(--text); }
 
   .appver { margin:0; text-align:center; font-size:11.5px; color:var(--mute); order:99; }
+  /* chat under the video on the Dekho tab */
+  body.watchchat #syncCard { order:1; padding:12px 14px; gap:8px; }
+  body.watchchat #videoCard { order:2; }
+  body.watchchat #syncCard .chat-head .label { font-size:14.5px; }
+  body.watchchat #syncCard .chat-head .label .em { width:26px; height:26px; }
+  body.watchchat #log { height:30vh; min-height:150px; }
+  body.watchchat #status { display:none; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1103,12 +1110,15 @@
   }
   function setTab(t) {
     tab = t;
-    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hide', p.dataset.tab !== t));
+    // While a video is on, the Dekho tab also shows the chat under it, so both can talk while watching.
+    const watchChat = t === 'watch' && !$('stageWrap').classList.contains('hide');
+    document.body.classList.toggle('watchchat', watchChat);
+    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hide', !(p.dataset.tab === t || (watchChat && p.id === 'syncCard'))));
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-    if (t === 'chat') { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
+    if (t === 'chat' || watchChat) { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
   }
   function bumpUnread() {
-    if (tab === 'chat') return;
+    if (tab === 'chat' || document.body.classList.contains('watchchat')) { if (typeof markSeen === 'function') setTimeout(markSeen, 200); return; }
     unread++; const b = $('chatBadge');
     b.textContent = unread > 9 ? '9+' : unread;
     b.classList.remove('hide'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
@@ -1151,6 +1161,7 @@
   function leaveRoom() {
     endCall(true);
     if (link) link.close(); link = null; room = null; store.removeItem('room');
+    try { if (window.Android && Android.bgStop) Android.bgStop(); } catch (e) {}
     $('callBtn').classList.add('hide');
     showRoomUI(false);
     setPartner(false);
@@ -1159,6 +1170,7 @@
   let wasLinked = false;
   function connect() {
     if (link) link.close();
+    try { if (window.Android && Android.bgRoom) Android.bgRoom(room, me); } catch (e) {}
     setLive('Connect ho raha hai', false);
     link = SDRelay.join(room, m => { if (m.from !== me) onRemote(m); }, (n, total) => {
       if (n > 0) {
@@ -1207,7 +1219,7 @@
       case 'state': if (m.kind) followState(m, false); break;
       case 'chat':
         chatBubble(String(m.text || '').slice(0, 300), false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide');
-        if (document.activeElement !== $('chatIn')) toast('💬 ' + who + ': ' + String(m.text || '').slice(0, 40));
+        if (document.activeElement !== $('chatIn') && !document.body.classList.contains('watchchat')) toast('💬 ' + who + ': ' + String(m.text || '').slice(0, 40));
         break;
       case 'voice':
         if (typeof m.data === 'string' && /^data:audio\/webm;base64,[A-Za-z0-9+\/=]+$/.test(m.data)) {
@@ -1305,7 +1317,8 @@
       send({ t: 'load', kind, src: kind === 'file' ? null : src, fileName: name });
       log('Aap ne video lagayi 🎬' + (kind === 'file' ? ' — partner ko bhi wohi file choose karni hogi' : ''));
     }
-    $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTab(tab);
+    $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function onReady() {
@@ -1512,6 +1525,7 @@
   }
 
   async function startCall() {
+    send({ t: 'ring' });                       // small message: reaches a closed app as a call notification
     if (!room || callState !== 'idle') return;
     try { localStream = await getMic(); } catch (e) { toast('Mic ki ijazat chahiye'); return; }
     callState = 'calling'; muted = false; setCallUI();
@@ -1910,7 +1924,7 @@
         return true;
       case 'race-tap': if (race && typeof m.ms === 'number') { race.theirs = Math.max(0, Math.round(m.ms)); raceResult(); } return true;
       case 'sticker':
-        if (STICKERS.includes(m.s)) { stickerBubble(m.s, false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide'); if (tab !== 'chat') toast(m.s + ' ' + who); }
+        if (STICKERS.includes(m.s)) { stickerBubble(m.s, false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide'); if (tab !== 'chat' && !document.body.classList.contains('watchchat')) toast(m.s + ' ' + who); }
         return true;
       case 'typing': showTyping(who); return true;
       case 'wl':
@@ -1948,7 +1962,7 @@
     if (msg.id && last && last.classList.contains('out')) addTick(last.querySelector('.bub'), msg.id);
   }
   function markSeen() {
-    if (!unseen.length || tab !== 'chat' || document.hidden || pageOpen()) return;
+    if (!unseen.length || !(tab === 'chat' || document.body.classList.contains('watchchat')) || document.hidden || pageOpen()) return;
     send({ t: 'seen', refs: unseen.slice(0, 50) }); unseen = [];
   }
   function noteIncoming(id) { if (typeof id === 'string') { unseen.push(id); setTimeout(markSeen, 300); } }
