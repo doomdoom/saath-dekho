@@ -795,6 +795,35 @@
   .wl-item { min-width:0; max-width:100%; }
   .wl-item .t, .wl-item .t small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .msg, .msg .bub, #log .sys { min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+  /* live share from the partner */
+  .live-box { position:relative; width:100%; height:100%; background:#000; }
+  .live-box video { width:100%; height:100%; object-fit:contain; background:#000; }
+  .live-tag { position:absolute; left:10px; top:10px; background:rgba(229,68,109,.92); color:#fff; font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:999px; pointer-events:none; }
+  /* website video controls under the player */
+  .webbar { display:flex; gap:8px; margin-top:8px; }
+  .webbar button { flex:1; padding:10px 8px; font-size:13px; border-radius:12px; }
+  .webbar button.on { background:#e5446d; color:#fff; }
+  /* sleep timer */
+  .sleepbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:8px 10px; background:#f6f7fc; border-radius:14px; flex-wrap:wrap; }
+  .sleepbar .sl-l { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--mute); }
+  .sleepbar .sl-l .i { width:17px; height:17px; color:var(--p); }
+  .sleepbar.on .sl-l b { color:var(--p); }
+  .sleepbar .sl-btns { display:flex; gap:6px; }
+  .sleepbar button { padding:6px 10px; font-size:12px; border-radius:10px; background:#fff; color:var(--p); border:0; box-shadow:none; }
+  .sleepbar button#sleepOff { background:#fde9ef; color:#e5446d; }
+  body.dark .sleepbar { background:#262940; } body.dark .sleepbar button { background:#33375a; color:#c3c6ff; }
+  /* quiz */
+  #gKq b.gi { background:#f1e9fd; color:#8a4fd8; }
+  .kq-lbl { font-size:13px; font-weight:600; color:var(--mute); margin:12px 0 6px; }
+  .kq-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .kq-opts button { padding:11px 8px; font-size:14px; border-radius:12px; background:#fff; color:var(--text); border:2px solid transparent; box-shadow:none; }
+  .kq-opts button.on { border-color:var(--p); background:#ebedfc; }
+  .kq-opts button.right { background:#e6f6ec; border-color:#21a366; }
+  .kq-opts button.wrong { background:#fde9ef; border-color:#e5446d; }
+  .kq-opts button:disabled { opacity:1; }
+  .kq-txt { text-align:center; font-weight:600; margin:12px 0 4px; min-height:20px; }
+  body.dark .kq-opts button { background:#33375a; color:#e8e9f5; }
+  .recent-pos { color:var(--p); font-weight:600; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -853,7 +882,13 @@
   </section>
 
   <!-- ===== In a room: player (always on top) ===== -->
-  <div id="stageWrap" class="hide"><div id="stage"></div></div>
+  <div id="stageWrap" class="hide"><div id="stage"></div>
+    <div class="sleepbar" id="sleepBar">
+      <span class="sl-l"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> <b id="sleepTxt">Sone ka timer</b></span>
+      <span class="sl-btns" id="sleepBtns"><button data-m="15" type="button">15m</button><button data-m="30" type="button">30m</button><button data-m="60" type="button">1 ghanta</button><button data-m="0" id="sleepOff" class="hide" type="button">Band</button></span>
+    </div>
+    <div id="webBar" class="webbar hide"><button id="webFull" type="button">🌐 Poori site</button><button id="webShare" type="button">📡 Partner ko dikhao</button></div>
+  </div>
   <section class="hide" id="reactCard">
     <div class="reacts" id="reacts">
       <button data-e="❤️">❤️</button><button data-e="😂">😂</button><button data-e="😍">😍</button>
@@ -940,6 +975,7 @@
       <button class="game party" id="gRps" type="button"><b class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5.2-3l-2.3-4a1.5 1.5 0 0 1 2.6-1.5L8 15"/></svg></b><span>Pathar Kaghaz</span><small>Qainchi — dono ki chaal ek saath</small></button>
       <button class="game party" id="gTod" type="button"><b class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="2.6"/></svg></b><span>Sach ya Himmat</span><small>Couple edition</small></button>
       <button class="game wide beat" id="gBeat" type="button"><b id="beatHeart" class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-4.5 3.5 9 2.5-6 1.5 1.5H21"/></svg></b><span>Dil ki Dhadkan</span><small>Daba kar rakhein — unka phone aap ki dhadkan ki tarah vibrate karega</small></button>
+      <button class="game wide" id="gKq" type="button"><b class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8h.01" stroke-width="2.4"/></svg></b><span>Mujhe kitna jaante ho?</span><small>Apna jawab chunein, unka andaza lagayein — dekhein kaun zyada jaanta hai</small></button>
       <button class="game wide" id="gDraw" type="button"><b class="gi"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 3.5l2 2-9 9-3-.5-.5-3z"/><path d="M8 14c-2.5 0-3.5 1.5-3.5 3.5 0 1-.5 2-1.5 2.5 3 1 7 .5 7-3.5"/></svg></b><span>Saath Drawing</span><small>Ek hi kagaz — aap banayein, unke phone par bhi banta jaye</small></button>
     </div>
     <div id="drawBox" class="gbox hide">
@@ -975,6 +1011,16 @@
       <div class="wheel-wrap"><svg id="wheel" viewBox="-100 -100 200 200"></svg></div>
       <div class="wheel-res" id="wheelResult"></div>
       <button id="wheelGo" class="btn-main" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5"/></svg> Ghumao</button>
+    </div>
+    <div id="kqBox" class="gbox hide">
+      <div class="ghead"><span id="kqRound">Sawal 1</span><small id="kqScore"></small></div>
+      <div class="qa-q" id="kqQ"></div>
+      <div class="kq-lbl">Aap ka apna jawab</div>
+      <div class="kq-opts" id="kqMine"></div>
+      <div class="kq-lbl" id="kqGuessLbl"></div>
+      <div class="kq-opts" id="kqGuess"></div>
+      <div class="kq-txt" id="kqTxt"></div>
+      <button id="kqNext" class="btn-main hide" type="button">Agla sawal</button>
     </div>
     <div id="rpsBox" class="gbox hide">
       <div class="ghead"><span>Chaal chalein</span><small id="rpsScore"></small></div>
@@ -1203,6 +1249,7 @@
 
   function stateMsg(t) {
     const m = { t };
+    if (current && current.kind === 'live') return m;      // watching the partner's live share: nothing to sync
     if (current) { m.kind = current.kind; m.src = current.kind === 'file' ? null : current.src; m.fileName = current.name; }
     if (player) { m.pos = player.time(); m.playing = player.playing(); }
     return m;
@@ -1213,7 +1260,7 @@
     const wasOn = $('avThem').classList.contains('on');
     partnerName = (m.name || 'Partner').slice(0, 20); partnerSeen = Date.now(); setPartner(true);
     const who = partnerName;
-    if (onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -1311,12 +1358,14 @@
   }
 
   function openVideo(kind, src, name, announce) {
+    if (sharing) shareStop(true);
     if (player) player.destroy();
     player = null;
     current = { kind, src, name };
     $('stageWrap').classList.remove('hide');
     $('reactCard').classList.remove('hide');
     $('stage').innerHTML = '';
+    webAnnounce = !!announce;
     player = kind === 'yt' ? makeYouTube(src) : kind === 'web' ? makeWeb(src) : makeHtml5(src);
     if (typeof recentAdd === 'function') recentAdd(kind, src);
     if (announce) {
@@ -1389,10 +1438,10 @@
     const btn = document.createElement('button');
     btn.textContent = '▶ Video kholein';
     btn.style.cssText = 'background:#fff;color:#7c4dff;border-radius:999px;padding:12px 22px';
-    btn.onclick = () => window.Android && Android.showPage();
+    btn.onclick = () => pageFull();
     box.append(info, btn);
     $('stage').appendChild(box);
-    let pos = 0, playing = false, at = Date.now();
+    let pos = 0, playing = false, at = Date.now(), wasPlaying = false;
     const cmd = o => window.Android && Android.pageCmd(JSON.stringify(o));
     const p = {
       ready: false,
@@ -1400,7 +1449,7 @@
       playing: () => playing,
       play: () => cmd({ playing: true }), pause: () => cmd({ playing: false }), seek: s => cmd({ pos: s }),
       apply: (s, pl) => cmd({ pos: s, playing: pl }),
-      destroy: () => { webPlayer = null; window.Android && Android.closePage(); },
+      destroy: () => { webPlayer = null; docked = false; pageIsFull = false; $('webBar').classList.add('hide'); window.Android && Android.closePage(); },
       onEvent: e => {
         if (typeof e.pos === 'number') { pos = e.pos; at = Date.now(); }
         if (typeof e.playing === 'boolean') playing = e.playing;
@@ -1408,23 +1457,163 @@
           case 'found':
             if (!p.ready) { p.ready = true; Android.pageStatus('Video mil gayi ✓ sync on'); onReady(); }
             break;
-          case 'play': playing = true; send({ t: 'play', pos: e.pos }); break;
-          case 'pause': playing = false; send({ t: 'pause', pos: e.pos }); break;
-          case 'seek': send({ t: 'seek', pos: e.pos, playing: e.playing }); break;
+          case 'play': playing = true; if (!sharing) send({ t: 'play', pos: e.pos }); break;
+          case 'pause': playing = false; if (!sharing) send({ t: 'pause', pos: e.pos }); break;
+          case 'seek': if (!sharing) send({ t: 'seek', pos: e.pos, playing: e.playing }); break;
           case 'novideo': Android.pageStatus('Video nahi mili — page par video chalayein'); break;
           case 'blocked': toast('Video par ek dafa play dabayein'); break;
         }
+        if (playing && !wasPlaying && pageIsFull) setTimeout(dockNow, 400);   // video started: shrink the site into the player box
+        wasPlaying = playing;
       }
     };
     webPlayer = p;
-    if (window.Android) Android.openPage(url);
+    $('webBar').classList.remove('hide');
+    if (window.Android) {
+      Android.openPage(url); pageIsFull = true; docked = false;
+      if (!webAnnounce) setTimeout(dockNow, 300);       // partner's video: stay inside the app's player box
+    }
     else { status('Website wale links sirf phone app mein chalte hain'); }
     return p;
   }
+  // The website page lives inside the player box ("docked"), showing only its video; full site only on demand.
+  let docked = false, pageIsFull = false, dockRaf = 0, webAnnounce = false;
+  function dockNow(again) {
+    if (!webPlayer || !window.Android || !Android.pageDock) return;
+    let r = $('stage').getBoundingClientRect(); const head = document.querySelector('header').getBoundingClientRect().bottom;
+    if (pageIsFull && !again && (r.top < head || r.bottom > innerHeight)) {   // first bring the player box fully on screen
+      scrollBy(0, r.top - head - 8); return setTimeout(() => dockNow(true), 120);
+    }
+    docked = true; pageIsFull = false;
+    if ($('stageWrap').classList.contains('hide') || r.width < 20 || r.top < head - 30 || r.top > innerHeight - 40) { Android.pageHide(); return; }
+    Android.pageDock(r.left, r.top, r.width, r.height);
+  }
+  function dockSoon() { if (!docked) return; cancelAnimationFrame(dockRaf); dockRaf = requestAnimationFrame(dockNow); }
+  addEventListener('scroll', dockSoon, { passive: true });
+  addEventListener('resize', dockSoon);
+  setInterval(dockSoon, 700);
+  function pageFull() { if (!window.Android) return; docked = false; pageIsFull = true; Android.showPage(); }
+  window.pageBack = () => { if (webPlayer) dockNow(); else if (window.Android) Android.pageHide(); };
+  $('webFull').onclick = () => pageFull();
+  $('webShare').onclick = () => window.shareToggle();
+
   window.onPageEvent = json => {
     let e; try { e = JSON.parse(json); } catch (err) { return; }
+    if (e && typeof e.t === 'string' && e.t.indexOf('sc-') === 0) return shareEvent(e);
     if (webPlayer && e && typeof e === 'object') webPlayer.onEvent(e);
   };
+
+  // ---------- 📡 Live share: for videos only one phone can open (VPN, blocked sites) ----------
+  // The phone that can open the site plays it in the in-app browser and taps "📡 Dikhao"; its picture and sound
+  // go to the partner over WebRTC (like a call) and show in the partner's player, no VPN needed there.
+  let sharing = false, shareLive = false;
+  function shareLabel(t) {
+    try { window.Android && Android.shareLabel && Android.shareLabel(t); } catch (e) {}
+    $('webShare').textContent = t === '⏹ Band' ? '⏹ Live band karein' : '📡 Partner ko dikhao';
+    $('webShare').classList.toggle('on', t === '⏹ Band');
+  }
+  window.shareToggle = () => (sharing ? shareStop(true) : shareStart());
+  function shareStart() {
+    if (!room) return;
+    if (!webPlayer || !window.Android) return toast('Pehle website wali video kholein');
+    sharing = true; shareLive = false;
+    shareLabel('⏹ Band');
+    Android.pageStatus('Partner ke liye live tayyar ho raha hai…');
+    Android.pageCmd(JSON.stringify({ share: 'start', ice: ICE }));
+  }
+  function shareStop(tell) {
+    if (sharing && window.Android) Android.pageCmd(JSON.stringify({ share: 'stop' }));
+    if (sharing && tell) { send({ t: 'sc-stop' }); log('📡 Aap ne live band kiya'); }
+    sharing = false; shareLive = false;
+    shareLabel('📡 Dikhao');
+  }
+  function shareEvent(e) {
+    if (!sharing) return;
+    if (e.t === 'sc-offer') {
+      send({ t: 'sc-offer', sdp: e.sdp });
+      Android.pageStatus(partnerName + ' ko live bhej rahe hain…');
+    } else if (e.t === 'sc-state') {
+      if (e.s === 'connected') {
+        if (!shareLive) { shareLive = true; log('📡 ' + partnerName + ' aap ki video live dekh rahe hain'); }
+        Android.pageStatus('📡 Live: ' + partnerName + ' dekh rahe hain ✓');
+      } else if (e.s === 'failed') {
+        Android.pageStatus('Live nahi jur saka — network rok raha hai');
+        toast('Live nahi jur saka — dobara Dikhao dabayein'); shareStop(true);
+      }
+    } else if (e.t === 'sc-error') {
+      const why = { novideo: 'Pehle page par video chalayein, phir Dikhao dabayein',
+                    protected: 'Ye site apni video share nahi hone deti 😕' }[e.why] || 'Live shuru nahi hua';
+      Android.pageStatus(why); toast(why); shareStop(false);
+    }
+  }
+
+  // Partner's side: show the live picture in the player.
+  let rpc = null;
+  function waitIce(conn) {
+    return new Promise(res => {
+      if (conn.iceGatheringState === 'complete') return res();
+      const t = setTimeout(res, 4000);
+      conn.addEventListener('icegatheringstatechange', () => { if (conn.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
+    });
+  }
+  function liveClose() { if (rpc) { try { rpc.close(); } catch (e) {} } rpc = null; }
+  async function liveOffer(sdp, who) {
+    if (player) player.destroy();
+    player = null; liveClose();
+    current = { kind: 'live', src: '', name: who };
+    $('stageWrap').classList.remove('hide'); $('reactCard').classList.remove('hide');
+    const st = $('stage'); st.innerHTML = '';
+    const box = document.createElement('div'); box.className = 'live-box';
+    const vid = document.createElement('video'); vid.playsInline = true; vid.autoplay = true; vid.controls = true;
+    const tag = document.createElement('span'); tag.className = 'live-tag'; tag.textContent = '● LIVE · ' + who;
+    box.append(vid, tag); st.appendChild(box);
+    player = { ready: true, time: () => 0, playing: () => true, play() {}, pause() {}, seek() {}, apply() {},
+               destroy: () => { liveClose(); player = null; } };
+    setTab(tab);
+    $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const conn = rpc = new RTCPeerConnection({ iceServers: ICE });
+    const ms = new MediaStream();                      // the sender adds bare tracks (no stream), so collect them here
+    vid.srcObject = ms;
+    conn.ontrack = ev => {
+      ms.addTrack(ev.track);
+      vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); toast('Awaaz ke liye video par tap karein'); });
+    };
+    conn.onconnectionstatechange = () => {
+      if (rpc !== conn) return;
+      if (conn.connectionState === 'failed') { toast('Live nahi jur saka — network rok raha hai'); tag.textContent = 'Live nahi jur saka'; }
+    };
+    try {
+      await conn.setRemoteDescription({ type: 'offer', sdp });
+      await conn.setLocalDescription(await conn.createAnswer());
+      await waitIce(conn);
+      if (rpc === conn) send({ t: 'sc-answer', sdp: conn.localDescription.sdp });
+    } catch (e) { toast('Live shuru nahi hua'); }
+  }
+  function onShare(m, who) {
+    switch (m.t) {
+      case 'sc-offer':
+        if (typeof m.sdp !== 'string') return true;
+        log('📡 ' + who + ' apni video live dikha rahe hain');
+        toast('📡 ' + who + ' ki video live aa rahi hai');
+        liveOffer(m.sdp, who);
+        return true;
+      case 'sc-answer':
+        if (sharing && typeof m.sdp === 'string' && window.Android) Android.pageCmd(JSON.stringify({ share: 'answer', sdp: m.sdp }));
+        return true;
+      case 'sc-stop':
+        if (current && current.kind === 'live') {
+          liveClose(); log('📡 ' + who + ' ne live band kiya');
+          const tag = document.querySelector('#stage .live-tag'); if (tag) tag.textContent = 'Live band ho gaya';
+        }
+        return true;
+      case 'play': case 'pause': case 'seek':
+        return !!(current && current.kind === 'live');   // live picture already follows the sender
+      case 'hello':
+        if (sharing) setTimeout(shareStart, 1500);    // partner (re)opened the app: send the live again
+        return false;
+    }
+    return false;
+  }
 
   let ytApi = null;
   function loadYtApi() {
@@ -1480,7 +1669,10 @@
   }
 
   // ---------- Voice call (WebRTC, signalling over the relay) ----------
-  const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }];
+  // STUN finds a direct path; the ExpressTURN relay carries the media when mobile networks block that (CGNAT).
+  const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+               { urls: ['turn:free.expressturn.com:3478', 'turn:free.expressturn.com:3478?transport=tcp'],
+                 username: '000000002113500413', credential: 'XrKsG9i4W3ZvmJw2gLUir0Cua1w=' }];
   let pc = null, localStream = null, callState = 'idle';   // idle | calling | ringing | connecting | live
   let incomingSdp = null, callStart = 0, callTick = 0, callTimeout = 0, muted = false, speakerOn = true, ringTimer = 0;
 
@@ -1532,8 +1724,8 @@
   }
 
   async function startCall() {
-    send({ t: 'ring' });                       // small message: reaches a closed app as a call notification
     if (!room || callState !== 'idle') return;
+    send({ t: 'ring' });                       // small message: reaches a closed app as a call notification
     try { localStream = await getMic(); } catch (e) { toast('Mic ki ijazat chahiye'); return; }
     callState = 'calling'; muted = false; setCallUI();
     newPc();
@@ -2146,7 +2338,7 @@
     if (kind === 'file' || typeof src !== 'string' || !/^https?:\/\//i.test(src)) return;
     const old = recent.find(r => r.src === src);
     recent = recent.filter(r => r.src !== src);
-    const item = { kind, src, title: old ? old.title : '', at: Date.now() };
+    const item = { kind, src, title: old ? old.title : '', pos: old ? old.pos || 0 : 0, at: Date.now() };
     recent.unshift(item); recent = recent.slice(0, 8);
     store.setItem('recent', JSON.stringify(recent)); recentRender();
     if (!item.title) wlTitle(src).then(t => { if (t) { item.title = t.slice(0, 80); store.setItem('recent', JSON.stringify(recent)); recentRender(); } });
@@ -2163,12 +2355,26 @@
       const t = document.createElement('div'); t.className = 't'; t.textContent = r.title || hostOf(r.src);
       const sm = document.createElement('small'); sm.textContent = hostOf(r.src) + ' · ' + ago(r.at); t.appendChild(sm);
       const go = document.createElement('button'); go.className = 'go'; go.textContent = '▶'; go.title = 'Dobara chalayein';
-      go.onclick = () => openVideo(r.kind, r.src, null, true);
+      if (r.pos > 15) { const ps = document.createElement('span'); ps.className = 'recent-pos'; ps.textContent = ' · ' + fmt(r.pos) + ' tak dekha'; sm.appendChild(ps); }
+      go.onclick = () => { const p = r.pos; openVideo(r.kind, r.src, null, true); resumeAt(p); };
       const del = document.createElement('button'); del.className = 'del'; del.title = 'History se hatayein';
       del.innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       del.onclick = () => { recent = recent.filter(x => x !== r); store.setItem('recent', JSON.stringify(recent)); recentRender(); toast('History se hata diya'); };
       row.append(t, go, del); box.appendChild(row);
     });
+  }
+  // ---------- ⏯ Kahan tak dekha: remember where each video was left ----------
+  setInterval(() => {
+    if (!player || !player.ready || !current || !current.src || current.kind === 'live' || !player.time) return;
+    const it = recent.find(x => x.src === current.src); if (!it) return;
+    const t = Math.floor(player.time() || 0);
+    if (t > 0 && Math.abs((it.pos || 0) - t) >= 5) { it.pos = t; store.setItem('recent', JSON.stringify(recent)); }
+  }, 5000);
+  function resumeAt(pos) {
+    if (!(pos > 15)) return;
+    pending = { pos, playing: false };
+    setTimeout(() => send({ t: 'seek', pos, playing: false }), 2500);   // partner jumps to the same spot
+    toast('⏯ ' + fmt(pos) + ' se shuru');
   }
   $('recentClr').onclick = () => { recent = []; store.removeItem('recent'); recentRender(); };
   recentRender();
@@ -2353,6 +2559,105 @@
   };
   $('gTod').onclick = () => showGame('todBox');
 
+  // ---------- 😴 Sone ka timer: both videos stop together ----------
+  let sleepAt = 0, sleepTick = null;
+  function sleepSet(min, who) {
+    clearInterval(sleepTick); sleepTick = null;
+    sleepAt = min > 0 ? Date.now() + min * 60000 : 0;
+    $('sleepOff').classList.toggle('hide', !sleepAt);
+    $('sleepBar').classList.toggle('on', !!sleepAt);
+    if (!sleepAt) { $('sleepTxt').textContent = 'Sone ka timer'; if (who !== undefined) toast(who ? who + ' ne timer band kiya' : 'Timer band'); return; }
+    toast('😴 ' + (who ? who + ' ne ' : '') + min + ' min ka timer lagaya');
+    const tick = () => {
+      const left = sleepAt - Date.now();
+      if (left <= 0) {
+        clearInterval(sleepTick); sleepTick = null; sleepAt = 0;
+        $('sleepTxt').textContent = 'Sone ka timer'; $('sleepOff').classList.add('hide'); $('sleepBar').classList.remove('on');
+        if (player && player.ready) { try { player.pause(); } catch (e) {} }
+        log('😴 Timer khatam — video ruk gayi. Shab bakhair 🌙');
+        toast('🌙 Shab bakhair! Video ruk gayi');
+        return;
+      }
+      const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+      $('sleepTxt').textContent = 'Video ' + m + ':' + String(s).padStart(2, '0') + ' mein rukegi';
+    };
+    tick(); sleepTick = setInterval(tick, 1000);
+  }
+  document.querySelectorAll('#sleepBtns button').forEach(b => b.onclick = () => {
+    const min = +b.dataset.m; sleepSet(min, min ? '' : null); send({ t: 'sleep', min });
+  });
+
+  // ---------- ❓ Mujhe kitna jaante ho? ----------
+  const KQ = [
+    ['Mera pasandida khana?', ['Biryani', 'Pizza', 'Karahi', 'Chinese']],
+    ['Chutti ka din kaise guzarna pasand hai?', ['Sona 😴', 'Ghoomna', 'Film dekhna', 'Ghar walon ke saath']],
+    ['Mujhe sab se zyada gussa kis baat par aata hai?', ['Der hone par', 'Jhoot par', 'Bhook mein', 'Ignore hone par']],
+    ['Mujhe kaisi film pasand hai?', ['Comedy', 'Romance', 'Action', 'Horror']],
+    ['Subah uth kar pehla kaam?', ['Phone dekhna', 'Chai', 'Namaz', 'Phir so jana']],
+    ['Chai ya coffee?', ['Chai', 'Coffee', 'Dono', 'Koi nahi']],
+    ['Pasandida mausam?', ['Barish', 'Sardi', 'Garmi', 'Bahaar']],
+    ['Mujhe sab se zyada darr kis se lagta hai?', ['Cockroach', 'Andhera', 'Akelapan', 'Unchai']],
+    ['Ghoomne kahan jaana pasand hai?', ['Pahar', 'Samundar', 'Bara shehar', 'Gaon']],
+    ['Mujhe tohfe mein kya pasand hai?', ['Kapre', 'Phool', 'Khana', 'Surprise']],
+    ['Meri sab se bari aadat?', ['Der karna', 'Zyada bolna', 'Bhool jana', 'Zyada sona']],
+    ['Mera pasandida rang?', ['Kala', 'Neela', 'Laal', 'Safed']],
+    ['Meetha kya pasand hai?', ['Gulab jamun', 'Ice cream', 'Kheer', 'Chocolate']],
+    ['Raat ko main aksar kya karta/karti hoon?', ['Jaldi so jana', 'Der tak jaagna', 'Phone chalana', 'Baatein karna']],
+    ['Mera mood kaise theek hota hai?', ['Khane se', 'Gaane se', 'Baat karne se', 'So kar']],
+    ['Din ka pasandida waqt?', ['Subah', 'Dopahar', 'Shaam', 'Raat']],
+    ['Lottery lag jaye to pehle kya?', ['Ghar', 'Safar', 'Gaari', 'Bachat']],
+    ['Shopping mein mera haal?', ['Jaldi khatam', 'Ghanton lagte hain', 'Bilkul pasand nahi', 'Sirf online']],
+    ['Mujhe kis cheez ki sab se zyada yaad aati hai?', ['Aap ki awaaz', 'Ghar ka khana', 'Purane dost', 'Bachpan']],
+    ['Pehli baar mil kar mujhe kaisa laga tha?', ['Sharm aayi', 'Bohat khushi', 'Ghabrahat', 'Bilkul normal']]
+  ];
+  const kq = { round: 0, mine: {}, guess: {}, theirs: {}, me: 0, them: 0, shown: -1 };
+  const kqIdx = r => (r * 7) % KQ.length;
+  function kqUi() {
+    const r = kq.round, q = KQ[kqIdx(r)], my = kq.mine[r], gs = kq.guess[r], th = kq.theirs[r];
+    const done = my != null && gs != null && th;
+    $('kqRound').textContent = 'Sawal ' + (r + 1);
+    $('kqScore').textContent = 'Aap ' + kq.me + ' · ' + partnerName + ' ' + kq.them;
+    $('kqQ').textContent = q[0];
+    $('kqGuessLbl').textContent = partnerName + ' ne apne liye kya chuna hoga?';
+    const fill = (box, sel, mark) => {
+      box.innerHTML = '';
+      q[1].forEach((o, k) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+        if (sel === k) b.classList.add('on');
+        if (mark) mark(b, k);
+        b.disabled = sel != null;
+        box.appendChild(b);
+      });
+    };
+    fill($('kqMine'), my, done ? (b, k) => { if (k === th.guess) b.classList.add(k === my ? 'right' : 'wrong'); } : null);
+    fill($('kqGuess'), gs, done ? (b, k) => { if (k === th.mine) b.classList.add('right'); else if (k === gs) b.classList.add('wrong'); } : null);
+    $('kqMine').querySelectorAll('button').forEach((b, k) => b.onclick = () => kqPick('mine', k));
+    $('kqGuess').querySelectorAll('button').forEach((b, k) => b.onclick = () => kqPick('guess', k));
+    $('kqNext').classList.toggle('hide', !done);
+    if (done) {
+      const iGot = gs === th.mine, theyGot = th.guess === my;
+      if (kq.shown !== r) {
+        kq.shown = r;
+        if (iGot) kq.me++; if (theyGot) kq.them++;
+        $('kqScore').textContent = 'Aap ' + kq.me + ' · ' + partnerName + ' ' + kq.them;
+        if (iGot && theyGot) heartRain();
+        vib(iGot ? [80, 60, 80] : 60);
+      }
+      $('kqTxt').textContent = iGot && theyGot ? '💑 Dono ne sahi pehchana!' : iGot ? '🏆 Aap ne sahi pehchana!' : theyGot ? '😍 ' + partnerName + ' aap ko achhe se jaante hain!' : '🙈 Dono ghalat — aur baatein karni hongi!';
+    } else {
+      $('kqTxt').textContent = my != null && gs != null ? partnerName + ' ka intezar…' : th ? '✅ ' + partnerName + ' jawab de chuke' : '';
+    }
+  }
+  function kqPick(kind, k) {
+    const r = kq.round;
+    if (kq[kind][r] != null) return;
+    kq[kind][r] = k; vib(15);
+    if (kq.mine[r] != null && kq.guess[r] != null) send({ t: 'kq', r, mine: kq.mine[r], guess: kq.guess[r] });
+    kqUi();
+  }
+  $('kqNext').onclick = () => { kq.round++; kqUi(); send({ t: 'kqn', r: kq.round }); };
+  $('gKq').onclick = () => { showGame('kqBox'); kqUi(); };
+
   function onParty(m, who) {
     switch (m.t) {
       case 'spin':
@@ -2369,6 +2674,19 @@
           if (m.r > rps.round && !rps.busy) rps.round = m.r;      // catch up if we fell behind
           rps.theirs[m.r] = m.p; rpsCheck();
         }
+        return true;
+      case 'sleep':
+        if (Number.isFinite(+m.min) && m.min >= 0 && m.min <= 180) sleepSet(+m.min, who);
+        return true;
+      case 'kq':
+        if (Number.isInteger(m.r) && m.r >= 0 && [m.mine, m.guess].every(x => Number.isInteger(x) && x >= 0 && x < 4)) {
+          openRemote('kqBox', '❓ ' + who + ' ne jawab de diya!');
+          if (m.r > kq.round && kq.mine[kq.round] == null) kq.round = m.r;
+          kq.theirs[m.r] = { mine: m.mine, guess: m.guess }; kqUi();
+        }
+        return true;
+      case 'kqn':
+        if (Number.isInteger(m.r) && m.r > kq.round) { kq.round = m.r; if (!$('kqBox').classList.contains('hide')) kqUi(); }
         return true;
       case 'beat': $('beatWho').textContent = who + ' ki dhadkan 💕'; beatOnce(false); return true;
       case 'tod':

@@ -49,8 +49,97 @@
     if (v) emit({ t: 'tick', pos: v.currentTime || 0, playing: !v.paused && !v.ended });
   }, 1000);
 
+  // ---- Live share: send this page's video to the partner over WebRTC (for sites only one phone can open) ----
+  var sc = null, scFrom = null, scTx = null, scIce = null;
+  function scGather(pc) {
+    return new Promise(function (res) {
+      if (pc.iceGatheringState === 'complete') return res();
+      var t = setTimeout(res, 4000);
+      pc.addEventListener('icegatheringstatechange', function () { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
+    });
+  }
+  function scStream(x) { return x.captureStream ? x.captureStream() : x.mozCaptureStream(); }
+  // Retry a cross-origin video with CORS so it can be captured (works when the video server allows it).
+  function scCors(x, done) {
+    var src = x.currentSrc, t = x.currentTime;
+    if (!src || src.indexOf('blob:') === 0 || x.crossOrigin) return done(false);
+    var fin = function (ok) { x.removeEventListener('loadeddata', good); x.removeEventListener('error', bad); done(ok); };
+    var good = function () { fin(true); };
+    var bad = function () { x.removeAttribute('crossorigin'); x.src = src; x.currentTime = t; x.play(); fin(false); };
+    x.addEventListener('loadeddata', good); x.addEventListener('error', bad);
+    x.crossOrigin = 'anonymous'; x.src = src; x.currentTime = t; var p = x.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function scFeed(x) {                       // put x's picture and sound on the connection
+    var s;
+    try { s = scStream(x); } catch (e) { return false; }
+    scFrom = x;
+    var put = function () {
+      if (!sc || scFrom !== x) return;
+      var vt = s.getVideoTracks()[0], at = s.getAudioTracks()[0];
+      if (vt) scTx.video.sender.replaceTrack(vt);
+      if (at) scTx.audio.sender.replaceTrack(at);
+    };
+    put(); s.onaddtrack = put;                // tracks appear once the video is actually playing
+    return true;
+  }
+  function scStart(ice) {
+    scStop();
+    var x = v || best();
+    if (!x) { emit({ t: 'sc-error', why: 'novideo' }); return; }
+    scIce = ice;
+    sc = new RTCPeerConnection({ iceServers: ice || [] });
+    scTx = { video: sc.addTransceiver('video', { direction: 'sendonly' }), audio: sc.addTransceiver('audio', { direction: 'sendonly' }) };
+    sc.onconnectionstatechange = function () { if (sc) emit({ t: 'sc-state', s: sc.connectionState }); };
+    var go = function () {
+      var pc = sc;
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); })
+        .then(function () { return scGather(pc); })
+        .then(function () { if (sc === pc) emit({ t: 'sc-offer', sdp: pc.localDescription.sdp }); })
+        .catch(function (e) { emit({ t: 'sc-error', why: 'webrtc', msg: String(e) }); });
+    };
+    if (scFeed(x)) return go();
+    scCors(x, function (ok) {
+      if (ok && scFeed(x)) go();
+      else { emit({ t: 'sc-error', why: 'protected' }); scStop(); }
+    });
+  }
+  function scStop() { if (sc) { try { sc.close(); } catch (e) {} } sc = null; scFrom = null; scTx = null; }
+  setInterval(function () {                   // the page switched to another video: follow it
+    if (!sc || !v || v === scFrom) return;
+    scFeed(v);
+  }, 1500);
+
+  // ---- Video-only mode: the page sits inside the app's player box, so show just the video, full size ----
+  var voWant = false, voVid = null, voOld = null, voCtl = false, voStyle = null;
+  var VO_CSS = ';position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;' +
+    'width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;' +
+    'transform:none!important;object-fit:contain!important;background:#000!important;z-index:2147483647!important;';
+  function voOff() {
+    if (voVid) { if (voOld === null) voVid.removeAttribute('style'); else voVid.setAttribute('style', voOld); voVid.controls = voCtl; }
+    if (voStyle && voStyle.parentNode) voStyle.parentNode.removeChild(voStyle);
+    voVid = null; voStyle = null;
+  }
+  function voApply() {
+    if (!voWant) return voOff();
+    var x = v || best();
+    if (!x || x === voVid) return;
+    voOff();
+    voVid = x; voOld = x.getAttribute('style'); voCtl = x.controls;
+    x.setAttribute('style', (voOld || '') + VO_CSS);
+    x.controls = true;
+    var d = x.ownerDocument;
+    voStyle = d.createElement('style');
+    voStyle.textContent = 'html,body{overflow:hidden!important;background:#000!important}';
+    d.documentElement.appendChild(voStyle);
+  }
+  setInterval(function () { if (voWant) voApply(); }, 1000);
+
   window.__sd = {
     cmd: function (m) {
+      if (typeof m.videoOnly === 'boolean') { voWant = m.videoOnly; return voApply(); }
+      if (m.share === 'start') return scStart(m.ice);
+      if (m.share === 'answer') { if (sc) sc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(function (e) { emit({ t: 'sc-error', why: 'webrtc', msg: String(e) }); }); return; }
+      if (m.share === 'stop') return scStop();
       if (!v) { var x = best(); if (x) attach(x); }
       if (!v) { emit({ t: 'novideo' }); return; }
       quietUntil = Date.now() + 1500;
