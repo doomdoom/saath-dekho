@@ -782,12 +782,14 @@
 
   .appver { margin:0; text-align:center; font-size:11.5px; color:var(--mute); order:99; }
   /* chat under the video on the Dekho tab */
-  body.watchchat #syncCard { order:1; padding:12px 14px; gap:8px; }
-  body.watchchat #videoCard { order:2; }
-  body.watchchat #syncCard .chat-head .label { font-size:14.5px; }
-  body.watchchat #syncCard .chat-head .label .em { width:26px; height:26px; }
-  body.watchchat #log { height:30vh; min-height:150px; }
-  body.watchchat #status { display:none; }
+  #vchatCard { padding:12px 14px; gap:8px; }
+  #vchatCard .vc-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+  #vchatCard .vc-head small { color:var(--mute); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  #vchatCard .label { font-size:14.5px; } #vchatCard .label .em { width:26px; height:26px; }
+  .vlog { display:flex; flex-direction:column-reverse; gap:8px; height:28vh; min-height:140px; overflow:auto; padding:2px; }
+  .vlog .empty { margin:auto; color:var(--mute); font-size:13px; }
+  .sys.offer { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .sys.offer button { padding:6px 12px; font-size:12.5px; border-radius:999px; background:var(--p); color:#fff; border:0; }
   .wl-item button.del { background:transparent; color:var(--mute); width:32px; }
   /* long video names stay on one line with … instead of pushing the screen wider */
   .wl, #wlList, #recentList { min-width:0; max-width:100%; }
@@ -824,6 +826,29 @@
   .kq-txt { text-align:center; font-weight:600; margin:12px 0 4px; min-height:20px; }
   body.dark .kq-opts button { background:#33375a; color:#e8e9f5; }
   .recent-pos { color:var(--p); font-weight:600; }
+  .qa-own { display:flex; gap:8px; margin-bottom:10px; }
+  .qa-own input { flex:1; min-width:0; }
+  .qa-own button { padding:0 16px; white-space:nowrap; }
+  .kq-own { margin:10px 0 2px; background:#fff; border-radius:12px; padding:10px 12px; }
+  .kq-own summary { cursor:pointer; font-weight:600; color:var(--p); font-size:14px; }
+  .kq-own input { width:100%; margin-top:8px; }
+  .kq-own-opts { display:grid; grid-template-columns:1fr 1fr; gap:0 8px; }
+  .kq-own .btn-main { width:100%; margin-top:10px; }
+  body.dark .kq-own { background:#2c2f45; }
+  /* room switcher */
+  .room-chip { display:inline-flex; align-items:center; gap:6px; margin:2px 0 6px 16px; padding:6px 12px; font-size:13px; font-weight:600; border-radius:999px; background:#e0e3fb; color:var(--p); border:0; box-shadow:none; max-width:70vw; }
+  .room-chip .i { width:16px; height:16px; }
+  .room-chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .room-sheet { position:absolute; left:12px; right:12px; top:100%; z-index:50; background:#fff; border-radius:18px; padding:14px; box-shadow:0 12px 40px rgba(30,30,80,.18); display:grid; gap:8px; }
+  .rs-title { font-weight:700; font-size:15px; }
+  #roomList { display:grid; gap:6px; max-height:40vh; overflow:auto; }
+  .rs-item { display:flex; align-items:center; gap:8px; justify-content:flex-start; padding:10px 12px; border-radius:12px; background:#f6f7fc; color:var(--text); border:2px solid transparent; box-shadow:none; text-align:left; }
+  .rs-item b { flex:1; font-weight:600; } .rs-item small { color:var(--mute); font-size:11.5px; letter-spacing:.5px; }
+  .rs-item.on { border-color:var(--p); background:#ebedfc; }
+  .rs-del { color:var(--mute); padding:0 4px; font-size:14px; }
+  .rs-row { display:flex; gap:8px; } .rs-row input { flex:1; min-width:0; } .rs-row button { padding:0 14px; white-space:nowrap; } .rs-row .btn-main { flex:1; padding:11px; }
+  .rs-note { color:var(--mute); font-size:11.5px; text-align:center; }
+  body.dark .room-chip { background:#33375a; color:#c3c6ff; } body.dark .room-sheet { background:#23263a; } body.dark .rs-item { background:#2c2f45; } body.dark .rs-item.on { background:#33375a; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -843,6 +868,15 @@
       <div class="av them" id="avThem">♡</div>
       <div id="moodPick" class="mood-pick hide"></div>
     </div>
+  </div>
+  <button id="roomChip" class="room-chip hide" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg><span id="roomChipTxt"></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+  <div id="roomSheet" class="room-sheet hide">
+    <div class="rs-title">Aap ke rooms</div>
+    <div id="roomList"></div>
+    <div class="rs-row"><input id="roomRename" placeholder="Is room ka naam (jaise: Bhai, Behan…)" maxlength="24" autocomplete="off"><button id="roomRenameGo" type="button">Save</button></div>
+    <div class="rs-row"><button id="roomNew" class="btn-main" type="button">➕ Naya room banayein</button></div>
+    <div class="rs-row"><input id="roomJoinIn" placeholder="Doosre room ka code" maxlength="12" autocomplete="off"><button id="roomJoinGo" type="button">Join</button></div>
+    <small class="rs-note">Har room alag hai — ek room ke log doosre room ka kuch nahi dekh sakte.</small>
   </div>
   <div id="callBar" class="callbar hide">
     <div class="txt" id="callTxt"></div>
@@ -887,8 +921,16 @@
       <span class="sl-l"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> <b id="sleepTxt">Sone ka timer</b></span>
       <span class="sl-btns" id="sleepBtns"><button data-m="15" type="button">15m</button><button data-m="30" type="button">30m</button><button data-m="60" type="button">1 ghanta</button><button data-m="0" id="sleepOff" class="hide" type="button">Band</button></span>
     </div>
-    <div id="webBar" class="webbar hide"><button id="webFull" type="button">🌐 Poori site</button><button id="webShare" type="button">📡 Partner ko dikhao</button></div>
+    <div id="webBar" class="webbar hide"><button id="webShare" type="button">📡 Partner ko dikhao</button></div>
   </div>
+  <section class="card hide" id="vchatCard">
+    <div class="vc-head"><span class="label"><span class="em"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2.5"/><path d="M16 9.5l5-3v9l-5-3"/></svg></span>Is video ki chat</span><small id="vcTitle"></small></div>
+    <div id="vlog" class="vlog"><div class="empty">Is video par baat karein… 🍿</div></div>
+    <form class="composer" id="vchatForm">
+      <input id="vchatIn" placeholder="Video par kuch kahein…" maxlength="300" autocomplete="off">
+      <button type="submit" title="Bhejein"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
+    </form>
+  </section>
   <section class="hide" id="reactCard">
     <div class="reacts" id="reacts">
       <button data-e="❤️">❤️</button><button data-e="😂">😂</button><button data-e="😍">😍</button>
@@ -1015,6 +1057,11 @@
     <div id="kqBox" class="gbox hide">
       <div class="ghead"><span id="kqRound">Sawal 1</span><small id="kqScore"></small></div>
       <div class="qa-q" id="kqQ"></div>
+      <details class="kq-own" id="kqOwnBox"><summary>✏️ Apna sawal likhein</summary>
+        <input id="kqOwnQ" placeholder="Sawal… (jaise: Meri pasandida jagah?)" maxlength="120" autocomplete="off">
+        <div class="kq-own-opts"><input placeholder="Jawab 1" maxlength="40"><input placeholder="Jawab 2" maxlength="40"><input placeholder="Jawab 3" maxlength="40"><input placeholder="Jawab 4" maxlength="40"></div>
+        <button id="kqOwnGo" class="btn-main" type="button">Ye sawal poochein</button>
+      </details>
       <div class="kq-lbl">Aap ka apna jawab</div>
       <div class="kq-opts" id="kqMine"></div>
       <div class="kq-lbl" id="kqGuessLbl"></div>
@@ -1034,6 +1081,10 @@
       <button id="todDone" class="hide" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Ho gaya</button>
     </div>
     <div id="qaBox" class="gbox hide">
+      <div class="qa-own">
+        <input id="qaOwn" placeholder="Apna sawal likhein…" maxlength="200" autocomplete="off">
+        <button id="qaAsk" class="btn-main" type="button">Poochein</button>
+      </div>
       <div class="qa-q" id="qaQ"></div>
       <div class="row"><input id="qaIn" placeholder="Aap ka jawab…" maxlength="200" autocomplete="off"><button id="qaSend" class="btn-main icon-btn" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></svg></button></div>
       <div class="qa-state" id="qaState"></div>
@@ -1065,7 +1116,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">Saath Dekho · 24 Dec update</p>
+    <p class="appver" id="appVer">Saath Dekho · v6 · 24 Dec</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1095,7 +1146,20 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const store = window.localStorage;
+  // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent'];
+  const LS = window.localStorage;
+  const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
+  if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
+    const cur = LS.getItem('room') || '';
+    ROOM_KEYS.forEach(k => { const v = LS.getItem(k); if (v != null && cur) LS.setItem(k + '@' + cur, v); });
+    LS.setItem('scoped1', '1');
+  }
+  const store = {
+    getItem: k => LS.getItem(scoped(k)),
+    setItem: (k, v) => LS.setItem(scoped(k), v),
+    removeItem: k => LS.removeItem(scoped(k))
+  };
   const me = store.getItem('me') || (() => { const v = Math.random().toString(36).slice(2, 10); store.setItem('me', v); return v; })();
 
   let room = null, link = null;   // link = SDRelay connection (EMQX + HiveMQ + ntfy at once)
@@ -1104,6 +1168,7 @@
   let pending = null;            // state to apply once the player is ready
   let quietUntil = 0;            // ignore our own player events right after applying a remote one
   let partnerName = 'Partner', partnerSeen = 0;
+  const members = new Map();          // id -> { name, seen }
 
   const quiet = (ms = 1500) => { quietUntil = Date.now() + ms; };
   const isQuiet = () => Date.now() < quietUntil;
@@ -1166,12 +1231,13 @@
     // While a video is on, the Dekho tab also shows the chat under it, so both can talk while watching.
     const watchChat = t === 'watch' && !$('stageWrap').classList.contains('hide');
     document.body.classList.toggle('watchchat', watchChat);
-    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hide', !(p.dataset.tab === t || (watchChat && p.id === 'syncCard'))));
+    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hide', p.dataset.tab !== t));
+    $('vchatCard').classList.toggle('hide', !watchChat);
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-    if (t === 'chat' || watchChat) { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
+    if (t === 'chat') { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
   }
   function bumpUnread() {
-    if (tab === 'chat' || document.body.classList.contains('watchchat')) { if (typeof markSeen === 'function') setTimeout(markSeen, 200); return; }
+    if (tab === 'chat') { if (typeof markSeen === 'function') setTimeout(markSeen, 200); return; }
     unread++; const b = $('chatBadge');
     b.textContent = unread > 9 ? '9+' : unread;
     b.classList.remove('hide'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
@@ -1204,7 +1270,9 @@
     code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length < 4) { toast('Sahi room code daalein'); return; }
     store.setItem('name', $('name').value.trim());
-    room = code; store.setItem('room', code);
+    const reopen = !LS.getItem('room') && !room && roomsGet().some(x => x.c === code);   // a room used before: load its own data
+    room = code; LS.setItem('room', code); roomRemember(code); roomChipUpdate();
+    if (reopen && window.Android && Android.reloadApp) { Android.reloadApp(); return; }
     $('codeOut').innerHTML = '';
     for (const ch of code) { const s = document.createElement('span'); s.textContent = ch; $('codeOut').appendChild(s); }
     showRoomUI(true);
@@ -1213,7 +1281,7 @@
 
   function leaveRoom() {
     endCall(true);
-    if (link) link.close(); link = null; room = null; store.removeItem('room');
+    if (link) link.close(); link = null; room = null; LS.removeItem('room'); roomChipUpdate();
     try { if (window.Android && Android.bgStop) Android.bgStop(); } catch (e) {}
     $('callBtn').classList.add('hide');
     showRoomUI(false);
@@ -1240,11 +1308,18 @@
   }
 
   function setPartner(on) {
+    for (const [id, x] of members) if (Date.now() - x.seen > 150000) members.delete(id);
+    if (!on) members.clear();
+    const names = [...members.values()].map(x => x.name);
+    on = on && names.length > 0;
     $('avThem').classList.toggle('on', on);
-    $('avThem').textContent = on ? initial(partnerName) : '♡';
-    $('partnerTxt').textContent = on ? partnerName + ' bhi yahan hain' : (room ? 'Partner ka intezar…' : 'Ek video, do dil');
+    $('avThem').textContent = !on ? '♡' : names.length > 1 ? String(names.length) : initial(names[0]);
+    $('partnerTxt').textContent = !on ? (room ? 'Doosron ka intezar…' : 'Ek video, do dil')
+      : names.length === 1 ? names[0] + ' bhi yahan hain'
+      : names.length <= 3 ? names.join(', ') + ' yahan hain'
+      : names.slice(0, 2).join(', ') + ' aur ' + (names.length - 2) + ' log yahan hain';
   }
-  setInterval(() => { if (partnerSeen && Date.now() - partnerSeen > 150000) setPartner(false); }, 10000);
+  setInterval(() => { if (partnerSeen && Date.now() - partnerSeen > 150000) { partnerSeen = 0; setPartner(false); } else if (members.size) setPartner(true); }, 10000);
   setInterval(() => { if (room) send({ t: 'ping' }); }, 60000);   // keeps the "online" avatar honest
 
   function stateMsg(t) {
@@ -1258,7 +1333,9 @@
   // ---------- Remote events ----------
   function onRemote(m) {
     const wasOn = $('avThem').classList.contains('on');
-    partnerName = (m.name || 'Partner').slice(0, 20); partnerSeen = Date.now(); setPartner(true);
+    partnerName = (m.name || 'Partner').slice(0, 20); partnerSeen = Date.now();
+    if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
+    setPartner(true);
     const who = partnerName;
     if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who)) return;
     switch (m.t) {
@@ -1269,11 +1346,16 @@
         send({ t: 'wl', items: wl, dels: wlDel, full: true });
         break;
       case 'ping': break;
+      case 'vchat': onVchat(m, who); break;
       case 'req': send(stateMsg('state')); break;
-      case 'state': if (m.kind) followState(m, false); break;
+      case 'state':
+        if (!m.kind) break;
+        if (sameVideo(m) || Date.now() < syncWanted) followState(m, false);   // same video, or I pressed Sync
+        else offerVideo(m, who);                                               // never start a video by itself
+        break;
       case 'chat':
         chatBubble(String(m.text || '').slice(0, 300), false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide');
-        if (document.activeElement !== $('chatIn') && !document.body.classList.contains('watchchat')) toast('💬 ' + who + ': ' + String(m.text || '').slice(0, 40));
+        if (document.activeElement !== $('chatIn') && tab !== 'chat') toast('💬 ' + who + ': ' + String(m.text || '').slice(0, 40));
         break;
       case 'voice':
         if (typeof m.data === 'string' && /^data:audio\/webm;base64,[A-Za-z0-9+\/=]+$/.test(m.data)) {
@@ -1311,6 +1393,19 @@
     if (m.kind === 'file') return current.kind === 'file';
     return current.src === m.src;
   }
+
+  let syncWanted = 0, offered = '';
+  // Partner is already watching something: show a button in the chat instead of starting it.
+  function offerVideo(m, who) {
+    if (m.kind === 'file' || !m.src || offered === m.src) return;
+    offered = m.src;
+    const d = document.createElement('div'); d.className = 'sys offer';
+    d.textContent = '🎬 ' + who + ' video dekh rahe hain ';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '▶ Saath dekhein';
+    b.onclick = () => { d.remove(); followState(m, true); setTab('watch'); };
+    d.appendChild(b); pushLog(d);
+  }
+  window.openLink = u => { if (!room || !/^https?:\/\//i.test(u)) return; $('url').value = u; $('load').click(); };
 
   function followState(m, isNewLoad) {
     if (sameVideo(m) && !isNewLoad) { applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); return; }
@@ -1374,6 +1469,7 @@
       log('Aap ne video lagayi 🎬' + (kind === 'file' ? ' — partner ko bhi wohi file choose karni hogi' : ''));
     }
     setTab(tab);
+    vRender();
     $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1433,12 +1529,13 @@
     box.style.cssText = 'display:grid;place-items:center;gap:12px;padding:16px;text-align:center;background:linear-gradient(135deg,#8f6bff,#7357f6);color:#fff';
     const host = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } })();
     const info = document.createElement('div');
-    info.innerHTML = '<div style="font-size:34px">🌐</div><b></b><div style="font-size:13px;opacity:.85">Video app ke browser mein chal rahi hai</div>';
+    info.innerHTML = '<div style="font-size:34px">🎬</div><b></b><div class="wtxt" style="font-size:13px;opacity:.85">Video dhoond rahe hain…</div>';
     info.querySelector('b').textContent = host;
     const btn = document.createElement('button');
-    btn.textContent = '▶ Video kholein';
-    btn.style.cssText = 'background:#fff;color:#7c4dff;border-radius:999px;padding:12px 22px';
-    btn.onclick = () => pageFull();
+    btn.textContent = 'Site par play dabayein';
+    btn.style.cssText = 'background:#fff;color:#4a4fd8;border-radius:999px;padding:12px 22px;display:none';
+    btn.onclick = () => pageFull();                 // only when no video could be found automatically
+    const lost = setTimeout(() => { if (!p.ready && webPlayer === p) { info.querySelector('.wtxt').textContent = 'Video khud nahi mili'; btn.style.display = ''; } }, 15000);
     box.append(info, btn);
     $('stage').appendChild(box);
     let pos = 0, playing = false, at = Date.now(), wasPlaying = false;
@@ -1455,12 +1552,13 @@
         if (typeof e.playing === 'boolean') playing = e.playing;
         switch (e.t) {
           case 'found':
-            if (!p.ready) { p.ready = true; Android.pageStatus('Video mil gayi ✓ sync on'); onReady(); }
+            if (!p.ready) { p.ready = true; clearTimeout(lost); Android.pageStatus('Video mil gayi ✓ sync on'); onReady(); }
+            if (!docked) setTimeout(dockNow, 200);          // show just the video inside the player box
             break;
           case 'play': playing = true; if (!sharing) send({ t: 'play', pos: e.pos }); break;
           case 'pause': playing = false; if (!sharing) send({ t: 'pause', pos: e.pos }); break;
           case 'seek': if (!sharing) send({ t: 'seek', pos: e.pos, playing: e.playing }); break;
-          case 'novideo': Android.pageStatus('Video nahi mili — page par video chalayein'); break;
+          case 'novideo': Android.pageStatus('Video nahi mili — page par video chalayein'); info.querySelector('.wtxt').textContent = 'Video khud nahi mili'; btn.style.display = ''; break;
           case 'blocked': toast('Video par ek dafa play dabayein'); break;
         }
         if (playing && !wasPlaying && pageIsFull) setTimeout(dockNow, 400);   // video started: shrink the site into the player box
@@ -1470,8 +1568,7 @@
     webPlayer = p;
     $('webBar').classList.remove('hide');
     if (window.Android) {
-      Android.openPage(url); pageIsFull = true; docked = false;
-      if (!webAnnounce) setTimeout(dockNow, 300);       // partner's video: stay inside the app's player box
+      Android.openPage(url); pageIsFull = false; docked = false;    // loads hidden; docks when its video is found
     }
     else { status('Website wale links sirf phone app mein chalte hain'); }
     return p;
@@ -1481,7 +1578,7 @@
   function dockNow(again) {
     if (!webPlayer || !window.Android || !Android.pageDock) return;
     let r = $('stage').getBoundingClientRect(); const head = document.querySelector('header').getBoundingClientRect().bottom;
-    if (pageIsFull && !again && (r.top < head || r.bottom > innerHeight)) {   // first bring the player box fully on screen
+    if (!docked && !again && (r.top < head || r.bottom > innerHeight)) {   // first bring the player box fully on screen
       scrollBy(0, r.top - head - 8); return setTimeout(() => dockNow(true), 120);
     }
     docked = true; pageIsFull = false;
@@ -1494,7 +1591,6 @@
   setInterval(dockSoon, 700);
   function pageFull() { if (!window.Android) return; docked = false; pageIsFull = true; Android.showPage(); }
   window.pageBack = () => { if (webPlayer) dockNow(); else if (window.Android) Android.pageHide(); };
-  $('webFull').onclick = () => pageFull();
   $('webShare').onclick = () => window.shareToggle();
 
   window.onPageEvent = json => {
@@ -1570,6 +1666,7 @@
     player = { ready: true, time: () => 0, playing: () => true, play() {}, pause() {}, seek() {}, apply() {},
                destroy: () => { liveClose(); player = null; } };
     setTab(tab);
+    vRender();
     $('stageWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const conn = rpc = new RTCPeerConnection({ iceServers: ICE });
     const ms = new MediaStream();                      // the sender adds bare tracks (no stream), so collect them here
@@ -2123,7 +2220,7 @@
         return true;
       case 'race-tap': if (race && typeof m.ms === 'number') { race.theirs = Math.max(0, Math.round(m.ms)); raceResult(); } return true;
       case 'sticker':
-        if (STICKERS.includes(m.s)) { stickerBubble(m.s, false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide'); if (tab !== 'chat' && !document.body.classList.contains('watchchat')) toast(m.s + ' ' + who); }
+        if (STICKERS.includes(m.s)) { stickerBubble(m.s, false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide'); if (tab !== 'chat') toast(m.s + ' ' + who); }
         return true;
       case 'typing': showTyping(who); return true;
       case 'wl':
@@ -2161,7 +2258,7 @@
     if (msg.id && last && last.classList.contains('out')) addTick(last.querySelector('.bub'), msg.id);
   }
   function markSeen() {
-    if (!unseen.length || !(tab === 'chat' || document.body.classList.contains('watchchat')) || document.hidden || pageOpen()) return;
+    if (!unseen.length || tab !== 'chat' || document.hidden || pageOpen()) return;
     send({ t: 'seen', refs: unseen.slice(0, 50) }); unseen = [];
   }
   function noteIncoming(id) { if (typeof id === 'string') { unseen.push(id); setTimeout(markSeen, 300); } }
@@ -2201,11 +2298,11 @@
     'Aap ko sab se zyada kis cheez ki kami mehsoos hoti hai jab hum door hote hain?',
     'Aaj ka din 1 se 10 mein kitna acha tha, aur kyun?'
   ];
-  let qa = null;                    // { i, mine, theirs }
-  function qaShow(i, who) {
-    qa = { i, mine: null, theirs: null };
+  let qa = null;                    // { i: question id, q: text, mine, theirs }
+  function qaShow(i, who, text) {
+    qa = { i, q: text || QUESTIONS[i], mine: null, theirs: null };
     $('qaBox').classList.remove('hide'); $('drawBox').classList.add('hide'); $('wheelBox').classList.add('hide'); $('rpsBox').classList.add('hide'); $('todBox').classList.add('hide'); $('noteBox').classList.add('hide'); $('numBox').classList.add('hide'); $('tttBox').classList.add('hide'); $('raceBox').classList.add('hide');
-    $('qaQ').textContent = QUESTIONS[i];
+    $('qaQ').textContent = qa.q;
     $('qaIn').value = ''; $('qaIn').disabled = false; $('qaSend').disabled = false;
     $('qaMine').textContent = ''; $('qaTheirs').textContent = '';
     $('qaState').textContent = who ? who + ' ne sawal poocha — dono jawab dein, phir dono ke jawab khulenge' : 'Dono jawab dein, phir dono ke jawab khulenge 🤫';
@@ -2221,7 +2318,19 @@
     let i; do { i = Math.floor(Math.random() * QUESTIONS.length); } while (qa && i === qa.i && QUESTIONS.length > 1);
     send({ t: 'qa', i }); qaShow(i, null);
   }
-  $('gQa').onclick = qaNew;
+  function qaAskOwn() {
+    const q = $('qaOwn').value.trim();
+    if (!q) return toast('Pehle sawal likhein');
+    const i = 1000 + Math.floor(Math.random() * 1e6);
+    send({ t: 'qa', i, q: q.slice(0, 200) }); qaShow(i, null, q.slice(0, 200)); $('qaOwn').value = '';
+  }
+  $('qaAsk').onclick = qaAskOwn;
+  $('qaOwn').addEventListener('keydown', e => { if (e.key === 'Enter') qaAskOwn(); });
+  $('gQa').onclick = () => {          // open the box; ask your own question or tap "Agla sawal" for a ready one
+    showGame('qaBox');
+    if (!qa) { $('qaQ').textContent = 'Apna sawal likh kar "Poochein" dabayein — ya neeche se koi bhi sawal lein'; $('qaState').textContent = ''; $('qaMine').textContent = ''; $('qaTheirs').textContent = ''; }
+    setTimeout(() => $('qaOwn').focus(), 300);
+  };
   $('qaNext').onclick = qaNew;
   $('qaSend').onclick = () => {
     const a = $('qaIn').value.trim();
@@ -2238,7 +2347,9 @@
         (Array.isArray(m.refs) ? m.refs : []).forEach(r => { const t = ticks.get(r); if (t) { t.textContent = '✓✓'; t.classList.add('seen'); ticks.delete(r); } });
         return true;
       case 'qa':
-        if (Number.isInteger(m.i) && QUESTIONS[m.i]) { setTab('play'); qaShow(m.i, who); toast('💬 ' + who + ' ne ek sawal poocha!'); }
+        if (Number.isInteger(m.i) && (typeof m.q === 'string' ? m.q.trim() : QUESTIONS[m.i])) {
+          setTab('play'); qaShow(m.i, who, typeof m.q === 'string' ? m.q.trim().slice(0, 200) : null); toast('💬 ' + who + ' ne ek sawal poocha!');
+        }
         return true;
       case 'qa-ans':
         if (qa && m.i === qa.i && typeof m.text === 'string') {
@@ -2612,8 +2723,22 @@
   ];
   const kq = { round: 0, mine: {}, guess: {}, theirs: {}, me: 0, them: 0, shown: -1 };
   const kqIdx = r => (r * 7) % KQ.length;
+  kq.custom = {};                                     // round -> [question, [4 options]] written by one of us
+  const kqQ = r => kq.custom[r] || KQ[kqIdx(r)];
+  function kqCustomOk(q, o) { return typeof q === 'string' && q.trim() && q.length <= 120 && Array.isArray(o) && o.length === 4 && o.every(x => typeof x === 'string' && x.trim() && x.length <= 40); }
+  $('kqOwnGo').onclick = () => {
+    const q = $('kqOwnQ').value.trim(), o = [...document.querySelectorAll('.kq-own-opts input')].map(x => x.value.trim());
+    if (!q) return toast('Pehle sawal likhein');
+    if (o.some(x => !x)) return toast('Chaaron jawab likhein');
+    // a fresh round for the new question, unless nobody has answered this one yet
+    const r = kq.mine[kq.round] != null || kq.theirs[kq.round] ? kq.round + 1 : kq.round;
+    kq.round = r; kq.custom[r] = [q, o];
+    send({ t: 'kqc', r, q, o });
+    $('kqOwnQ').value = ''; document.querySelectorAll('.kq-own-opts input').forEach(x => x.value = '');
+    $('kqOwnBox').open = false; kqUi();
+  };
   function kqUi() {
-    const r = kq.round, q = KQ[kqIdx(r)], my = kq.mine[r], gs = kq.guess[r], th = kq.theirs[r];
+    const r = kq.round, q = kqQ(r), my = kq.mine[r], gs = kq.guess[r], th = kq.theirs[r];
     const done = my != null && gs != null && th;
     $('kqRound').textContent = 'Sawal ' + (r + 1);
     $('kqScore').textContent = 'Aap ' + kq.me + ' · ' + partnerName + ' ' + kq.them;
@@ -2671,8 +2796,8 @@
       case 'rps':
         if (Number.isInteger(m.r) && RPS[m.p]) {
           openRemote('rpsBox', '✊ ' + who + ' ne chaal chali!');
-          if (m.r > rps.round && !rps.busy) rps.round = m.r;      // catch up if we fell behind
-          rps.theirs[m.r] = m.p; rpsCheck();
+          // Round numbers can drift (an app restarted mid-game): their pick always counts for the round being played.
+          rps.theirs[rps.busy ? rps.round + 1 : rps.round] = m.p; rpsCheck();
         }
         return true;
       case 'sleep':
@@ -2683,6 +2808,13 @@
           openRemote('kqBox', '❓ ' + who + ' ne jawab de diya!');
           if (m.r > kq.round && kq.mine[kq.round] == null) kq.round = m.r;
           kq.theirs[m.r] = { mine: m.mine, guess: m.guess }; kqUi();
+        }
+        return true;
+      case 'kqc':
+        if (Number.isInteger(m.r) && m.r >= 0 && kqCustomOk(m.q, m.o)) {
+          kq.custom[m.r] = [m.q.trim(), m.o.map(x => x.trim())];
+          if (m.r >= kq.round) kq.round = m.r;
+          openRemote('kqBox', '❓ ' + who + ' ne apna sawal poocha!'); kqUi();
         }
         return true;
       case 'kqn':
@@ -2985,8 +3117,53 @@
   }
 
   // ---------- UI ----------
-  $('newRoom').onclick = () => enterRoom(newCode());
-  $('join').onclick = () => enterRoom($('codeIn').value);
+  // ---------- 🏠 Rooms: several rooms (Hum dono, Bhai, Behan…), switch from the top ----------
+  function roomsGet() { try { return JSON.parse(LS.getItem('rooms') || '[]').filter(x => x && typeof x.c === 'string'); } catch (e) { return []; } }
+  function roomsSet(list) { LS.setItem('rooms', JSON.stringify(list.slice(0, 20))); }
+  function roomRemember(code) {
+    const list = roomsGet();
+    if (!list.some(x => x.c === code)) { list.push({ c: code, n: list.length ? 'Room ' + (list.length + 1) : 'Hum dono' }); roomsSet(list); }
+  }
+  const roomName = code => (roomsGet().find(x => x.c === code) || {}).n || code;
+  function switchRoom(code) {
+    code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length < 4) return toast('Sahi room code daalein');
+    if ($('name').value.trim()) LS.setItem('name', $('name').value.trim());
+    if (!room) return enterRoom(code);           // from the join screen
+    roomRemember(code);
+    if (code === room) { $('roomSheet').classList.add('hide'); return; }
+    endCall(true);
+    LS.setItem('room', code);
+    if (window.Android && Android.reloadApp) Android.reloadApp(); else location.reload();   // fresh screen for the other room
+  }
+  function roomSheetRender() {
+    const box = $('roomList'); box.innerHTML = '';
+    roomsGet().forEach(x => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rs-item' + (x.c === room ? ' on' : '');
+      const n = document.createElement('b'); n.textContent = x.n; const s = document.createElement('small'); s.textContent = x.c;
+      b.append(n, s); b.onclick = () => switchRoom(x.c);
+      if (x.c !== room) {
+        const del = document.createElement('span'); del.className = 'rs-del'; del.textContent = '✕'; del.title = 'List se hatayein';
+        del.onclick = e => { e.stopPropagation(); roomsSet(roomsGet().filter(y => y.c !== x.c)); roomSheetRender(); };
+        b.appendChild(del);
+      }
+      box.appendChild(b);
+    });
+    $('roomRename').value = room ? roomName(room) : '';
+  }
+  function roomChipUpdate() { $('roomChip').classList.toggle('hide', !room); if (room) $('roomChipTxt').textContent = roomName(room); }
+  $('roomChip').onclick = e => { e.stopPropagation(); roomSheetRender(); $('roomSheet').classList.toggle('hide'); };
+  $('roomSheet').addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', () => $('roomSheet').classList.add('hide'));
+  $('roomRenameGo').onclick = () => {
+    const n = $('roomRename').value.trim().slice(0, 24); if (!n || !room) return;
+    roomsSet(roomsGet().map(x => x.c === room ? { c: x.c, n } : x)); roomChipUpdate(); roomSheetRender(); toast('Naam save ho gaya');
+  };
+  $('roomNew').onclick = () => switchRoom(newCode());
+  $('roomJoinGo').onclick = () => switchRoom($('roomJoinIn').value);
+
+  $('newRoom').onclick = () => switchRoom(newCode());
+  $('join').onclick = () => switchRoom($('codeIn').value);
   $('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
   $('leave').onclick = leaveRoom;
   $('copyCode').onclick = () => {
@@ -3016,6 +3193,43 @@
     if (wasAsked) { pending = keep; send({ t: 'req' }); }
     e.target.value = '';
   };
+  // ---------- 🎬 Video chat: kept per video, apart from the normal chat ----------
+  const vKey = () => current ? (current.kind === 'live' ? 'live' : current.kind === 'file' ? 'file:' + (current.name || '') : current.src || '') : '';
+  const vStoreKey = k => 'vc:' + room + ':' + k.slice(0, 300);
+  function vLoad(k) { try { return JSON.parse(store.getItem(vStoreKey(k)) || '[]'); } catch (e) { return []; } }
+  function vSave(k, list) { try { store.setItem(vStoreKey(k), JSON.stringify(list.slice(-80))); } catch (e) {} }
+  function vBubble(it) {
+    const box = $('vlog'); const e = box.querySelector('.empty'); if (e) e.remove();
+    const d = document.createElement('div'); d.className = 'msg ' + (it.mine ? 'out' : 'in');
+    const a = document.createElement('div'); a.className = 'av ' + (it.mine ? 'me' : 'them on'); a.textContent = initial(it.who);
+    const b = document.createElement('div'); b.className = 'bub'; b.textContent = it.text;
+    const t = document.createElement('time'); t.textContent = (it.mine ? '' : it.who + ' · ') + new Date(it.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); b.appendChild(t);
+    d.append(a, b); box.prepend(d); box.scrollTop = box.scrollHeight;
+  }
+  function vRender() {
+    const k = vKey(); $('vlog').innerHTML = '<div class="empty">Is video par baat karein… 🍿</div>';
+    const rec = (typeof recent !== 'undefined' && recent.find(x => x.src === (current && current.src))) || null;
+    $('vcTitle').textContent = rec && rec.title ? rec.title : current && current.kind === 'live' ? 'Live' : '';
+    if (k) vLoad(k).forEach(vBubble);
+  }
+  $('vchatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('vchatIn').value.trim(), k = vKey();
+    if (!t || !k) return;
+    const it = { text: t.slice(0, 300), who: myName(), mine: true, at: Date.now() };
+    const list = vLoad(k); list.push(it); vSave(k, list); vBubble(it);
+    send({ t: 'vchat', v: k, text: it.text });
+    $('vchatIn').value = '';
+  });
+  function onVchat(m, who) {
+    if (typeof m.v !== 'string' || typeof m.text !== 'string') return;
+    const it = { text: m.text.slice(0, 300), who, mine: false, at: Date.now() };
+    const list = vLoad(m.v); list.push(it); vSave(m.v, list);
+    if (m.v === vKey()) { vBubble(it); if (tab !== 'watch') toast('🎬 ' + who + ': ' + it.text.slice(0, 40)); }
+    else toast('🎬 ' + who + ' ne video par likha: ' + it.text.slice(0, 40));
+    vib(40);
+  }
+
   $('chatForm').addEventListener('submit', e => {
     e.preventDefault();
     if (rec) { rec.stop(); return; }
@@ -3025,7 +3239,7 @@
     sendMine({ t: 'chat', text: t });
     $('chatIn').value = '';
   });
-  window.syncNow = () => { send({ t: 'req' }); status('Partner se position mangwa rahe hain…'); toast('🔄 Sync ho raha hai…'); };
+  window.syncNow = () => { syncWanted = Date.now() + 10000; send({ t: 'req' }); status('Partner se position mangwa rahe hain…'); toast('🔄 Sync ho raha hai…'); };
   $('syncBtn').onclick = window.syncNow;
 
   // Link shared into the app from YouTube / browser
@@ -3036,7 +3250,7 @@
     if (room) $('load').click(); else toast('Pehle room banayein ya join karein');
   };
 
-  const saved = store.getItem('room');
+  const saved = LS.getItem('room');
   if (saved) enterRoom(saved);
 })();
 </script>
