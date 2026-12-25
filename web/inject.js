@@ -130,6 +130,7 @@
     x.setAttribute('style', (voOld || '') + VO_CSS);
     x.controls = true;
     x.setAttribute('data-sdvo', '1');
+    if (x.muted) { x.muted = false; x.volume = 1; }   // sites start muted and their unmute button is hidden in video-only view
     var d = x.ownerDocument;
     voStyle = d.createElement('style');
     // Hide the whole site (headers, menus, logos that sit above the player); only the video stays visible.
@@ -151,7 +152,7 @@
       if (!v) { emit({ t: 'novideo' }); return; }
       quietUntil = Date.now() + 1500;
       if (typeof m.pos === 'number' && isFinite(m.pos) && Math.abs(v.currentTime - m.pos) > 1) v.currentTime = m.pos;
-      if (m.playing === true) { var p = v.play(); if (p && p.catch) p.catch(function () { emit({ t: 'blocked' }); }); }
+      if (m.playing === true) { if (v.muted) { v.muted = false; v.volume = 1; } var p = v.play(); if (p && p.catch) p.catch(function () { emit({ t: 'blocked' }); }); }
       else if (m.playing === false) v.pause();
     }
   };
