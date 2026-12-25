@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Saath Dekho</title>
+<title>Humdum</title>
 <style>
   @font-face { font-family:Poppins; font-weight:400; src:url(fonts/poppins-400.woff2) format("woff2"); }
   @font-face { font-family:Poppins; font-weight:600; src:url(fonts/poppins-600.woff2) format("woff2"); }
@@ -863,6 +863,7 @@
   .nv-bar .nv-seek { flex:1; min-width:0; accent-color:var(--p); }
   .nv-bar .nv-time { font-size:12px; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; }
   body.dark .nv-bar { background:#262940; } body.dark .nv-bar .nv-full { background:#33375a; color:#c3c6ff; }
+  .logo, body.dark .logo { background:#141014 !important; box-shadow:none !important; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -870,10 +871,10 @@
 <header>
   <div class="bar">
     <div class="logo">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg width="26" height="26" viewBox="18 22 64 58" aria-hidden="true"><path fill="#E7A3B5" d="M50 76C22 58 20 40 30 32C38 26 46 30 50 37C54 30 62 26 70 32C80 40 78 58 50 76Z"/><path fill="#141014" d="M45 42L59 51L45 60Z"/></svg>
     </div>
     <div class="brand">
-      <h1>Saath Dekho</h1>
+      <h1>Humdum</h1>
       <p id="partnerTxt">Ek video, do dil</p>
     </div>
     <button id="callBtn" class="hdr-call hide" title="Voice call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
@@ -1130,12 +1131,12 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">Saath Dekho · v8 · 25 Dec</p>
+    <p class="appver" id="appVer">Humdum · v9 · 25 Dec</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></svg></b>Aage-peeche ho jayein to Chat mein Sync dabayein</div>
-      <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg></b>YouTube app mein Share → Saath Dekho se seedha video lagayein</div>
+      <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg></b>YouTube app mein Share → Humdum se seedha video lagayein</div>
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></b>Upar partner ki tasveer dabayein to unka phone vibrate hoga</div>
     </div>
   </section>
@@ -3281,7 +3282,7 @@
     if (window.Android) Android.copy(room); else { navigator.clipboard && navigator.clipboard.writeText(room); toast('Copy ho gaya'); }
   };
   $('shareCode').onclick = () => {
-    const t = '💞 Saath Dekho app kholo aur ye room code daalo: ' + room;
+    const t = '💞 Humdum app kholo aur ye room code daalo: ' + room;
     if (window.Android) Android.share(t); else { navigator.clipboard && navigator.clipboard.writeText(t); toast('Message copy ho gaya'); }
   };
   $('load').onclick = () => {
