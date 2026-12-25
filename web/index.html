@@ -893,6 +893,32 @@
   body.pip header, body.pip #tabs, body.pip main > *:not(#stageWrap), body.pip #stageWrap > *:not(#stage), body.pip #toast { display:none !important; }
   body.pip, body.pip main { padding:0 !important; margin:0 !important; background:#000 !important; overflow:hidden !important; }
   body.pip #stage { position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important; max-height:none !important; aspect-ratio:auto !important; border-radius:0 !important; z-index:50; }
+  /* shared memories */
+  .mem-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; } .mem-tabs::-webkit-scrollbar { display:none; }
+  .mem-tabs button { flex:none; border:0; border-radius:999px; padding:8px 12px; background:var(--in); color:inherit; font-size:13px; white-space:nowrap; }
+  .mem-tabs button.on { background:var(--p); color:#fff; }
+  .mem-pane { display:grid; gap:8px; }
+  .mem-pane textarea { width:100%; box-sizing:border-box; resize:vertical; min-height:72px; border-radius:14px; padding:10px 12px; font:inherit; border:1px solid var(--line, #0002); background:var(--in); color:inherit; }
+  .mem-pane > input { width:100%; box-sizing:border-box; }
+  .mem-list { display:grid; gap:8px; }
+  .mem-it { background:var(--in); border-radius:14px; padding:10px 12px; font-size:14px; white-space:pre-wrap; word-break:break-word; position:relative; }
+  .mem-it small { display:block; color:var(--mute); font-size:12px; margin-top:4px; white-space:normal; }
+  .mem-it .x { position:absolute; top:4px; right:6px; border:0; background:none; color:var(--mute); font-size:14px; padding:4px; }
+  .mem-it.mine { background:var(--pl); }
+  .mem-h { font-size:13px; margin-top:4px; }
+  .mem-chips { display:flex; flex-wrap:wrap; gap:6px; } .mem-chips button { border:0; border-radius:999px; padding:6px 10px; background:var(--pl); color:var(--p); font-size:12px; }
+  .env { display:flex; align-items:center; gap:10px; cursor:pointer; background:linear-gradient(135deg,#ffe3ec,#fff3d6); color:#5a3a46; }
+  body.dark .env { background:linear-gradient(135deg,#4a2636,#4a3a22); color:#ffe6ee; }
+  .env span { font-size:30px; } .env b { flex:1; }
+  .jar-box { display:grid; place-items:center; gap:8px; padding:8px 0; }
+  .jar { font-size:64px; } .jar.shake { animation:jarshake .5s ease 2; } @keyframes jarshake { 25% { transform:rotate(-12deg); } 75% { transform:rotate(12deg); } }
+  .jar-note { background:#fff8d6; color:#5b4a1e; border-radius:6px 16px 6px 16px; padding:12px 16px; max-width:90%; text-align:center; box-shadow:0 6px 18px #0002; animation:rise .4s ease both; }
+  .wish-btn { border:0; border-radius:12px; padding:6px 10px; margin-top:6px; background:var(--pl); color:var(--p); font-size:12px; }
+  .wish-btn.on { background:var(--ok); color:#fff; }
+  .dt-left { float:right; font-weight:700; color:var(--p); }
+  .sorry-ov { position:fixed; inset:0; z-index:80; background:#0008; display:grid; place-items:center; padding:20px; }
+  .sorry-box { background:var(--card, #fff); color:inherit; border-radius:24px; padding:24px; display:grid; gap:10px; text-align:center; max-width:320px; animation:rise .4s ease both; }
+  .sorry-face { font-size:72px; animation:tkbeat 1s ease-in-out infinite; } .sorry-box b { font-size:18px; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1051,9 +1077,51 @@
     <p class="mute-s">Dono is dabbe mein ungli rakhein. Ungliyan ek jagah milein to dono phone dhadkenge.</p>
     <div class="tk-pad" id="tkPad"><div class="tk-dot me hide" id="tkMe"></div><div class="tk-dot them hide" id="tkThem"></div><span class="tk-hint" id="tkHint">Yahan ungli rakhein</span></div>
     <div class="row tk-row">
-      <button type="button" class="btn-soft" id="beatBtn">💓 Apni dhadkan bhejo (3 baar)</button>
+      <button type="button" class="btn-soft" id="beatBtn">💓 Dhadkan bhejo</button>
+      <button type="button" class="btn-soft" id="sorryBtn">🥺 Sorry bolo</button>
     </div>
   </section>
+
+  <!-- Hum: shared memories -->
+  <section class="card hide tabpane" id="memCard" data-tab="us">
+    <span class="label">📚 Hamari yaadein</span>
+    <div class="mem-tabs" id="memTabs">
+      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button>
+    </div>
+    <div class="mem-pane" data-m="diary">
+      <p class="mute-s">Aaj ka din kaisa tha? Dono ek hi diary mein likhte hain.</p>
+      <textarea id="diIn" maxlength="1000" rows="3" placeholder="Aaj…"></textarea>
+      <button type="button" class="btn-main" id="diAdd">Diary mein likho</button>
+      <div id="diList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="letters">
+      <p class="mute-s">Khat likhein jo partner sirf us waqt kholein. Jab tak khola na jaye, band rahega.</p>
+      <div class="mem-chips" id="ltChips"><button type="button">udaas ho</button><button type="button">yaad aaye</button><button type="button">neend na aaye</button><button type="button">naraz ho</button><button type="button">bohat khush ho</button></div>
+      <input id="ltTi" maxlength="40" placeholder="Jab … (jaise: udaas ho)" autocomplete="off">
+      <textarea id="ltIn" maxlength="1000" rows="3" placeholder="Pyare khat ki baatein…"></textarea>
+      <button type="button" class="btn-main" id="ltAdd">Khat band karke bhejo</button>
+      <div id="ltList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="jar">
+      <p class="mute-s">Partner ki koi achi baat likh kar jar mein daalein. Dil udaas ho to ek parchi nikaalein.</p>
+      <div class="row"><input id="jrIn" maxlength="200" placeholder="Shukriya ke aap ne…" autocomplete="off"><button type="button" class="btn-main" id="jrAdd">Daalo</button></div>
+      <div class="jar-box"><div class="jar" id="jarView">🫙</div><button type="button" class="btn-soft" id="jrPick">Ek parchi nikalo</button><div class="jar-note hide" id="jrNote"></div></div>
+      <small class="mute-s" id="jrCount"></small>
+    </div>
+    <div class="mem-pane hide" data-m="wish">
+      <p class="mute-s">Jo cheez chahiye, likhein. Partner chupke se "Main laaunga" daba sakta hai, aap ko pata nahi chalega 🤫</p>
+      <div class="row"><input id="wsIn" maxlength="80" placeholder="Jaise: neeli chudiyan" autocomplete="off"><button type="button" class="btn-main" id="wsAdd">Jodo</button></div>
+      <b class="mem-h">Partner ki khwahishein</b><div id="wsThem" class="mem-list"></div>
+      <b class="mem-h">Meri khwahishein</b><div id="wsMine" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="dates">
+      <p class="mute-s">Saalgirah, birthday, pehli mulaqat… Har saal yaad dilaayenge.</p>
+      <input id="dtTi" maxlength="40" placeholder="Kya hai? (jaise: Sara ki saalgirah)" autocomplete="off">
+      <div class="row"><input id="dtIn" type="date"><button type="button" class="btn-main" id="dtAdd">Jodo</button></div>
+      <div id="dtList" class="mem-list"></div>
+    </div>
+  </section>
+  <div id="sorryOv" class="sorry-ov hide"><div class="sorry-box"><div class="sorry-face">🥺</div><b id="sorryTxt"></b><small>Maaf kar dein?</small><div class="row"><button type="button" class="btn-main" id="sorryYes">🤗 Maaf kiya</button><button type="button" class="btn-soft" id="sorryNo">😤 Abhi naraz</button></div></div></div>
 
   <!-- Hum: shared pet -->
   <section class="card hide tabpane" id="petCard" data-tab="us">
@@ -1223,7 +1291,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1423,7 +1491,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2433,6 +2501,116 @@
         if (m.end) tk.them = null; else if (Number.isFinite(m.x) && Number.isFinite(m.y)) { tk.them = { x: Math.min(1, Math.max(0, m.x)), y: Math.min(1, Math.max(0, m.y)) }; tk.themAt = Date.now(); if (tab !== 'us' && !tk.toasted) { tk.toasted = 1; toast('👆 ' + who + ' aap ko chhoona chahte hain — Hum tab kholein'); setTimeout(() => tk.toasted = 0, 15000); } }
         tkPaint(); return true;
     }
+    return false;
+  }
+
+  // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
+  // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates'];
+  let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
+  const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const memOf = k => mem.filter(x => x.k === k && !x.del);
+  function memSave() { if (mem.length > 600) mem = mem.filter(x => !x.del).slice(-500); store.setItem('mem', JSON.stringify(mem)); memRender(); }
+  function memPut(it) { it.ts = Date.now(); const i = mem.findIndex(x => x.id === it.id); if (i >= 0) mem[i] = it; else mem.push(it); memSave(); send({ t: 'mem', items: [it] }); }
+  function memNew(k, f) { memPut(Object.assign({ id: memId(), k, by: me, bn: myName(), at: Date.now() }, f)); }
+  function memDel(it) { memPut({ id: it.id, k: it.k, by: it.by, del: 1 }); }
+  const S = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+  function memClean(x) {
+    if (!x || typeof x.id !== 'string' || x.id.length > 20 || !MEM_KINDS.includes(x.k) || !Number.isFinite(x.ts) || typeof x.by !== 'string') return null;
+    const o = { id: x.id, k: x.k, ts: x.ts, by: x.by.slice(0, 40), bn: S(x.bn, 20), at: +x.at || x.ts };
+    if (x.del) { o.del = 1; return o; }
+    if (x.k === 'diary') o.tx = S(x.tx, 1000);
+    if (x.k === 'letters') { o.ti = S(x.ti, 40); o.tx = S(x.tx, 1000); o.op = +x.op || 0; }
+    if (x.k === 'jar') o.tx = S(x.tx, 200);
+    if (x.k === 'wish') { o.tx = S(x.tx, 80); o.res = S(x.res, 40); }
+    if (x.k === 'dates') { o.ti = S(x.ti, 40); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; if (!o.dt) return null; }
+    return o;
+  }
+  const memWho = it => it.by === me ? 'Aap' : (it.bn || partnerName);
+  const memWhen = t => { const d = new Date(t); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  function memEl(it, html, delOk) {
+    const d = document.createElement('div'); d.className = 'mem-it' + (it.by === me ? ' mine' : ''); d.innerHTML = html;
+    if (delOk && it.by === me) { const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.onclick = () => { if (confirm('Mita dein?')) memDel(it); }; d.appendChild(x); }
+    return d;
+  }
+  const empty = t => '<div class="wl-empty">' + t + '</div>';
+  function dtNext(dt) { const [y, m, d] = dt.split('-').map(Number), now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let n = new Date(t0.getFullYear(), m - 1, d); if (n < t0) n = new Date(t0.getFullYear() + 1, m - 1, d); return { days: Math.round((n - t0) / 864e5), yrs: n.getFullYear() - y }; }
+  function memRender() {
+    // diary
+    let box = $('diList'), L = memOf('diary').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Abhi kuch nahi likha. Pehla panna aap likhein ✍️');
+    L.slice(0, 60).forEach(it => box.appendChild(memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + memWhen(it.at) + '</small>', true)));
+    // letters
+    box = $('ltList'); L = memOf('letters').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Koi khat nahi. Partner ke liye pehla khat likhein 💌');
+    L.forEach(it => {
+      if (it.by !== me && !it.op) {
+        const d = memEl(it, '<span>✉️</span><b>Jab ' + esc2(it.ti) + '</b><small>' + esc2(memWho(it)) + ' ka band khat · dabayein</small>'); d.classList.add('env');
+        d.onclick = () => { if (!confirm('Yeh khat "jab ' + it.ti + '" ke liye hai. Abhi kholein?')) return; memPut(Object.assign({}, it, { op: Date.now() })); heartRain(); };
+        box.appendChild(d);
+      } else box.appendChild(memEl(it, '<b>💌 Jab ' + esc2(it.ti) + '</b>\n' + esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' ne likha · ' + (it.by === me ? (it.op ? 'khola gaya ' + ago(it.op) : 'abhi band hai 🔒') : 'aap ne khola ' + ago(it.op)) + '</small>', true));
+    });
+    // jar
+    const J = memOf('jar'); $('jrCount').textContent = J.length ? J.length + ' parchiyan jar mein' : 'Jar khaali hai';
+    // wishlist
+    const W = memOf('wish').sort((a, b) => b.at - a.at), them = W.filter(x => x.by !== me), mine = W.filter(x => x.by === me);
+    box = $('wsThem'); box.innerHTML = them.length ? '' : empty('Partner ne abhi kuch nahi likha');
+    them.forEach(it => { const d = memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + ago(it.at) + '</small>'); const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn' + (it.res ? ' on' : ''); b.textContent = it.res ? (it.res === me ? '✅ Aap laayenge (raaz hai)' : '✅ Koi laa raha hai') : '🎁 Main laaunga'; b.onclick = () => memPut(Object.assign({}, it, { res: it.res === me ? '' : me })); d.appendChild(b); box.appendChild(d); });
+    box = $('wsMine'); box.innerHTML = mine.length ? '' : empty('Apni khwahish likhein 🌟');
+    mine.forEach(it => box.appendChild(memEl(it, esc2(it.tx), true)));   // never shows who reserved it
+    // dates
+    box = $('dtList'); L = memOf('dates').map(it => Object.assign({ n: dtNext(it.dt) }, it)).sort((a, b) => a.n.days - b.n.days); box.innerHTML = L.length ? '' : empty('Koi tareekh nahi. Saalgirah ya birthday jodein 🎂');
+    L.forEach(it => box.appendChild(memEl(it, '<span class="dt-left">' + (it.n.days === 0 ? 'Aaj! 🎉' : it.n.days + ' din') + '</span><b>' + esc2(it.ti) + '</b><small>' + new Date(it.dt + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + (it.n.yrs > 0 ? ' · ' + it.n.yrs + ' saal' : '') + '</small>', true)));
+  }
+  document.querySelectorAll('#memTabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#memTabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('#memCard .mem-pane').forEach(p => p.classList.toggle('hide', p.dataset.m !== b.dataset.m));
+  });
+  const need = (el, msg) => { const v = $(el).value.trim(); if (!v) { toast(msg); $(el).focus(); } return v; };
+  $('diAdd').onclick = () => { const v = need('diIn', 'Pehle kuch likhein'); if (!v) return; memNew('diary', { tx: v }); $('diIn').value = ''; toast('📖 Diary mein likh diya'); };
+  document.querySelectorAll('#ltChips button').forEach(b => b.onclick = () => { $('ltTi').value = b.textContent; $('ltIn').focus(); });
+  $('ltAdd').onclick = () => { const ti = need('ltTi', 'Kab kholna hai? (jaise: udaas ho)'); if (!ti) return; const v = need('ltIn', 'Khat mein kuch likhein'); if (!v) return; memNew('letters', { ti: ti.replace(/^jab\s+/i, ''), tx: v, op: 0 }); $('ltTi').value = $('ltIn').value = ''; toast('💌 Khat band karke bhej diya'); };
+  $('jrAdd').onclick = () => { const v = need('jrIn', 'Pehle kuch likhein'); if (!v) return; memNew('jar', { tx: v }); $('jrIn').value = ''; $('jarView').classList.remove('shake'); void $('jarView').offsetWidth; $('jarView').classList.add('shake'); };
+  $('jrPick').onclick = () => {
+    const J = memOf('jar'), theirs = J.filter(x => x.by !== me), pool = theirs.length ? theirs : J;
+    if (!pool.length) { toast('Jar abhi khaali hai'); return; }
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    $('jarView').classList.remove('shake'); void $('jarView').offsetWidth; $('jarView').classList.add('shake');
+    setTimeout(() => { const n = $('jrNote'); n.classList.remove('hide'); n.innerHTML = esc2(it.tx) + '<br><small>— ' + esc2(memWho(it)) + '</small>'; }, 600);
+  };
+  $('wsAdd').onclick = () => { const v = need('wsIn', 'Pehle kuch likhein'); if (!v) return; memNew('wish', { tx: v, res: '' }); $('wsIn').value = ''; };
+  $('dtAdd').onclick = () => { const ti = need('dtTi', 'Tareekh ka naam likhein'); if (!ti) return; const dt = $('dtIn').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) { toast('Tareekh chunein'); return; } memNew('dates', { ti, dt }); $('dtTi').value = $('dtIn').value = ''; };
+  function memToday() {
+    const k = 'memToday' + new Date().toDateString(); if (sessionStorage.getItem(k)) return;
+    const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
+    if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
+  }
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi' };
+  function onMem(m, who) {
+    if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
+    if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
+    let changed = false;
+    m.items.slice(0, 400).forEach(raw => {
+      const it = memClean(raw); if (!it) return;
+      const i = mem.findIndex(x => x.id === it.id);
+      if (i >= 0 && mem[i].ts >= it.ts) return;
+      const isNew = i < 0;
+      if (isNew) mem.push(it); else mem[i] = it;
+      changed = true;
+      if (isNew && !it.del && it.by !== me && Date.now() - it.at < 864e5 && m.items.length < 5) toast(MEM_NEWS[it.k].replace('{w}', who));
+      if (!isNew && it.k === 'letters' && it.op && it.by === me && Date.now() - it.op < 60000) toast('💌 ' + who + ' ne aap ka khat khol liya');
+    });
+    if (changed) memSave();
+    return true;
+  }
+  memRender(); memToday();
+
+  // ---------- 🥺 Maafi ----------
+  $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
+  let sorryFrom = '';
+  $('sorryYes').onclick = () => { $('sorryOv').classList.add('hide'); send({ t: 'sorryR', ok: 1 }); heartRain(); toast('🤗 Maaf kar diya'); };
+  $('sorryNo').onclick = () => { $('sorryOv').classList.add('hide'); send({ t: 'sorryR', ok: 0 }); };
+  function onSorry(m, who) {
+    if (m.t === 'sorry') { sorryFrom = who; $('sorryTxt').textContent = who + ' dil se sorry keh rahe hain'; $('sorryOv').classList.remove('hide'); vib([200, 100, 200]); return true; }
+    if (m.t === 'sorryR') { if (m.ok) { heartRain(); toast('🤗 ' + who + ' ne maaf kar diya!'); vib([80, 60, 80]); } else toast('😤 ' + who + ' abhi naraz hain… thoda aur manaayein'); return true; }
     return false;
   }
 
