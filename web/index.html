@@ -942,6 +942,42 @@
   .c4 i.p1 { background:radial-gradient(circle at 35% 30%,#ff8a8a,#e53935); } .c4 i.p2 { background:radial-gradient(circle at 35% 30%,#fff38a,#fbc02d); }
   .c4 i.new { animation:c4drop .35s cubic-bezier(.3,1.4,.5,1); } @keyframes c4drop { from { transform:translateY(-260%); } }
   .c4 i.win { box-shadow:0 0 0 3px #fff, 0 0 14px #fff; }
+  /* deen tab */
+  .hj-today b { font-size:18px; display:block; }
+  .sher { font-family:var(--serif, Georgia, serif); font-size:18px; line-height:1.7; text-align:center; padding:14px 8px; white-space:pre-line; background:linear-gradient(135deg,#fff8e6,#fdeef4); color:#4a3340; border-radius:16px; }
+  body.dark .sher { background:linear-gradient(135deg,#3b3222,#3b2431); color:#f7e7ee; }
+  .sher small { display:block; font-family:inherit; font-size:13px; opacity:.7; margin-top:6px; }
+  .qk { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .qk button { aspect-ratio:1; border-radius:12px; border:0; background:var(--in); color:inherit; font-weight:700; font-size:14px; }
+  .qk button.mine { background:var(--pl); color:var(--p); box-shadow:inset 0 0 0 2px var(--p); }
+  .qk button.them { background:#e3e8ff; color:#3d4bb0; box-shadow:inset 0 0 0 2px #7c8cff; }
+  body.dark .qk button.them { background:#2a2f55; color:#c5ccff; }
+  .qk button.done { background:var(--ok); color:#fff; box-shadow:none; }
+  .qk-bar { height:10px; border-radius:6px; background:var(--in); overflow:hidden; } .qk-bar i { display:block; height:100%; width:0; background:var(--ok); transition:width .4s; }
+  .nz-row { display:grid; grid-template-columns:70px 1fr; align-items:center; gap:8px; font-size:13px; font-weight:600; }
+  .nz { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .nz button { border:0; border-radius:12px; padding:8px 2px; background:var(--in); color:inherit; font-size:11.5px; }
+  .nz button.on { background:var(--ok); color:#fff; }
+  .rt { display:grid; gap:8px; border-top:1px solid #0001; padding-top:12px; }
+  .rt-form { display:grid; gap:8px; margin:8px 0; } .rt-form input { width:100%; box-sizing:border-box; }
+  .rt-days { display:flex; gap:4px; } .rt-days button { flex:1; border:0; border-radius:10px; padding:7px 0; background:var(--in); color:inherit; font-size:12px; } .rt-days button.on { background:var(--p); color:#fff; }
+  #wkForm { display:grid; gap:8px; } #wkForm input { width:100%; box-sizing:border-box; }
+  .sl-lock { background:linear-gradient(135deg,#e8f0ff,#f3e8ff); color:#46406a; } body.dark .sl-lock { background:linear-gradient(135deg,#262f4a,#33264a); color:#e6e1ff; }
+  .gh-done { text-decoration:line-through; opacity:.55; }
+  .tot { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; } .tot span { color:var(--mute); font-size:13px; }
+  .tot button { border:0; border-radius:16px; padding:18px 8px; min-height:70px; background:var(--in); color:inherit; font-weight:700; font-size:15px; }
+  .tot button.on { background:var(--p); color:#fff; } .tot button.them { box-shadow:inset 0 0 0 3px #7c8cff; }
+  .ak-need { text-align:center; font-weight:700; padding:8px; border-radius:12px; background:var(--pl); color:var(--p); }
+  .ak-log { max-height:240px; overflow:auto; }
+  .focus-t { font-size:46px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+  .focus-t:empty { display:none; }
+  .wo-move { text-align:center; font-size:17px; font-weight:600; padding:10px; border-radius:14px; background:var(--in); }
+  #focusCard select { flex:1; }
+  .tc-pad { width:100%; height:120px; border:0; border-radius:20px; background:linear-gradient(135deg,#e8e0ff,#ffe3ec); color:#5a3a6a; display:grid; place-content:center; touch-action:manipulation; user-select:none; }
+  body.dark .tc-pad { background:linear-gradient(135deg,#2a2645,#3a2433); color:#f3e6ff; } .tc-pad b { font-size:40px; } .tc-pad:active { transform:scale(.98); }
+  .sky { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .sky:empty { display:none; }
+  .sky div { background:var(--in); border-radius:14px; padding:10px; font-size:13px; } .sky b { font-size:22px; display:block; }
+  #avThem { box-shadow:0 0 0 3px var(--pglow, transparent), 0 0 16px var(--pglow, transparent); transition:box-shadow .6s; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1116,6 +1152,31 @@
       <div class="row"><input id="dqIn" maxlength="200" placeholder="Aap ka jawab…" autocomplete="off"><button type="button" class="btn-main" id="dqGo">Bhejo</button></div>
       <div id="dqOut" class="mute-s"></div>
     </div>
+    <div class="rt">
+      <b>🌤️ Dono shehron ka aasman</b>
+      <div id="skyOut" class="sky"></div>
+      <div class="row"><input id="cityIn" maxlength="40" placeholder="Aap ka shehar (jaise Lahore)" autocomplete="off"><button type="button" class="btn-soft" id="citySet">Save</button></div>
+    </div>
+    <div class="rt">
+      <b>😴 Neend ke ghante</b>
+      <small class="mute-s" id="qhTxt"></small>
+      <div class="row"><input id="qhFr" type="time" value="23:30"><input id="qhTo" type="time" value="07:00"><button type="button" class="btn-soft" id="qhSet">Save</button></div>
+    </div>
+    <div class="rt">
+      <b>🗓️ Hamara routine</b>
+      <div class="st-them" id="rtNow"></div>
+      <details><summary class="mute-s">Apna routine likhein (ek baar)</summary>
+        <div class="rt-form"><input id="rtLb" maxlength="30" placeholder="Jaise: Office, Gym, Class" autocomplete="off"><div class="row"><input id="rtFr" type="time" value="09:00"><input id="rtTo" type="time" value="17:00"></div>
+        <div class="rt-days" id="rtDays"></div><button type="button" class="btn-main" id="rtAdd">Jodo</button></div>
+        <div id="rtMine" class="mem-list"></div>
+      </details>
+    </div>
+    <div class="dq">
+      <b>📝 Hafte ka check-in</b>
+      <small class="mute-s" id="wkNote"></small>
+      <div id="wkForm"><input id="wk0" maxlength="200" placeholder="Is hafte kya acha laga?" autocomplete="off"><input id="wk1" maxlength="200" placeholder="Kya bura laga / kya mushkil tha?" autocomplete="off"><input id="wk2" maxlength="200" placeholder="Agle hafte mujh se kya chahiye?" autocomplete="off"><button type="button" class="btn-main" id="wkGo">Jama karo</button></div>
+      <div id="wkOut"></div>
+    </div>
     <div class="plant"><span id="plantE">🌱</span><div><b id="plantT">Pyaar ka paudha</b><small id="plantS" class="mute-s"></small></div></div>
     <div class="tb">
       <b>📿 Saath tasbeeh</b>
@@ -1131,11 +1192,26 @@
     </div>
   </section>
 
+  <!-- Hum: tap code + resolve a fight -->
+  <section class="card hide tabpane" id="tapCard" data-tab="us">
+    <span class="label">📳 Tap code</span>
+    <p class="mute-s">Neeche dabba jitni baar thap-thapaayein, partner ka phone utni baar kaanpega aur matlab dikhayega. Lamba dabayein = "call karo".</p>
+    <button type="button" class="tc-pad" id="tcPad"><b id="tcN">👆</b><small>Thap thapaao</small></button>
+    <details><summary class="mute-s">Apne ishaare badlein</summary><div id="tcEdit" class="rt-form"></div><button type="button" class="btn-main" id="tcSave">Dono ke liye save karo</button></details>
+  </section>
+  <section class="card hide tabpane" id="nrCard" data-tab="us">
+    <span class="label">🕊️ Naraazgi suljhao</span>
+    <p class="mute-s">Jhagde ke baad dono akele mein likhein. Dono ke likhne ke baad hi dono ki baat khulegi — phir pyaar se baat karein.</p>
+    <div id="nrForm" class="rt-form"><input id="nr0" maxlength="200" placeholder="Mujhe kya bura laga…" autocomplete="off"><input id="nr1" maxlength="200" placeholder="Mujhe kya chahiye…" autocomplete="off"><button type="button" class="btn-main" id="nrGo">Chupke se jama karo</button></div>
+    <div id="nrOut"></div>
+    <button type="button" class="btn-soft hide" id="nrDone">🤝 Sulah ho gayi</button>
+  </section>
+
   <!-- Hum: shared memories -->
   <section class="card hide tabpane" id="memCard" data-tab="us">
     <span class="label">📚 Hamari yaadein</span>
     <div class="mem-tabs" id="memTabs">
-      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button>
+      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button><button type="button" data-m="slow">🐌 Der se</button><button type="button" data-m="ghar">🛒 Ghar</button><button type="button" data-m="song">🎵 Gaane</button><button type="button" data-m="promise">🤝 Waaday</button><button type="button" data-m="xd">📓 Baari diary</button>
     </div>
     <div class="mem-pane" data-m="diary">
       <p class="mute-s">Aaj ka din kaisa tha? Dono ek hi diary mein likhte hain.</p>
@@ -1170,6 +1246,38 @@
       <b class="mem-h">Mujhe mile coupon</b><div id="cpThem" class="mem-list"></div>
       <b class="mem-h">Main ne diye</b><div id="cpMine" class="mem-list"></div>
     </div>
+    <div class="mem-pane hide" data-m="slow">
+      <p class="mute-s">Khat ya paigham likhein jo baad mein pahunche — jaise subah uthte hi. Tab tak partner ko sirf "raaste mein hai" dikhega.</p>
+      <textarea id="slIn" maxlength="1000" rows="3" placeholder="Jab yeh pahunche…"></textarea>
+      <div class="row"><select id="slWhen"><option value="60">1 ghante baad</option><option value="180">3 ghante baad</option><option value="360" selected>6 ghante baad (shehar ki doori 🐌)</option><option value="720">12 ghante baad</option><option value="am">Kal subah 8 baje ☀️</option><option value="pm">Aaj raat 10 baje 🌙</option><option value="x">Khud waqt chunein…</option></select></div>
+      <input id="slAt" type="datetime-local" class="hide">
+      <button type="button" class="btn-main" id="slAdd">Bhejo</button>
+      <div id="slList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="ghar">
+      <p class="mute-s">Ghar ka saudaa, kaam, aur "jab milenge tab lena" — dono ka ek list.</p>
+      <div class="row"><input id="ghIn" maxlength="80" placeholder="Jaise: doodh, dawai, parde" autocomplete="off"><button type="button" class="btn-main" id="ghAdd">Jodo</button></div>
+      <div id="ghList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="song">
+      <p class="mute-s">Gaane ka link aur woh line jo sirf aap ke liye hai. "Saath suno" se dono saath sunenge.</p>
+      <input id="sgLk" maxlength="300" placeholder="YouTube / gaane ka link" inputmode="url" autocomplete="off">
+      <input id="sgTx" maxlength="120" placeholder="Ye line tumhare liye… (jaise: Tum hi ho)" autocomplete="off">
+      <button type="button" class="btn-main" id="sgAdd">Dedicate karo 🎵</button>
+      <div id="sgList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="promise">
+      <p class="mute-s">Jo waaday kiye — "agle mahine milne aaunga", "roz raat call". Poora ho to tick karein.</p>
+      <div class="row"><input id="prIn" maxlength="120" placeholder="Main waada karta/karti hoon ke…" autocomplete="off"><button type="button" class="btn-main" id="prAdd">Jodo</button></div>
+      <div id="prList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="xd">
+      <p class="mute-s">Ek diary jo baari baari chalti hai: aap likhein, phir diary partner ke paas "chali jaati" hai jab tak woh na likhein.</p>
+      <div class="ak-need" id="xdWho"></div>
+      <textarea id="xdIn" maxlength="1500" rows="4" placeholder="Pyari diary…"></textarea>
+      <button type="button" class="btn-main" id="xdAdd">Likh kar partner ko do 📓</button>
+      <div id="xdList" class="mem-list"></div>
+    </div>
     <div class="mem-pane hide" data-m="dates">
       <p class="mute-s">Saalgirah, birthday, pehli mulaqat… Har saal yaad dilaayenge.</p>
       <input id="dtTi" maxlength="40" placeholder="Kya hai? (jaise: Sara ki saalgirah)" autocomplete="off">
@@ -1202,6 +1310,33 @@
   </section>
 
   <!-- Tab: Khel -->
+  <section class="card hide tabpane" id="totCard" data-tab="play">
+    <span class="label">🤔 Ye ya Woh?</span>
+    <div class="tot"><button type="button" id="totA"></button><span>ya</span><button type="button" id="totB"></button></div>
+    <div id="totOut" class="mute-s"></div>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="totNext">Agla sawal</button><small class="mute-s" id="totScore"></small></div>
+  </section>
+  <section class="card hide tabpane" id="akCard" data-tab="play">
+    <span class="label">🎤 Antakshari / Baitbazi</span>
+    <div class="mem-tabs" id="akMode"><button type="button" data-k="ak" class="on">🎵 Antakshari (gaane)</button><button type="button" data-k="bb">✍️ Baitbazi (sher)</button></div>
+    <div class="ak-need" id="akNeed">Koi bhi gaana likh kar shuru karein</div>
+    <div class="row"><input id="akIn" maxlength="150" placeholder="Gaane ki line…" autocomplete="off"><button type="button" class="btn-main" id="akGo">Bhejo</button></div>
+    <div id="akLog" class="mem-list ak-log"></div>
+    <button type="button" class="btn-soft" id="akNew">Naya khel</button>
+  </section>
+  <section class="card hide tabpane" id="focusCard" data-tab="play">
+    <span class="label">⏱️ Saath padhai / kaam</span>
+    <p class="mute-s">Dono phone rakh kar kaam karein. Timer dono ke paas ek saath chalega.</p>
+    <div class="focus-t" id="focusT">25:00</div>
+    <div class="row tk-row"><select id="focusMin"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select><button type="button" class="btn-main" id="focusGo">Shuru</button><button type="button" class="btn-soft hide" id="focusStop">Roko</button></div>
+    <small class="mute-s" id="focusTxt"></small>
+  </section>
+  <section class="card hide tabpane" id="woCard" data-tab="play">
+    <span class="label">🧘 Saath warzish (8 min)</span>
+    <div class="wo-move" id="woMove">Halki stretching, dono ek saath</div>
+    <div class="focus-t" id="woT"></div>
+    <div class="row tk-row"><button type="button" class="btn-main" id="woGo">Saath shuru karo</button><button type="button" class="btn-soft hide" id="woStop">Roko</button></div>
+  </section>
   <section class="card hide tabpane" id="c4Card" data-tab="play">
     <span class="label">🔴🟡 Char ki line</span>
     <p class="mute-s" id="c4Txt">Baari baari goti girayein. Jo pehle 4 ek line mein laaye, woh jeete.</p>
@@ -1311,6 +1446,51 @@
   </section>
 
   <!-- Tab: Room -->
+  <!-- Tab: Deen -->
+  <section class="card hide tabpane" id="hijriCard" data-tab="deen">
+    <span class="label">🌙 Islami tareekh</span>
+    <div class="hj-today"><b id="hjToday"></b><small id="hjJumma" class="mute-s"></small></div>
+    <div id="hjList" class="mem-list"></div>
+    <button type="button" class="btn-soft" id="eidCard">💌 Mubarakbaad ka card bhejo</button>
+    <small class="mute-s">Tareekhein hisaab se hain — chaand dekhne par ek din aage peeche ho sakti hain.</small>
+  </section>
+  <section class="card hide tabpane" id="eidiCard" data-tab="deen">
+    <span class="label">🧧 Eidi lifafa</span>
+    <p class="mute-s" id="eidiNext"></p>
+    <div class="row"><input id="eidiIn" maxlength="200" placeholder="Eidi: pyaar bhara paigham ya waada (jaise: nayi chudiyan 💝)" autocomplete="off"><button type="button" class="btn-main" id="eidiAdd">Band karo</button></div>
+    <div id="eidiList" class="mem-list"></div>
+  </section>
+  <section class="card hide tabpane" id="sunnahCard" data-tab="deen">
+    <span class="label">💑 Aaj ki Sunnah</span>
+    <div class="sher" id="snTxt"></div>
+    <div class="row tk-row"><button type="button" class="btn-main" id="snDo">✓ Aaj main ne kiya</button></div>
+    <small class="mute-s" id="snWho"></small>
+  </section>
+  <section class="card hide tabpane" id="sherCard" data-tab="deen">
+    <span class="label">✍️ Aaj ka sher</span>
+    <div class="sher" id="sherTxt"></div>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="sherNext">Aur sher</button><button type="button" class="btn-main" id="sherSend">Partner ko bhejo</button></div>
+  </section>
+  <section class="card hide tabpane" id="quranCard" data-tab="deen">
+    <span class="label">📖 Quran khatam saath</span>
+    <p class="mute-s">Pare baant lein: khaali para dabayein to woh aap ka, dobara dabayein to "parh liya" ✓. Partner ke pare doosre rang mein.</p>
+    <div class="qk-bar"><i id="qkBar"></i></div><small class="mute-s" id="qkTxt"></small>
+    <div class="qk" id="qkGrid"></div>
+    <button type="button" class="btn-soft hide" id="qkNew">🎉 Naya khatam shuru karein</button>
+  </section>
+  <section class="card hide tabpane" id="namazCard" data-tab="deen">
+    <span class="label">🕌 Aaj ki namaz</span>
+    <div class="nz-row"><span>Aap</span><div class="nz" id="nzMine"></div></div>
+    <div class="nz-row"><span id="nzThemName">Partner</span><div class="nz" id="nzThem"></div></div>
+    <small class="mute-s">Partner ki kisi namaz par dabayein to unhein pyaar se yaad dilaya jayega.</small>
+  </section>
+  <section class="card hide tabpane" id="duaCard" data-tab="deen">
+    <span class="label">🤲 Duaein</span>
+    <p class="mute-s">Apni dua likhein, partner "Ameen" kahega. Qubool ho jaye to ✨ dabayein.</p>
+    <div class="row"><input id="duaIn" maxlength="150" placeholder="Ya Allah…" autocomplete="off"><button type="button" class="btn-main" id="duaAdd">Likho</button></div>
+    <div id="duaList" class="mem-list"></div>
+  </section>
+
   <section class="card hide tabpane" id="roomCard" data-tab="room">
     <div class="room-head">
       <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3"/></svg></span>Aapka room</span>
@@ -1338,6 +1518,7 @@
   <button data-tab="chat"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 19.8l1.1-4A8 8 0 1 1 20 11.5z"/></svg></b>Chat<span class="badge hide" id="chatBadge">0</span></button>
   <button data-tab="play"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.3" r=".9" fill="currentColor"/><circle cx="17.6" cy="13.7" r=".9" fill="currentColor"/></svg></b>Khel</button>
   <button data-tab="us"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></b>Hum</button>
+  <button data-tab="deen"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 1 1 10 4.6a6 6 0 0 0 9 9.9z"/><path d="M17 4l.7 1.6 1.6.7-1.6.7L17 8.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg></b>Deen</button>
   <button data-tab="room"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3"/></svg></b>Room</button>
 </nav>
 
@@ -1353,7 +1534,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1553,7 +1734,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2299,7 +2480,7 @@
   // ================= Fun features =================
   const rid = () => Math.random().toString(36).slice(2, 10);
   // Android blocks web vibration until the page is tapped, so use the app's own vibrator.
-  const vib = p => { try { if (window.Android && Android.vibrate) Android.vibrate(JSON.stringify([].concat(p))); else if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+  const vib = p => { try { if (typeof qhMine === 'function' && qhMine()) return; if (window.Android && Android.vibrate) Android.vibrate(JSON.stringify([].concat(p))); else if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
 
   // ---------- Big overlay (countdowns, nudges) ----------
   let bigTimer = 0;
@@ -2568,7 +2749,7 @@
 
   // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
   // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
-  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon'];
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd'];
   let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
   const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const memOf = k => mem.filter(x => x.k === k && !x.del);
@@ -2585,6 +2766,15 @@
     if (x.k === 'letters') { o.ti = S(x.ti, 40); o.tx = S(x.tx, 1000); o.op = +x.op || 0; }
     if (x.k === 'jar') o.tx = S(x.tx, 200);
     if (x.k === 'wish') { o.tx = S(x.tx, 80); o.res = S(x.res, 40); }
+    if (x.k === 'slow') { o.tx = S(x.tx, 1000); o.due = +x.due || o.at; }
+    if (x.k === 'ghar') { o.tx = S(x.tx, 80); o.dn = +x.dn || 0; o.dw = S(x.dw, 20); }
+    if (x.k === 'song') { o.tx = S(x.tx, 120); o.lk = /^https?:\/\//i.test(x.lk || '') ? S(x.lk, 300) : ''; }
+    if (x.k === 'rt') { o.lb = S(x.lb, 30); o.fr = /^\d\d:\d\d$/.test(x.fr) ? x.fr : '00:00'; o.to = /^\d\d:\d\d$/.test(x.to) ? x.to : '00:00'; o.dy = /^[01]{7}$/.test(x.dy) ? x.dy : '1111111'; }
+    if (x.k === 'eidi') { o.tx = S(x.tx, 200); o.due = +x.due || o.at; o.nm = S(x.nm, 30); }
+    if (x.k === 'promise') { o.tx = S(x.tx, 120); o.dn = +x.dn || 0; }
+    if (x.k === 'xd') o.tx = S(x.tx, 1500);
+    if (x.k === 'para') { o.p = Math.max(0, Math.min(30, x.p | 0)); o.r = Math.max(1, x.r | 0); o.dn = +x.dn || 0; }
+    if (x.k === 'dua') { o.tx = S(x.tx, 150); o.am = +x.am || 0; o.ok = +x.ok || 0; }
     if (x.k === 'coupon') { o.tx = S(x.tx, 80); o.used = +x.used || 0; }
     if (x.k === 'dates') { o.ti = S(x.ti, 40); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; if (!o.dt) return null; }
     return o;
@@ -2599,6 +2789,9 @@
   const empty = t => '<div class="wl-empty">' + t + '</div>';
   function dtNext(dt) { const [y, m, d] = dt.split('-').map(Number), now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let n = new Date(t0.getFullYear(), m - 1, d); if (n < t0) n = new Date(t0.getFullYear() + 1, m - 1, d); return { days: Math.round((n - t0) / 864e5), yrs: n.getFullYear() - y }; }
   function memRender() {
+    try { deenRender(); } catch (e) { }       // defined further down; skipped until the page has finished loading
+    try { more2Render(); } catch (e) { }
+    try { more3Render(); } catch (e) { }
     // diary
     let box = $('diList'), L = memOf('diary').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Abhi kuch nahi likha. Pehla panna aap likhein ✍️');
     L.slice(0, 60).forEach(it => box.appendChild(memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + memWhen(it.at) + '</small>', true)));
@@ -2654,7 +2847,7 @@
     const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
     if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
   }
-  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya' };
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di' };
   function onMem(m, who) {
     if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
     if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
@@ -2666,7 +2859,9 @@
       const isNew = i < 0;
       if (isNew) mem.push(it); else mem[i] = it;
       changed = true;
-      if (isNew && !it.del && it.by !== me && Date.now() - it.at < 864e5 && m.items.length < 5) toast(MEM_NEWS[it.k].replace('{w}', who));
+      if (isNew && !it.del && it.by !== me && Date.now() - it.at < 864e5 && m.items.length < 5 && MEM_NEWS[it.k]) toast(MEM_NEWS[it.k].replace('{w}', who));
+      if (!isNew && it.k === 'dua' && it.am && it.by === me && Date.now() - it.am < 60000) toast('🤲 ' + who + ' ne aap ki dua par Ameen kaha');
+      if (!isNew && it.k === 'para' && it.dn && it.by !== me && Date.now() - it.dn < 60000) toast('📖 ' + who + ' ne para ' + it.p + ' mukammal kiya');
       if (!isNew && it.k === 'coupon' && it.used && it.by === me && Date.now() - it.used < 60000) { toast('🎟️ ' + who + ' ne coupon use kiya: ' + it.tx); vib([80, 60, 80]); }
       if (!isNew && it.k === 'letters' && it.op && it.by === me && Date.now() - it.op < 60000) toast('💌 ' + who + ' ne aap ka khat khol liya');
     });
@@ -2784,6 +2979,344 @@
     return false;
   }
   c4Render();
+
+  // ---------- 🕌 Deen: hijri dates, sher, Quran khatam, namaz, duas ----------
+  const HM = ['Muharram', 'Safar', 'Rabi ul Awwal', 'Rabi us Sani', 'Jumada al Awwal', 'Jumada al Sani', 'Rajab', 'Shaban', 'Ramzan', 'Shawwal', 'Zil Qadah', 'Zil Hajj'];
+  const HEV = [[9, 1, '🌙 Ramzan shuru'], [10, 1, '🎉 Eid ul Fitr'], [12, 10, '🐐 Eid ul Azha'], [8, 15, '✨ Shab-e-Barat'], [3, 12, '🌹 12 Rabi ul Awwal'], [7, 27, '🌌 Shab-e-Meraj'], [1, 10, '🖤 Ashura'], [1, 1, '📅 Islami naya saal'], [9, 27, '🌟 Laylat ul Qadr (27 Ramzan)']];
+  let hjFmt = null; try { hjFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) {}
+  const hj = d => { if (!hjFmt) return null; const p = {}; hjFmt.formatToParts(d).forEach(x => p[x.type] = x.value); return { d: +p.day, m: +p.month, y: parseInt(p.year) }; };
+  function hijriRender() {
+    const now = new Date(), t = hj(now);
+    if (!t) { $('hjToday').textContent = 'Islami calendar is phone par dastyab nahi'; return; }
+    $('hjToday').textContent = t.d + ' ' + HM[t.m - 1] + ' ' + t.y + ' AH';
+    $('hjJumma').textContent = now.getDay() === 5 ? '🕌 Jumma Mubarak!' : 'Jumma mein ' + ((5 - now.getDay() + 7) % 7) + ' din';
+    const seen = new Set(), out = [];
+    for (let k = 0; k < 400 && out.length < 6; k++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k), x = hj(d); HEV.forEach(([m, dd, nm]) => { if (x.m === m && x.d === dd && !seen.has(nm)) { seen.add(nm); out.push({ nm, k, d }); } }); }
+    const box = $('hjList'); box.innerHTML = '';
+    out.forEach(e => { const el = document.createElement('div'); el.className = 'mem-it'; el.innerHTML = '<span class="dt-left">' + (e.k === 0 ? 'Aaj! 🎉' : e.k + ' din') + '</span><b>' + e.nm + '</b><small>' + e.d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '</small>'; box.appendChild(el); });
+  }
+  $('eidCard').onclick = () => { const t = hj(new Date()); const msg = t && t.m === 10 && t.d <= 3 ? 'Eid Mubarak! 🌙✨' : t && t.m === 12 && t.d >= 10 && t.d <= 13 ? 'Eid ul Azha Mubarak! 🐐✨' : t && t.m === 9 ? 'Ramzan Mubarak! 🌙' : new Date().getDay() === 5 ? 'Jumma Mubarak! 🕌' : 'Allah aap ko hamesha khush rakhe 🤲💕'; send({ t: 'eidc', tx: msg }); toast('💌 Bhej diya: ' + msg); };
+  const SHER = [
+    ['Hazaaron khwahishen aisi ke har khwahish pe dam nikle\nBohat nikle mere armaan lekin phir bhi kam nikle', 'Ghalib'],
+    ['Tum mere paas hote ho goya\nJab koi doosra nahin hota', 'Momin'],
+    ['Sitaaron se aage jahan aur bhi hain\nAbhi ishq ke imtihan aur bhi hain', 'Iqbal'],
+    ['Nazuki us ke lab ki kya kahiye\nPankhudi ik gulaab ki si hai', 'Mir'],
+    ['Un ke dekhe se jo aa jaati hai munh par raunaq\nWoh samajhte hain ke beemar ka haal acha hai', 'Ghalib'],
+    ['Ye na thi hamari qismat ke visaal-e-yaar hota\nAgar aur jeete rehte yahi intezaar hota', 'Ghalib'],
+    ['Ishq ne Ghalib nikamma kar diya\nWarna hum bhi aadmi the kaam ke', 'Ghalib'],
+    ['Khudi ko kar buland itna ke har taqdeer se pehle\nKhuda bande se khud pooche bata teri raza kya hai', 'Iqbal'],
+    ['Patta patta boota boota haal hamara jaane hai\nJaane na jaane gul hi na jaane baagh to saara jaane hai', 'Mir'],
+    ['Dil-e-nadaan tujhe hua kya hai\nAakhir is dard ki dawa kya hai', 'Ghalib'],
+    ['Mohabbat mein nahin hai farq jeene aur marne ka\nUsi ko dekh kar jeete hain jis kaafir pe dam nikle', 'Ghalib'],
+    ['Ishq par zor nahin hai ye woh aatish Ghalib\nKe lagaaye na lage aur bujhaaye na bane', 'Ghalib'],
+    ['Aah ko chahiye ik umr asar hone tak\nKaun jeeta hai teri zulf ke sar hone tak', 'Ghalib'],
+    ['Tu shaheen hai parwaz hai kaam tera\nTere saamne aasmaan aur bhi hain', 'Iqbal'],
+    ['Nahin hai na-umeed Iqbal apni kisht-e-veeran se\nZara nam ho to ye mitti bohat zarkhez hai saaqi', 'Iqbal'],
+    ['Raah-e-door-e-ishq mein rota hai kya\nAage aage dekhiye hota hai kya', 'Mir'],
+    ['Hum ko maloom hai jannat ki haqeeqat lekin\nDil ke khush rakhne ko Ghalib ye khayal acha hai', 'Ghalib'],
+    ['Koi umeed bar nahin aati\nKoi soorat nazar nahin aati', 'Ghalib'],
+  ];
+  let sherI = Math.floor(Date.now() / 864e5) % SHER.length;
+  const sherShow = i => { $('sherTxt').innerHTML = esc2(SHER[i][0]) + '<small>— ' + SHER[i][1] + '</small>'; };
+  $('sherNext').onclick = () => { sherI = (sherI + 1) % SHER.length; sherShow(sherI); };
+  $('sherSend').onclick = () => { send({ t: 'sher', i: sherI }); toast('✍️ Sher bhej diya'); };
+  // Quran: one mem item per para and khatam round; para 0 marks the start of a round
+  const qkRound = () => Math.max(1, ...memOf('para').map(x => x.r));
+  function qkRender() {
+    const R = qkRound(), P = {}; memOf('para').filter(x => x.r === R && x.p > 0).forEach(x => P[x.p] = x);
+    const g = $('qkGrid'); g.innerHTML = ''; let done = 0;
+    for (let p = 1; p <= 30; p++) {
+      const it = P[p], b = document.createElement('button'); b.type = 'button'; b.textContent = it && it.dn ? '✓' : p;
+      if (it) b.className = it.dn ? 'done' : it.by === me ? 'mine' : 'them';
+      if (it && it.dn) done++;
+      b.title = it ? (memWho(it) + (it.dn ? ' ne parh liya' : ' parhenge')) : 'Khaali';
+      b.onclick = () => {
+        if (it && it.by !== me) { toast('Para ' + p + ' ' + memWho(it) + ' ka hai' + (it.dn ? ' — mukammal ✓' : '')); return; }
+        if (!it) memNew('para', { p, r: R, dn: 0 });
+        else if (!it.dn) { memPut(Object.assign({}, it, { dn: Date.now() })); toast('📖 MashaAllah! Para ' + p + ' mukammal'); }
+        else if (confirm('Para ' + p + ' wapas khaali kar dein?')) memDel(it);
+      };
+      g.appendChild(b);
+    }
+    $('qkBar').style.width = (done / 30 * 100) + '%';
+    $('qkTxt').textContent = 'Khatam #' + R + ' · ' + done + '/30 pare mukammal';
+    $('qkNew').classList.toggle('hide', done < 30);
+  }
+  $('qkNew').onclick = () => { memNew('para', { p: 0, r: qkRound() + 1, dn: 0 }); heartRain(); toast('🤲 Allah qubool farmaye. Naya khatam shuru'); };
+  function duaRender() {
+    const box = $('duaList'), L = memOf('dua').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Pehli dua likhein 🤲');
+    L.forEach(it => {
+      const d = memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + ago(it.at) + (it.am ? ' · 🤲 Ameen' : '') + (it.ok ? ' · ✨ Qubool hui, Alhamdulillah' : '') + '</small>', true);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn' + (it.am || it.ok ? ' on' : '');
+      if (it.by !== me) { b.textContent = it.am ? '🤲 Ameen kaha' : '🤲 Ameen'; b.onclick = () => { if (!it.am) memPut(Object.assign({}, it, { am: Date.now() })); }; }
+      else { b.textContent = it.ok ? '✨ Qubool hui' : '✨ Qubool ho gayi?'; b.onclick = () => { memPut(Object.assign({}, it, { ok: it.ok ? 0 : Date.now() })); if (!it.ok) heartRain(); }; }
+      d.appendChild(b); box.appendChild(d);
+    });
+  }
+  $('duaAdd').onclick = () => { const v = need('duaIn', 'Dua likhein'); if (!v) return; memNew('dua', { tx: v }); $('duaIn').value = ''; };
+  // namaz: today's five for me and partner
+  const NZ = ['Fajr', 'Zuhr', 'Asr', 'Maghrib', 'Isha'];
+  let nz = (() => { try { return JSON.parse(store.getItem('nz') || 'null'); } catch (e) { return null; } })();
+  const nzDay = () => dqDayKey(new Date());
+  function nzFix() { if (!nz || nz.d !== nzDay()) nz = { d: nzDay(), mine: [0, 0, 0, 0, 0], them: [0, 0, 0, 0, 0], tw: nz && nz.tw || '' }; }
+  function nzRender() {
+    nzFix(); $('nzThemName').textContent = nz.tw || partnerName;
+    const row = (id, arr, mine) => { const box = $(id); box.innerHTML = ''; NZ.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (arr[i] ? '✓ ' : '') + n; b.classList.toggle('on', !!arr[i]);
+      b.onclick = () => { if (mine) { nz.mine[i] = nz.mine[i] ? 0 : 1; store.setItem('nz', JSON.stringify(nz)); send({ t: 'nz', d: nz.d, v: nz.mine }); nzRender(); if (nz.mine.every(Boolean)) { heartRain(); toast('🕌 Aaj ki paanchon namazein, MashaAllah!'); } }
+        else if (!arr[i]) { send({ t: 'nzr', i }); toast('💌 ' + (nz.tw || partnerName) + ' ko ' + n + ' ki yaad dilaayi'); } }; box.appendChild(b); }); };
+    row('nzMine', nz.mine, true); row('nzThem', nz.them, false);
+  }
+  function deenRender() { qkRender(); duaRender(); }
+  function onDeen(m, who) {
+    switch (m.t) {
+      case 'hello': nzFix(); if (nz.mine.some(Boolean)) send({ t: 'nz', d: nz.d, v: nz.mine }); return false;
+      case 'nz': if (Array.isArray(m.v) && m.d === nzDay()) { nzFix(); nz.them = m.v.slice(0, 5).map(x => x ? 1 : 0); nz.tw = who; store.setItem('nz', JSON.stringify(nz)); nzRender(); } return true;
+      case 'nzr': if (NZ[m.i]) { toast('🕌 ' + who + ': ' + NZ[m.i] + ' ka waqt hai, parh lein 💕'); vib([60, 80, 60]); } return true;
+      case 'sher': if (SHER[m.i]) { sherI = m.i; sherShow(sherI); toast('✍️ ' + who + ' ne aap ke liye sher bheja — Deen tab'); } return true;
+      case 'eidc': if (typeof m.tx === 'string') { heartRain(); floatEmoji('🌙', who); toast('💌 ' + who + ': ' + m.tx.slice(0, 60)); vib([80, 60, 80]); } return true;
+    }
+    return false;
+  }
+  hijriRender(); sherShow(sherI); setTimeout(() => { nzRender(); deenRender(); }, 0);
+  setInterval(() => { if (tab === 'deen') { hijriRender(); nzRender(); } }, 60000);
+
+  // ---------- 🐌 Slow letters, 🛒 ghar list, 🎵 songs, 🗓️ routine, 📝 weekly check-in ----------
+  const hm = s => { const [a, b] = s.split(':').map(Number); return a * 60 + b; };
+  const fmtAt = t => new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const slShown = new Set();
+  function more2Render() {
+    // slow letters: the reader sees only "on the way" until due
+    let box = $('slList'), L = memOf('slow').sort((a, b) => b.at - a.at), now = Date.now(); box.innerHTML = L.length ? '' : empty('Koi khat raaste mein nahi 🐌');
+    L.forEach(it => {
+      if (it.by !== me && it.due > now) { const d = memEl(it, '🐌 <b>' + esc2(memWho(it)) + ' ka khat raaste mein hai</b><small>Pahunchega: ' + fmtAt(it.due) + ' · ' + Math.ceil((it.due - now) / 36e5) + ' ghante baaki</small>'); d.classList.add('sl-lock'); box.appendChild(d); }
+      else box.appendChild(memEl(it, '✉️ ' + esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + (it.by === me ? (it.due > now ? 'raaste mein, pahunchega ' + fmtAt(it.due) : 'pahunch gaya ' + ago(it.due)) : 'pahuncha ' + ago(it.due)) + '</small>', true));
+    });
+    // ghar list
+    box = $('ghList'); L = memOf('ghar').sort((a, b) => (a.dn ? 1 : 0) - (b.dn ? 1 : 0) || b.at - a.at); box.innerHTML = L.length ? '' : empty('List khaali hai 🛒');
+    L.forEach(it => { const d = document.createElement('label'); d.className = 'bk-item' + (it.dn ? ' done' : ''); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!it.dn; cb.onchange = () => memPut(Object.assign({}, it, { dn: cb.checked ? Date.now() : 0, dw: myName() }));
+      const s = document.createElement('span'); s.innerHTML = esc2(it.tx) + ' <small class="mute-s">' + (it.dn ? '✓ ' + esc2(it.dw && it.dw !== myName() ? it.dw : 'Aap') : esc2(memWho(it))) + '</small>'; if (it.dn) s.classList.add('gh-done');
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.onclick = e => { e.preventDefault(); memDel(it); }; d.append(cb, s, x); box.appendChild(d); });
+    // songs
+    box = $('sgList'); L = memOf('song').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Pehla gaana dedicate karein 🎶');
+    L.forEach(it => { const d = memEl(it, '🎵 <i>"' + esc2(it.tx) + '"</i><small>' + esc2(memWho(it)) + (it.by === me ? ' ne dedicate kiya' : ' ki taraf se aap ke liye') + ' · ' + ago(it.at) + '</small>', true);
+      if (it.lk) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '▶️ Saath suno'; b.onclick = () => { setTab('watch'); $('url').value = it.lk; $('load').click(); }; d.appendChild(b); } box.appendChild(d); });
+    // routine
+    const R = memOf('rt'), nowD = new Date(), mins = nowD.getHours() * 60 + nowD.getMinutes(), wd = (nowD.getDay() + 6) % 7;
+    const act = R.filter(x => x.by !== me && x.dy[wd] === '1' && (hm(x.fr) <= hm(x.to) ? mins >= hm(x.fr) && mins < hm(x.to) : mins >= hm(x.fr) || mins < hm(x.to)));
+    const themR = R.filter(x => x.by !== me);
+    $('rtNow').textContent = act.length ? '📍 ' + (act[0].bn || partnerName) + ' abhi shayad: ' + act.map(x => x.lb + ' (' + x.fr + '–' + x.to + ')').join(', ') : themR.length ? '🏠 ' + (themR[0].bn || partnerName) + ' abhi shayad free hain' : 'Partner ne routine nahi likha';
+    box = $('rtMine'); const mineR = R.filter(x => x.by === me); box.innerHTML = '';
+    mineR.forEach(it => box.appendChild(memEl(it, '<b>' + esc2(it.lb) + '</b> ' + it.fr + '–' + it.to + '<small>' + ['Pir', 'Mangal', 'Budh', 'Jumeraat', 'Jumma', 'Hafta', 'Itwaar'].filter((_, k) => it.dy[k] === '1').join(', ') + '</small>', true)));
+  }
+  $('slWhen').onchange = () => $('slAt').classList.toggle('hide', $('slWhen').value !== 'x');
+  $('slAdd').onclick = () => {
+    const v = need('slIn', 'Kuch likhein'); if (!v) return;
+    const w = $('slWhen').value, d = new Date(); let due;
+    if (w === 'am') { due = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 8).getTime(); }
+    else if (w === 'pm') { due = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 22).getTime(); if (due < Date.now()) due += 864e5; }
+    else if (w === 'x') { due = new Date($('slAt').value).getTime(); if (!(due > Date.now())) { toast('Aane wala waqt chunein'); return; } }
+    else due = Date.now() + (+w) * 60000;
+    memNew('slow', { tx: v, due }); $('slIn').value = ''; toast('🐌 Khat raaste mein — ' + fmtAt(due) + ' ko pahunchega');
+  };
+  $('ghAdd').onclick = () => { const v = need('ghIn', 'Kuch likhein'); if (!v) return; memNew('ghar', { tx: v, dn: 0 }); $('ghIn').value = ''; };
+  $('sgAdd').onclick = () => { const tx = need('sgTx', 'Woh line likhein jo aap ke liye hai'); if (!tx) return; const lk = $('sgLk').value.trim(); if (lk && !/^https?:\/\//i.test(lk)) { toast('Link https:// se shuru ho'); return; } memNew('song', { tx, lk }); $('sgLk').value = $('sgTx').value = ''; toast('🎵 Dedicate kar diya'); };
+  let rtDy = '1111100';
+  const rtDaysR = () => { const b = $('rtDays'); b.innerHTML = ''; ['P', 'M', 'B', 'J', 'J', 'H', 'I'].forEach((l, k) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = l; x.classList.toggle('on', rtDy[k] === '1'); x.onclick = () => { rtDy = rtDy.slice(0, k) + (rtDy[k] === '1' ? '0' : '1') + rtDy.slice(k + 1); rtDaysR(); }; b.appendChild(x); }); };
+  rtDaysR();
+  $('rtAdd').onclick = () => { const lb = need('rtLb', 'Kya karte hain? (jaise Office)'); if (!lb) return; if (!/1/.test(rtDy)) { toast('Kam az kam ek din chunein'); return; } memNew('rt', { lb, fr: $('rtFr').value || '09:00', to: $('rtTo').value || '17:00', dy: rtDy }); $('rtLb').value = ''; toast('🗓️ Routine jod diya'); };
+  // slow letters arriving while the app is open
+  setInterval(() => { const now = Date.now(); memOf('slow').forEach(it => { if (it.by !== me && it.due <= now && now - it.due < 90000 && !slShown.has(it.id)) { slShown.add(it.id); toast('✉️ ' + memWho(it) + ' ka khat pahunch gaya! Hum tab → Der se'); vib([80, 60, 80]); more2Render(); } }); if (tab === 'us') more2Render(); }, 30000);
+  // weekly check-in: answers stay hidden until both sent
+  const wkId = () => { const d = new Date(); const day = (d.getDay() + 6) % 7; const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - day); return dqDayKey(mon); };
+  let wk = (() => { try { return JSON.parse(store.getItem('wk') || 'null'); } catch (e) { return null; } })();
+  function wkRender() {
+    if (!wk || wk.w !== wkId()) wk = { w: wkId(), mine: null, them: null, tw: '' };
+    const Q = ['Acha laga', 'Mushkil tha', 'Agle hafte chahiye'];
+    $('wkForm').classList.toggle('hide', !!wk.mine);
+    $('wkNote').textContent = new Date().getDay() === 0 ? 'Aaj Itwaar hai — check-in ka din 💕' : 'Hafte mein ek baar, dil ki baat';
+    const o = $('wkOut');
+    if (wk.mine && wk.them) o.innerHTML = Q.map((q, k) => '<div class="dq-a"><b>' + q + '</b><br>Aap: ' + esc2(wk.mine[k] || '—') + '<br>' + esc2(wk.tw || partnerName) + ': ' + esc2(wk.them[k] || '—') + '</div>').join('');
+    else o.innerHTML = '<small class="mute-s">' + (wk.mine ? '✅ Aap ne jama kar diya. Partner ke baad dono ke jawab khulenge 🤫' : wk.them ? '💬 ' + esc2(wk.tw || partnerName) + ' jama kar chuke hain' : '') + '</small>';
+  }
+  $('wkGo').onclick = () => { const a = [0, 1, 2].map(k => $('wk' + k).value.trim().slice(0, 200)); if (!a.some(Boolean)) { toast('Kuch to likhein'); return; } wkRender(); wk.mine = a; store.setItem('wk', JSON.stringify(wk)); send({ t: 'wk', w: wk.w, a }); [0, 1, 2].forEach(k => $('wk' + k).value = ''); wkRender(); };
+  function onMore2(m, who) {
+    if (m.t === 'hello') { wkRender(); if (wk.mine) send({ t: 'wk', w: wk.w, a: wk.mine }); return false; }
+    if (m.t === 'wk') { if (Array.isArray(m.a) && m.w === wkId()) { wkRender(); const fresh = !wk.them; wk.them = m.a.slice(0, 3).map(x => String(x || '').slice(0, 200)); wk.tw = who; store.setItem('wk', JSON.stringify(wk)); wkRender(); if (fresh) toast('📝 ' + who + ' ne hafte ka check-in kiya'); } return true; }
+    return false;
+  }
+  setTimeout(() => { more2Render(); wkRender(); }, 0);
+
+  // ---------- 🤔 This or That ----------
+  const TOT = [['Chai', 'Coffee'], ['Biryani', 'Karahi'], ['Pahaar', 'Samundar'], ['Subah', 'Raat'], ['Garmi', 'Sardi'], ['Movie', 'Drama'], ['Ghar ka khana', 'Bahar ka khana'], ['Baarish', 'Dhoop'], ['Call', 'Message'], ['Mithai', 'Namkeen'], ['Hunza', 'Dubai'], ['Gaari ka safar', 'Hawai jahaz'], ['Kitaab', 'Film'], ['Jaldi uthna', 'Der tak sona'], ['Gol gappe', 'Samose'], ['Lassi', 'Cold drink'], ['Shaadi mein dance', 'Kone mein baithna'], ['Surprise', 'Plan kiya hua'], ['Billi', 'Kutta'], ['Shopping', 'Ghoomna'], ['Ice cream', 'Gajar ka halwa'], ['Purane gaane', 'Naye gaane'], ['Gaon', 'Shehar'], ['Naashta', 'Raat ka khana'], ['Cricket', 'Football'], ['Lamba safar', 'Ghar par aaram'], ['Pizza', 'Burger'], ['Sunset', 'Sunrise'], ['Haath se khat', 'Voice note'], ['Eid ki shopping', 'Eid ki daawat']];
+  let tot = { q: Math.floor(Math.random() * TOT.length), mine: -1, them: -1, sc: { m: 0, n: 0 } };
+  function totRender() {
+    const [a, b] = TOT[tot.q], both = tot.mine >= 0 && tot.them >= 0;
+    [['totA', 0, a], ['totB', 1, b]].forEach(([id, k, t]) => { const el = $(id); el.textContent = t; el.classList.toggle('on', tot.mine === k); el.classList.toggle('them', both && tot.them === k); });
+    $('totOut').textContent = both ? (tot.mine === tot.them ? '💞 Dono ki pasand ek! ' : '😄 Alag alag! ') + partnerName + ': ' + TOT[tot.q][tot.them] : tot.mine >= 0 ? 'Partner ka intezar… 🤫' : tot.them >= 0 ? partnerName + ' chun chuke hain — aap bhi chunein' : 'Ek chunein';
+    $('totScore').textContent = tot.sc.n ? tot.sc.m + '/' + tot.sc.n + ' mile (' + Math.round(tot.sc.m / tot.sc.n * 100) + '%)' : '';
+  }
+  function totPick(k) { if (tot.mine >= 0) return; tot.mine = k; send({ t: 'tot', q: tot.q, c: k }); totScoreUp(); totRender(); }
+  function totScoreUp() { if (tot.mine >= 0 && tot.them >= 0 && !tot.counted) { tot.counted = 1; tot.sc.n++; if (tot.mine === tot.them) { tot.sc.m++; heartRain(); } } }
+  $('totA').onclick = () => totPick(0); $('totB').onclick = () => totPick(1);
+  $('totNext').onclick = () => { let q; do q = Math.floor(Math.random() * TOT.length); while (q === tot.q); tot = { q, mine: -1, them: -1, sc: tot.sc }; send({ t: 'totq', q }); totRender(); };
+  // ---------- 🎤 Antakshari / Baitbazi: next line must start with the last letter of the previous one ----------
+  let ak = { k: 'ak', log: [] };
+  const lastLetter = s => { const w = s.toLowerCase().replace(/[^a-z]/g, ''); if (!w) return ''; let c = w.slice(-1); if (c === 'h' && w.length > 1 && 'aeiou'.indexOf(w.slice(-2, -1)) < 0) c = w.slice(-2, -1); return c; };
+  function akRender() {
+    document.querySelectorAll('#akMode button').forEach(b => b.classList.toggle('on', b.dataset.k === ak.k));
+    $('akIn').placeholder = ak.k === 'ak' ? 'Gaane ki line…' : 'Sher likhein…';
+    const last = ak.log[ak.log.length - 1], need = last ? lastLetter(last.tx) : '';
+    $('akNeed').textContent = !last ? (ak.k === 'ak' ? 'Koi bhi gaana likh kar shuru karein 🎵' : 'Koi bhi sher likh kar shuru karein ✍️') : last.by === me ? partnerName + ' ki baari… unhein "' + need.toUpperCase() + '" se shuru karna hai' : 'Aap ki baari! "' + need.toUpperCase() + '" se shuru karein';
+    const box = $('akLog'); box.innerHTML = ''; ak.log.slice().reverse().forEach(x => { const d = document.createElement('div'); d.className = 'mem-it' + (x.by === me ? ' mine' : ''); d.innerHTML = esc2(x.tx) + '<small>' + esc2(x.by === me ? 'Aap' : x.w || partnerName) + '</small>'; box.appendChild(d); });
+  }
+  $('akGo').onclick = () => {
+    const v = need('akIn', 'Pehle line likhein'); if (!v) return;
+    const last = ak.log[ak.log.length - 1];
+    if (last && last.by === me) { toast(partnerName + ' ki baari hai'); return; }
+    const want = last ? lastLetter(last.tx) : ''; const first = v.toLowerCase().replace(/[^a-z]/g, '')[0];
+    if (want && first !== want) { toast('"' + want.toUpperCase() + '" se shuru karna hai 🙂'); return; }
+    ak.log.push({ tx: v.slice(0, 150), by: me }); ak.log = ak.log.slice(-40); send({ t: 'ak', k: ak.k, tx: v.slice(0, 150), n: ak.log.length }); $('akIn').value = ''; akRender();
+  };
+  document.querySelectorAll('#akMode button').forEach(b => b.onclick = () => { ak = { k: b.dataset.k, log: [] }; send({ t: 'aknew', k: ak.k }); akRender(); });
+  $('akNew').onclick = () => { ak = { k: ak.k, log: [] }; send({ t: 'aknew', k: ak.k }); akRender(); };
+  // ---------- ⏱️ Focus together and 🧘 workout together: both run from the same start time ----------
+  let focus = null, wo = null;
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const WO = [['🙆 Gardan ghumaayein', 40], ['🤷 Kandhe ghumaayein', 40], ['🙌 Haath oopar, lamba khinchein', 45], ['🧍 Kamar daayein baayein', 45], ['🦵 Squats (aaram se)', 50], ['🚶 Ek jagah chalein', 60], ['🧘 Ghutne chhooein', 45], ['🌬️ Gehri saans (4 in, 4 out)', 60], ['🤸 Jumping jacks', 40], ['😌 Aankhein band, aaram', 45]];
+  const woTotal = WO.reduce((a, b) => a + b[1], 0);
+  function timersTick() {
+    const now = Date.now();
+    if (focus) { const left = Math.round((focus.end - now) / 1000); if (left <= 0) { focus = null; vib([200, 100, 200, 100, 200]); heartRain(); toast('⏱️ Shabaash! Dono ne focus poora kiya 🎉'); } else { $('focusT').textContent = mmss(left); $('focusTxt').textContent = 'Dono kaam kar rahe hain · ' + (focus.w ? focus.w + ' ne shuru kiya' : 'aap ne shuru kiya'); } }
+    if (!focus) { $('focusT').textContent = mmss(+$('focusMin').value * 60); $('focusTxt').textContent = ''; }
+    $('focusGo').classList.toggle('hide', !!focus); $('focusStop').classList.toggle('hide', !focus);
+    if (wo) { let s = Math.floor((now - wo.at) / 1000); if (s >= woTotal) { wo = null; heartRain(); toast('🧘 Warzish mukammal! MashaAllah 💪'); } else { let k = 0; while (s >= WO[k][1]) { s -= WO[k][1]; k++; } $('woMove').textContent = (k + 1) + '/' + WO.length + ' · ' + WO[k][0]; $('woT').textContent = mmss(WO[k][1] - s); if (wo.k !== k) { wo.k = k; vib(60); } } }
+    if (!wo) { $('woMove').textContent = 'Halki stretching, dono ek saath (' + Math.round(woTotal / 60) + ' min)'; $('woT').textContent = ''; }
+    $('woGo').classList.toggle('hide', !!wo); $('woStop').classList.toggle('hide', !wo);
+  }
+  $('focusGo').onclick = () => { const end = Date.now() + (+$('focusMin').value) * 60000; focus = { end }; send({ t: 'focus', end }); timersTick(); };
+  $('focusStop').onclick = () => { focus = null; send({ t: 'focus', end: 0 }); timersTick(); };
+  $('woGo').onclick = () => { wo = { at: Date.now() + 3000, k: -1 }; send({ t: 'wo', at: wo.at }); toast('🧘 3 second mein shuru…'); };
+  $('woStop').onclick = () => { wo = null; send({ t: 'wo', at: 0 }); timersTick(); };
+  $('focusMin').onchange = timersTick;
+  setInterval(() => { if (focus || wo || tab === 'play') timersTick(); }, 1000);
+  function onPlay2(m, who) {
+    switch (m.t) {
+      case 'tot': if (m.q !== tot.q && TOT[m.q]) tot = { q: m.q, mine: -1, them: -1, sc: tot.sc }; if (m.c === 0 || m.c === 1) { tot.them = m.c; totScoreUp(); totRender(); } return true;
+      case 'totq': if (TOT[m.q]) { tot = { q: m.q, mine: -1, them: -1, sc: tot.sc }; totRender(); } return true;
+      case 'aknew': ak = { k: m.k === 'bb' ? 'bb' : 'ak', log: [] }; akRender(); if (tab !== 'play') toast('🎤 ' + who + ' ne ' + (ak.k === 'ak' ? 'Antakshari' : 'Baitbazi') + ' shuru ki'); return true;
+      case 'ak': if (typeof m.tx === 'string') { if (m.k && m.k !== ak.k) ak = { k: m.k === 'bb' ? 'bb' : 'ak', log: [] }; ak.log.push({ tx: m.tx.slice(0, 150), by: m.from, w: who }); ak.log = ak.log.slice(-40); akRender(); if (tab !== 'play') toast('🎤 ' + who + ': ' + m.tx.slice(0, 40)); } return true;
+      case 'focus': focus = m.end > Date.now() ? { end: +m.end, w: who } : null; timersTick(); if (focus) toast('⏱️ ' + who + ' ne focus timer shuru kiya — phone rakh dein 📵'); return true;
+      case 'wo': wo = m.at ? { at: +m.at, k: -1 } : null; timersTick(); if (wo) toast('🧘 ' + who + ' ke saath warzish shuru!'); return true;
+    }
+    return false;
+  }
+  totRender(); akRender(); setTimeout(timersTick, 0);
+
+  // ---------- 📳 Tap code ----------
+  let tcMap = (() => { try { return JSON.parse(store.getItem('tcMap') || 'null'); } catch (e) { return null; } })() || { 0: '📞 Call karo', 1: '👋 Hi', 2: '💭 Yaad aa rahi hai', 3: '❤️ I love you', 4: '🤗 Jhappi chahiye', 5: '🍽️ Khana kha liya?' };
+  function tcEditR() { const b = $('tcEdit'); b.innerHTML = ''; [1, 2, 3, 4, 5, 0].forEach(k => { const l = document.createElement('label'); l.className = 'row'; l.innerHTML = '<span style="width:80px;font-size:13px">' + (k ? k + ' tap' : 'Lamba') + '</span>'; const inp = document.createElement('input'); inp.maxLength = 30; inp.value = tcMap[k] || ''; inp.dataset.k = k; l.appendChild(inp); b.appendChild(l); }); }
+  $('tcSave').onclick = () => { $('tcEdit').querySelectorAll('input').forEach(x => tcMap[x.dataset.k] = x.value.trim().slice(0, 30)); store.setItem('tcMap', JSON.stringify(tcMap)); send({ t: 'tcmap', m: tcMap }); toast('📳 Ishaare save'); };
+  let tcCount = 0, tcT = 0, tcDown = 0, tcLong = 0;
+  const tcFire = n => { send({ t: 'tc', n }); $('tcN').textContent = n ? n + '×' : '📞'; toast('📳 Bheja: ' + (tcMap[n] || n + ' tap')); setTimeout(() => $('tcN').textContent = '👆', 1500); };
+  $('tcPad').addEventListener('pointerdown', () => { if (qhPartnerAsleep() && !tcCount && !confirm('😴 Partner shayad so rahe hain. Phir bhi bhejein?')) return; tcDown = Date.now(); clearTimeout(tcLong); tcLong = setTimeout(() => { tcDown = 0; tcCount = 0; clearTimeout(tcT); vib(200); tcFire(0); }, 800); });
+  $('tcPad').addEventListener('pointerup', () => { clearTimeout(tcLong); if (!tcDown) return; tcDown = 0; tcCount = Math.min(5, tcCount + 1); $('tcN').textContent = tcCount; vib(25); clearTimeout(tcT); tcT = setTimeout(() => { const n = tcCount; tcCount = 0; tcFire(n); }, 1100); });
+  tcEditR();
+  // ---------- 🕊️ Resolve a fight ----------
+  let nr = (() => { try { return JSON.parse(store.getItem('nr') || 'null'); } catch (e) { return null; } })() || { id: '', mine: null, them: null, tw: '' };
+  function nrRender() {
+    $('nrForm').classList.toggle('hide', !!nr.mine);
+    const o = $('nrOut');
+    if (nr.mine && nr.them) o.innerHTML = '<div class="dq-a"><b>Aap:</b> ' + esc2(nr.mine[0] || '—') + '<br><b>Aap ko chahiye:</b> ' + esc2(nr.mine[1] || '—') + '</div><div class="dq-a"><b>' + esc2(nr.tw || partnerName) + ':</b> ' + esc2(nr.them[0] || '—') + '<br><b>Unhein chahiye:</b> ' + esc2(nr.them[1] || '—') + '</div><small class="mute-s">Ab pyaar se baat karein 💕</small>';
+    else o.innerHTML = '<small class="mute-s">' + (nr.mine ? '✅ Jama ho gaya. ' + partnerName + ' ka intezar… 🤫' : nr.them ? '💬 ' + esc2(nr.tw || partnerName) + ' likh chuke hain. Aap bhi likhein.' : '') + '</small>';
+    $('nrDone').classList.toggle('hide', !(nr.mine || nr.them));
+  }
+  const nrSave = () => store.setItem('nr', JSON.stringify(nr));
+  $('nrGo').onclick = () => { const a = [$('nr0').value.trim().slice(0, 200), $('nr1').value.trim().slice(0, 200)]; if (!a[0] && !a[1]) { toast('Kuch to likhein'); return; } if (!nr.id) nr.id = Date.now().toString(36); nr.mine = a; nrSave(); send({ t: 'nr', rid: nr.id, a }); $('nr0').value = $('nr1').value = ''; nrRender(); };
+  $('nrDone').onclick = () => { nr = { id: '', mine: null, them: null, tw: '' }; nrSave(); send({ t: 'nrend' }); heartRain(); nrRender(); };
+  // ---------- 😴 Quiet hours ----------
+  let qh = (() => { try { return JSON.parse(store.getItem('qh') || 'null'); } catch (e) { return null; } })(), qhThem = (() => { try { return JSON.parse(store.getItem('qhThem') || 'null'); } catch (e) { return null; } })();
+  const inSpan = (s, now) => { if (!s) return false; const n = now.getHours() * 60 + now.getMinutes(), a = hm(s.fr), b = hm(s.to); return a <= b ? n >= a && n < b : n >= a || n < b; };
+  function qhMine() { return inSpan(qh, new Date()); }
+  function qhPartnerAsleep() { return inSpan(qhThem, new Date()); }
+  function qhRender() { if (qh) { $('qhFr').value = qh.fr; $('qhTo').value = qh.to; } $('qhTxt').textContent = (qh ? 'Aap: ' + qh.fr + '–' + qh.to + ' (is waqt phone nahi kaanpega)' : 'Apni neend ka waqt likhein') + (qhThem ? ' · ' + (qhThem.w || partnerName) + ': ' + qhThem.fr + '–' + qhThem.to + (qhPartnerAsleep() ? ' 😴 abhi so rahe hain' : '') : ''); }
+  $('qhSet').onclick = () => { qh = { fr: $('qhFr').value || '23:30', to: $('qhTo').value || '07:00' }; store.setItem('qh', JSON.stringify(qh)); send({ t: 'qh', s: qh }); qhRender(); toast('😴 Neend ke ghante save'); };
+  ['beatBtn', 'sorryBtn'].forEach(id => $(id).addEventListener('click', e => { if (qhPartnerAsleep() && !confirm('😴 Partner shayad so rahe hain. Phir bhi bhejein?')) e.stopImmediatePropagation(); }, true));
+  // ---------- 🌤️ Two cities' sky (Open-Meteo, free, no key) ----------
+  let city = store.getItem('city') || '', cityThem = (() => { try { return JSON.parse(store.getItem('cityThem') || 'null'); } catch (e) { return null; } })();
+  const WMO = c => c === 0 ? '☀️ Saaf' : c <= 2 ? '🌤️ Halke baadal' : c === 3 ? '☁️ Baadal' : c <= 48 ? '🌫️ Dhund' : c <= 67 ? '🌧️ Baarish' : c <= 77 ? '❄️ Barf' : c <= 82 ? '🌦️ Bauchhaar' : '⛈️ Toofan';
+  const skyCache = {};
+  async function skyOne(name) {
+    if (skyCache[name] && Date.now() - skyCache[name].at < 15 * 60000) return skyCache[name];
+    const g = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(name)).then(r => r.json());
+    const p = g.results && g.results[0]; if (!p) throw new Error('nf');
+    const w = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.latitude + '&longitude=' + p.longitude + '&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1').then(r => r.json());
+    return skyCache[name] = { at: Date.now(), n: p.name, t: Math.round(w.current.temperature_2m), c: w.current.weather_code, sr: (w.daily.sunrise[0] || '').slice(11), ss: (w.daily.sunset[0] || '').slice(11), tz: w.timezone };
+  }
+  async function skyRender() {
+    if (city) $('cityIn').value = city;
+    const list = [[city, 'Aap'], [cityThem && cityThem.c, cityThem && (cityThem.w || partnerName)]].filter(x => x[0]);
+    if (!list.length) { $('skyOut').innerHTML = ''; return; }
+    const parts = await Promise.all(list.map(([c, w]) => skyOne(c).then(s => '<div><small>' + esc2(w) + ' · ' + esc2(s.n) + '</small><b>' + s.t + '° ' + WMO(s.c).split(' ')[0] + '</b>' + WMO(s.c).split(' ').slice(1).join(' ') + '<br>🕐 ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: s.tz }) + ' · 🌇 Maghrib ~' + s.ss + '</div>').catch(() => '<div><small>' + esc2(w) + '</small>"' + esc2(c) + '" nahi mila</div>')));
+    $('skyOut').innerHTML = parts.join('');
+  }
+  $('citySet').onclick = () => { city = $('cityIn').value.trim().slice(0, 40); store.setItem('city', city); send({ t: 'city', c: city }); skyRender(); };
+  // ---------- 🧧 Eidi, 💑 Sunnah, 🤝 promises, 📓 exchange diary ----------
+  function nextEid() { const now = new Date(); for (let k = 0; k < 400; k++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k), x = hj(d); if (x && ((x.m === 10 && x.d === 1) || (x.m === 12 && x.d === 10))) { const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7).getTime(); if (at > Date.now() - 864e5 * 2) return { at, nm: x.m === 10 ? 'Eid ul Fitr' : 'Eid ul Azha' }; } } return null; }
+  const SUNNAH = [
+    ['"Tum mein se behtar woh hai jo apne ghar walon ke liye behtar ho."', 'Tirmidhi', 'Aaj partner ka koi kaam aasaan kar dein'],
+    ['"Apne bhai ke saamne muskurana bhi sadqa hai."', 'Tirmidhi', 'Aaj call par sab se pehle muskura kar salam karein'],
+    ['"Jo luqma tum apni biwi ke munh mein daalte ho, woh bhi sadqa hai."', 'Bukhari', 'Aaj partner ke liye kuch khaane ka intezam karein'],
+    ['Nabi ﷺ ghar ke kaam kaaj mein haath bataate the.', 'Bukhari', 'Aaj ghar ka ek kaam khud karein'],
+    ['Nabi ﷺ ne Hazrat Aisha (RA) ke saath daud lagayi.', 'Abu Dawood', 'Aaj saath koi khel khelein (Khel tab)'],
+    ['Nabi ﷺ pyaale mein wahin se peete jahan se Hazrat Aisha (RA) ne piya hota.', 'Muslim', 'Aaj koi pyaari si choti harkat karein 💕'],
+    ['"Ek doosre ko tohfe do, mohabbat badhegi."', 'Al-Adab al-Mufrad', 'Aaj chhota sa tohfa ya coupon dein'],
+    ['"Koi momin mard momin aurat se bughz na rakhe; agar ek aadat napasand ho to doosri pasand aayegi."', 'Muslim', 'Aaj partner ki 3 achi aadatein likh kar bhejein'],
+    ['"Jo logon ka shukriya ada nahi karta, woh Allah ka shukr ada nahi karta."', 'Abu Dawood', 'Aaj shukriya jar mein ek parchi daalein'],
+    ['"Imaan mein sab se kaamil woh hai jis ke akhlaaq sab se ache hon, aur tum mein behtar woh jo apni biwiyon ke saath behtar hon."', 'Tirmidhi', 'Aaj narmi aur pyaar se baat karein, gussa na karein'],
+  ];
+  let sn = (() => { try { return JSON.parse(store.getItem('sn') || 'null'); } catch (e) { return null; } })();
+  function snRender() {
+    const d = dqDayKey(new Date()); if (!sn || sn.d !== d) sn = { d, me: 0, them: 0, tw: '' };
+    const s = SUNNAH[Math.floor(Date.now() / 864e5) % SUNNAH.length];
+    $('snTxt').innerHTML = esc2(s[0]) + '<small>— ' + s[1] + '</small><small>💡 ' + esc2(s[2]) + '</small>';
+    $('snDo').textContent = sn.me ? '✅ Aap ne aaj kiya' : '✓ Aaj main ne kiya'; $('snDo').disabled = !!sn.me;
+    $('snWho').textContent = sn.them ? '✅ ' + (sn.tw || partnerName) + ' ne bhi kiya' : '';
+  }
+  $('snDo').onclick = () => { snRender(); sn.me = 1; store.setItem('sn', JSON.stringify(sn)); send({ t: 'sn', d: sn.d }); snRender(); heartRain(); };
+  function more3Render() {
+    const now = Date.now(), E = nextEid();
+    $('eidiNext').textContent = E ? (E.at - now > 0 ? E.nm + ' mein ' + Math.ceil((E.at - now) / 864e5) + ' din — lifafe Eid ki subah 7 baje khulenge 🌙' : 'Eid Mubarak! 🎉 Lifafe khul gaye') : '';
+    let box = $('eidiList'), L = memOf('eidi').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Koi lifafa nahi. Partner ke liye Eidi band karein 🧧');
+    L.forEach(it => { if (it.by !== me && it.due > now) { const d = memEl(it, '🧧 <b>' + esc2(memWho(it)) + ' ka Eidi lifafa</b><small>' + esc2(it.nm) + ' ki subah khulega · ' + Math.ceil((it.due - now) / 864e5) + ' din</small>'); d.classList.add('env'); box.appendChild(d); }
+      else box.appendChild(memEl(it, '🧧 ' + esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + esc2(it.nm) + (it.due > now ? ' · band hai 🔒' : ' · khul gaya 🎉') + '</small>', true)); });
+    box = $('prList'); L = memOf('promise').sort((a, b) => (a.dn ? 1 : 0) - (b.dn ? 1 : 0) || b.at - a.at); box.innerHTML = L.length ? '' : empty('Pehla waada likhein 🤝');
+    L.forEach(it => { const d = memEl(it, (it.dn ? '✅ ' : '🤝 ') + esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' ka waada · ' + (it.dn ? 'poora hua ' + ago(it.dn) : ago(it.at) + ' se baaki') + '</small>', true);
+      if (!it.dn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '✓ Poora hua'; b.onclick = () => { memPut(Object.assign({}, it, { dn: Date.now() })); heartRain(); }; d.appendChild(b); } box.appendChild(d); });
+    L = memOf('xd').sort((a, b) => a.at - b.at); const last = L[L.length - 1], myTurn = !last || last.by !== me;
+    $('xdWho').textContent = myTurn ? '📓 Diary abhi aap ke paas hai — likhein' : '📓 Diary abhi ' + partnerName + ' ke paas hai — unke likhne ka intezar';
+    $('xdIn').disabled = $('xdAdd').disabled = !myTurn;
+    box = $('xdList'); box.innerHTML = L.length ? '' : empty('Diary ka pehla panna aap likhein ✍️');
+    L.slice().reverse().slice(0, 40).forEach(it => box.appendChild(memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + memWhen(it.at) + '</small>')));
+  }
+  $('eidiAdd').onclick = () => { const v = need('eidiIn', 'Eidi mein kya dena hai?'); if (!v) return; const E = nextEid(); if (!E) { toast('Eid ki tareekh nahi mili'); return; } memNew('eidi', { tx: v, due: E.at, nm: E.nm }); $('eidiIn').value = ''; toast('🧧 Lifafa band — ' + E.nm + ' par khulega'); };
+  $('prAdd').onclick = () => { const v = need('prIn', 'Waada likhein'); if (!v) return; memNew('promise', { tx: v, dn: 0 }); $('prIn').value = ''; };
+  $('xdAdd').onclick = () => { const v = need('xdIn', 'Kuch likhein'); if (!v) return; memNew('xd', { tx: v }); $('xdIn').value = ''; toast('📓 Diary partner ko de di'); };
+  function onMore3(m, who) {
+    switch (m.t) {
+      case 'hello': if (city) send({ t: 'city', c: city }); if (qh) send({ t: 'qh', s: qh }); if (nr.mine && nr.id) send({ t: 'nr', rid: nr.id, a: nr.mine }); return false;
+      case 'tc': { const n = Math.max(0, Math.min(5, m.n | 0)); vib(n ? Array.from({ length: n * 2 - 1 }, (_, k) => k % 2 ? 160 : 120) : [600]); toast('📳 ' + who + ': ' + (tcMap[n] || n + ' tap')); floatEmoji('📳', who); return true; }
+      case 'tcmap': if (m.m && typeof m.m === 'object') { [0, 1, 2, 3, 4, 5].forEach(k => { if (typeof m.m[k] === 'string') tcMap[k] = m.m[k].slice(0, 30); }); store.setItem('tcMap', JSON.stringify(tcMap)); tcEditR(); } return true;
+      case 'nr': if (Array.isArray(m.a)) { if (!nr.id) nr.id = String(m.rid || '').slice(0, 20); const fresh = !nr.them; nr.them = m.a.slice(0, 2).map(x => String(x || '').slice(0, 200)); nr.tw = who; nrSave(); nrRender(); if (fresh) toast('🕊️ ' + who + ' ne dil ki baat likhi — Hum tab'); } return true;
+      case 'nrend': nr = { id: '', mine: null, them: null, tw: '' }; nrSave(); nrRender(); heartRain(); toast('🤝 ' + who + ': sulah ho gayi 💕'); return true;
+      case 'qh': if (m.s && /^\d\d:\d\d$/.test(m.s.fr) && /^\d\d:\d\d$/.test(m.s.to)) { qhThem = { fr: m.s.fr, to: m.s.to, w: who }; store.setItem('qhThem', JSON.stringify(qhThem)); qhRender(); } return true;
+      case 'city': if (typeof m.c === 'string') { const c = m.c.slice(0, 40); if (!cityThem || cityThem.c !== c) { cityThem = { c, w: who }; store.setItem('cityThem', JSON.stringify(cityThem)); skyRender(); } } return true;
+      case 'sn': snRender(); if (m.d === sn.d && !sn.them) { sn.them = 1; sn.tw = who; store.setItem('sn', JSON.stringify(sn)); snRender(); toast('💑 ' + who + ' ne aaj ki Sunnah par amal kiya'); } return true;
+    }
+    return false;
+  }
+  setTimeout(() => { more3Render(); nrRender(); qhRender(); snRender(); skyRender(); }, 0);
+  setInterval(() => { if (tab === 'us' || tab === 'deen') { more3Render(); qhRender(); } }, 60000);
+  setInterval(() => { if (tab === 'us') skyRender(); }, 15 * 60000);
 
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
@@ -3167,6 +3700,7 @@
       case 'mood':
         if (typeof m.e === 'string' && m.e.length <= 4) {
           setMoodBadge($('avThem'), m.e);
+          { const G = { '😊': '#ffd54f', '🥰': '#ff6f91', '😍': '#ff6f91', '😢': '#64b5f6', '😔': '#7986cb', '😴': '#9575cd', '😡': '#ef5350', '😤': '#ef5350', '🤒': '#a1887f', '😎': '#4dd0e1' }; document.documentElement.style.setProperty('--pglow', G[m.e] || 'transparent'); }
           if (m.e) toast(who + ' ka mood: ' + m.e);
         }
         return true;
