@@ -998,6 +998,24 @@
   body.kb nav.tabs { display:none !important; }
   body.kb.inroom { padding-bottom:8px !important; }
   body.kb #log { height:auto; max-height:32vh; min-height:120px; }
+  .vbar { display:flex; gap:6px; justify-content:flex-end; padding:6px 2px 0; } .vbar button { border:0; border-radius:999px; padding:6px 10px; font-size:12px; background:var(--in); color:inherit; } .vbar button.on { background:var(--p); color:#fff; }
+  #stage { position:relative; } .vd-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; } .vd-canvas.on { pointer-events:auto; touch-action:none; cursor:crosshair; }
+  .nextep { display:flex; align-items:center; gap:8px; margin-top:6px; padding:10px 12px; border-radius:14px; background:var(--p); color:#fff; font-size:13px; } .nextep span { flex:1; } .nextep button { border:0; border-radius:10px; padding:6px 10px; background:#fff3; color:#fff; }
+  .ludo { display:grid; grid-template-columns:repeat(15,1fr); aspect-ratio:1; border-radius:12px; overflow:hidden; background:#fff; box-shadow:inset 0 0 0 1px #0002; }
+  body.dark .ludo { background:#1c1c2a; }
+  .ludo i { position:relative; box-shadow:inset 0 0 0 .5px #0001; display:grid; place-items:center; }
+  .ludo i.tr { background:#fff; } body.dark .ludo i.tr { background:#2a2a3a; }
+  .ludo i.rb { background:#ffcdd2; } .ludo i.yb { background:#fff3b0; } .ludo i.gb { background:#c8e6c9; } .ludo i.bb { background:#c5cae9; }
+  .ludo i.rh, .ludo i.rs { background:#ef5350; } .ludo i.yh, .ludo i.ys { background:#fbc02d; } .ludo i.ctr { background:conic-gradient(#fbc02d 0 25%, #66bb6a 0 50%, #ef5350 0 75%, #5c6bc0 0); }
+  .ludo i.star::after { content:'★'; font-size:9px; color:#0004; }
+  .ludo b { position:absolute; inset:12%; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 3px #0006; z-index:2; font-size:8px; color:#fff; display:grid; place-items:center; font-weight:800; }
+  .ludo b.r { background:#d32f2f; } .ludo b.y { background:#f9a825; } .ludo b.can { animation:tkbeat .8s ease-in-out infinite; cursor:pointer; box-shadow:0 0 0 2px #000, 0 0 10px #fff; }
+  .ludo-die { flex:none; width:64px; height:64px; border-radius:16px; border:0; font-size:34px; background:var(--card, #fff); box-shadow:0 4px 12px #0002; } .ludo-die.roll { animation:jarshake .25s linear 3; } .ludo-die:disabled { opacity:.45; }
+  .chess { display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1; border-radius:10px; overflow:hidden; }
+  .chess i { display:grid; place-items:center; font-style:normal; font-size:min(8.5vw,40px); line-height:1; aspect-ratio:1; user-select:none; position:relative; }
+  .chess i.l { background:#f0d9b5; } .chess i.d { background:#b58863; } .chess i.sel { box-shadow:inset 0 0 0 4px #4caf50; } .chess i.last { background-color:#cdd26a; }
+  .chess i.tgt::after { content:''; position:absolute; width:28%; height:28%; border-radius:50%; background:#0003; } .chess i.chk { background:#e57373; }
+  .chess i.pw { color:#fff; text-shadow:0 0 2px #000, 0 0 1px #000; } .chess i.pb { color:#111; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1066,6 +1084,8 @@
 
   <!-- ===== In a room: player (always on top) ===== -->
   <div id="stageWrap" class="hide"><div id="stage"></div>
+    <div class="vbar" id="vBar"><button type="button" id="vdBtn">✏️ Video par likho</button><button type="button" id="clipBtn">⭐ Scene save</button></div>
+    <div class="nextep hide" id="nextEp"><span id="nextTxt"></span><button type="button" id="nextGo">Abhi</button><button type="button" id="nextNo">✕</button></div>
     <div class="sleepbar" id="sleepBar">
       <span class="sl-l"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> <b id="sleepTxt">Sone ka timer</b></span>
       <span class="sl-btns" id="sleepBtns"><button data-m="15" type="button">15m</button><button data-m="30" type="button">30m</button><button data-m="60" type="button">1 ghanta</button><button data-m="0" id="sleepOff" class="hide" type="button">Band</button></span>
@@ -1088,6 +1108,11 @@
   </section>
 
   <!-- Tab: Dekho -->
+  <section class="card hide tabpane" id="clipCard" data-tab="watch">
+    <span class="label">⭐ Pasandeeda scenes</span>
+    <p class="mute-s">Video chalte waqt "⭐ Scene save" dabayein (shuru), phir dobara (khatam). Yahan se dono saath dobara dekh sakte hain.</p>
+    <div id="clipList" class="mem-list"></div>
+  </section>
   <section class="card hide tabpane" id="videoCard" data-tab="watch">
     <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></span>Kya dekhna hai?</span>
     <div class="row">
@@ -1407,6 +1432,18 @@
     <div class="focus-t" id="woT"></div>
     <div class="row tk-row"><button type="button" class="btn-main" id="woGo">Saath shuru karo</button><button type="button" class="btn-soft hide" id="woStop">Roko</button></div>
   </section>
+  <section class="card hide tabpane" id="ludoCard" data-tab="play">
+    <span class="label">🎲 Ludo</span>
+    <p class="mute-s" id="ludoTxt">Naya khel dabayein. 6 aaye to goti bahar nikalti hai aur dobara baari milti hai.</p>
+    <div class="ludo" id="ludo"></div>
+    <div class="row tk-row"><button type="button" class="ludo-die" id="ludoDie">🎲</button><button type="button" class="btn-soft" id="ludoNew">Naya khel</button></div>
+  </section>
+  <section class="card hide tabpane" id="chessCard" data-tab="play">
+    <span class="label">♟️ Shatranj</span>
+    <p class="mute-s" id="chTxt">Naya khel dabayein. Jo shuru kare woh safed (white).</p>
+    <div class="chess" id="chess"></div>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="chNew">Naya khel</button><button type="button" class="btn-soft" id="chResign">Haar maano</button></div>
+  </section>
   <section class="card hide tabpane" id="c4Card" data-tab="play">
     <span class="label">🔴🟡 Char ki line</span>
     <p class="mute-s" id="c4Txt">Baari baari goti girayein. Jo pehle 4 ek line mein laaye, woh jeete.</p>
@@ -1690,8 +1727,8 @@
     el.dataset.go = toastGo || ''; el.classList.toggle('go', !!toastGo);
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
   }
-  const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
+  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
   function goTo(where) {
     if (!where || typeof where !== 'string') return;
@@ -1856,7 +1893,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who) || onMore4(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who) || onMore4(m, who) || onGames2(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2035,6 +2072,7 @@
     };
     v.addEventListener('loadedmetadata', () => { p.ready = true; onReady(); });
     v.addEventListener('play', () => { if (!isQuiet()) send({ t: 'play', pos: v.currentTime }); });
+    v.addEventListener('ended', () => { if (window.videoEnded) videoEnded(); });
     v.addEventListener('pause', () => { if (!isQuiet() && !v.ended && !v.seeking) send({ t: 'pause', pos: v.currentTime }); });
     v.addEventListener('seeked', () => { if (!isQuiet()) send({ t: 'seek', pos: v.currentTime, playing: !v.paused }); });
     v.addEventListener('error', () => {
@@ -2090,7 +2128,7 @@
             box.innerHTML = ''; onReady(); setTimeout(nvDockNow, 60); paint();
             break;
           case 'nv-tap': playing = !!e.playing; pos = +e.pos || pos; send({ t: playing ? 'play' : 'pause', pos }); paint(); break;
-          case 'nv-end': playing = false; paint(); break;
+          case 'nv-end': playing = false; paint(); if (window.videoEnded) videoEnded(); break;
           case 'nv-unfull': nvDockNow(); break;
           case 'nv-error': box.innerHTML = '<div class="nv-wait">Ye video nahi chal saki 😕</div>'; status('Video nahi chal saki (' + (e.why || '') + ')'); break;
         }
@@ -2351,6 +2389,7 @@
           },
           onStateChange: e => {
             last = p.time(); lastAt = Date.now();
+            if (e.data === 0 && window.videoEnded) videoEnded();
             if (isQuiet()) return;
             if (e.data === 1) send({ t: 'play', pos: p.time() });
             else if (e.data === 2) send({ t: 'pause', pos: p.time() });
@@ -2871,7 +2910,7 @@
 
   // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
   // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
-  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd', 'night', 'tl', 'goal'];
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd', 'night', 'tl', 'goal', 'clip'];
   let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
   const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const memOf = k => mem.filter(x => x.k === k && !x.del);
@@ -2898,6 +2937,7 @@
     if (x.k === 'night') { o.ti = S(x.ti, 60); o.lk = /^https?:\/\//i.test(x.lk || '') ? S(x.lk, 300) : ''; o.when = +x.when || 0; if (!o.when) return null; }
     if (x.k === 'tl') { o.ti = S(x.ti, 50); o.tx = S(x.tx, 400); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; }
     if (x.k === 'goal') { o.tx = S(x.tx, 60); o.tg = Math.max(1, Math.min(1e7, +x.tg || 1)); o.v = Math.max(0, Math.min(1e7, +x.v || 0)); }
+    if (x.k === 'clip') { o.ti = S(x.ti, 60); o.nm = S(x.nm, 80); o.kind = ['yt', 'url', 'file'].includes(x.kind) ? x.kind : 'url'; o.src = S(x.src, 600); o.s = Math.max(0, +x.s || 0); o.e = Math.max(o.s + 1, +x.e || 0); }
     if (x.k === 'para') { o.p = Math.max(0, Math.min(30, x.p | 0)); o.r = Math.max(1, x.r | 0); o.dn = +x.dn || 0; }
     if (x.k === 'dua') { o.tx = S(x.tx, 150); o.am = +x.am || 0; o.ok = +x.ok || 0; }
     if (x.k === 'coupon') { o.tx = S(x.tx, 80); o.used = +x.used || 0; }
@@ -2918,6 +2958,7 @@
     try { more2Render(); } catch (e) { }
     try { more3Render(); } catch (e) { }
     try { more4Render(); } catch (e) { }
+    try { clipRender(); } catch (e) { }
     // diary
     let box = $('diList'), L = memOf('diary').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Abhi kuch nahi likha. Pehla panna aap likhein ✍️');
     L.slice(0, 60).forEach(it => box.appendChild(memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + memWhen(it.at) + '</small>', true)));
@@ -2973,7 +3014,7 @@
     const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
     if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
   }
-  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di', night: '🍿 {w} ne movie night tay ki', tl: '📜 {w} ne timeline mein ek yaad jodi', goal: '🎯 {w} ne naya goal banaya' };
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di', night: '🍿 {w} ne movie night tay ki', tl: '📜 {w} ne timeline mein ek yaad jodi', goal: '🎯 {w} ne naya goal banaya', clip: '⭐ {w} ne pasandeeda scene save kiya' };
   function onMem(m, who) {
     if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
     if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
@@ -3565,6 +3606,191 @@
   setTimeout(() => { more4Render(); rzRender(); ckRender(); llRender(); ptRender(); }, 0);
   setInterval(() => { if (tab === 'deen') iftarTick(); }, 30000);
   setInterval(() => { if (tab === 'deen') ptRender(); }, 30 * 60000);
+
+  // ---------- ⏭️ Next episode: when a video ends, the newest "baad mein dekhna" item starts for both ----------
+  let nextT = 0, nextItem = null;
+  window.videoEnded = () => {
+    if (!current || current.kind === 'live' || !wl.length) return;
+    const cand = wl.slice().reverse().find(x => x.url !== current.src);
+    if (!cand) return;
+    nextItem = cand; let n = 8;
+    $('nextEp').classList.remove('hide'); $('nextTxt').textContent = '⏭️ Agla: ' + (cand.title || hostOf(cand.url)) + ' — ' + n + 's';
+    clearInterval(nextT); nextT = setInterval(() => { n--; $('nextTxt').textContent = '⏭️ Agla: ' + (cand.title || hostOf(cand.url)) + ' — ' + n + 's'; if (n <= 0) { clearInterval(nextT); if (!leaderId || leaderId === me) nextPlay(); else $('nextEp').classList.add('hide'); } }, 1000);
+  };
+  function nextPlay() { clearInterval(nextT); $('nextEp').classList.add('hide'); const it = nextItem; nextItem = null; if (!it) return; wlMerge([], [it.id]); send({ t: 'wl', items: [], dels: [it.id] }); $('url').value = it.url; $('load').click(); }
+  $('nextGo').onclick = nextPlay;
+  $('nextNo').onclick = () => { clearInterval(nextT); nextItem = null; $('nextEp').classList.add('hide'); };
+  // ---------- ⭐ Scene clips ----------
+  let clipStart = null, clipStopT = 0;
+  const clipSame = it => current && current.kind === it.kind && (it.kind === 'file' ? current.name === it.nm : current.src === it.src);
+  $('clipBtn').onclick = () => {
+    if (!current || current.kind === 'live' || !player || !player.ready) { toast('Pehle koi video chalayein'); return; }
+    if (clipStart === null) { clipStart = player.time(); $('clipBtn').textContent = '⏹ Scene khatam'; $('clipBtn').classList.add('on'); toast('⭐ Scene shuru — khatam par dobara dabayein'); return; }
+    const s = clipStart, e = player.time(); clipStart = null; $('clipBtn').textContent = '⭐ Scene save'; $('clipBtn').classList.remove('on');
+    if (!(e > s + 1)) { toast('Scene bohat chhota hai'); return; }
+    const ti = (prompt('Scene ka naam?', current.name || 'Pyaara scene') || '').trim().slice(0, 60) || 'Pyaara scene';
+    memNew('clip', { ti, nm: String(current.name || '').slice(0, 80), kind: current.kind, src: String(current.src || '').slice(0, 600), s, e });
+    toast('⭐ Scene save ho gaya — Dekho tab mein');
+  };
+  function clipGo(it) {
+    clearInterval(clipStopT);
+    const run = () => { player.seek(it.s); player.play(); send({ t: 'seek', pos: it.s }); send({ t: 'play', pos: it.s });
+      clipStopT = setInterval(() => { if (!player || !player.ready || !clipSame(it)) { clearInterval(clipStopT); return; } if (player.time() >= it.e) { clearInterval(clipStopT); player.pause(); toast('⭐ Scene khatam'); } }, 500); };
+    setTab('watch');
+    if (clipSame(it) && player && player.ready) { run(); return; }
+    if (it.kind === 'file') { toast('Pehle yeh video kholein: ' + it.nm); return; }
+    $('url').value = it.src; $('load').click();
+    let k = 0; const w = setInterval(() => { if (player && player.ready && clipSame(it)) { clearInterval(w); setTimeout(run, 600); } else if (++k > 60) clearInterval(w); }, 500);
+  }
+  function clipRender() {
+    const box = $('clipList'), L = memOf('clip').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Abhi koi scene save nahi ⭐');
+    L.forEach(it => { const d = memEl(it, '⭐ <b>' + esc2(it.ti) + '</b><small>' + esc2(it.nm || hostOf(it.src)) + ' · ' + mmss(Math.floor(it.s)) + '–' + mmss(Math.floor(it.e)) + ' · ' + esc2(memWho(it)) + '</small>', true);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '▶️ Saath dekho'; b.onclick = () => clipGo(it); d.appendChild(b); box.appendChild(d); });
+    $('clipCard').classList.toggle('empty', !L.length);
+  }
+  // ---------- ✏️ Draw on the video (strokes fade after a few seconds) ----------
+  let vdOn = false, vdStrokes = [], vdCur = null, vdRaf = 0;
+  function vdCanvas() { let c = $('stage').querySelector('.vd-canvas'); if (!c) { c = document.createElement('canvas'); c.className = 'vd-canvas'; $('stage').appendChild(c);
+      c.addEventListener('pointerdown', e => { if (!vdOn) return; vdCur = { p: [], c: '#ff3b7a', at: 0, mine: 1 }; vdPt(e); });
+      c.addEventListener('pointermove', e => { if (vdCur) vdPt(e); });
+      const end = () => { if (!vdCur) return; if (vdCur.p.length > 1) { vdCur.at = Date.now(); vdStrokes.push(vdCur); send({ t: 'vd', p: vdCur.p.slice(0, 300), c: vdCur.c }); } vdCur = null; vdLoop(); };
+      c.addEventListener('pointerup', end); c.addEventListener('pointerleave', end); } return c; }
+  function vdPt(e) { const c = vdCanvas(), r2 = c.getBoundingClientRect(); vdCur.p.push([+((e.clientX - r2.left) / r2.width).toFixed(3), +((e.clientY - r2.top) / r2.height).toFixed(3)]); vdDraw(); }
+  function vdDraw() {
+    const c = vdCanvas(), W = c.clientWidth, H = c.clientHeight; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const x = c.getContext('2d'); x.clearRect(0, 0, W, H); const now = Date.now();
+    vdStrokes = vdStrokes.filter(s => now - s.at < 6000);
+    [...vdStrokes, vdCur].filter(Boolean).forEach(s => { x.globalAlpha = s.at ? Math.max(0, Math.min(1, (6000 - (now - s.at)) / 2000)) : 1; x.strokeStyle = s.c; x.lineWidth = 4; x.lineCap = x.lineJoin = 'round'; x.shadowColor = '#000a'; x.shadowBlur = 3; x.beginPath(); s.p.forEach(([px, py], k) => k ? x.lineTo(px * W, py * H) : x.moveTo(px * W, py * H)); x.stroke(); });
+  }
+  function vdLoop() { cancelAnimationFrame(vdRaf); const f = () => { vdDraw(); if (vdStrokes.length || vdCur) vdRaf = requestAnimationFrame(f); }; f(); }
+  $('vdBtn').onclick = () => { vdOn = !vdOn; vdCanvas().classList.toggle('on', vdOn); $('vdBtn').classList.toggle('on', vdOn); $('vdBtn').textContent = vdOn ? '✋ Likhna band' : '✏️ Video par likho'; if (vdOn) toast('Video par ungli se likhein — partner ko bhi dikhega'); };
+  // ---------- 🎲 Ludo (two players: red starts at track 0, yellow at 26) ----------
+  const LT = []; { const seg = (r0, c0, dr, dc, n) => { for (let k = 0; k < n; k++) LT.push([r0 + dr * k, c0 + dc * k]); };
+    seg(6, 1, 0, 1, 5); seg(5, 6, -1, 0, 6); LT.push([0, 7]); seg(0, 8, 1, 0, 6); seg(6, 9, 0, 1, 6); LT.push([7, 14]); seg(8, 14, 0, -1, 6); seg(9, 8, 1, 0, 6); LT.push([14, 7]); seg(14, 6, -1, 0, 6); seg(8, 5, 0, -1, 6); LT.push([7, 0]); LT.push([6, 0]); }
+  const LSAFE = [0, 8, 13, 21, 26, 34, 39, 47], LSTART = [0, 26], LBASE = [[[1, 1], [1, 4], [4, 1], [4, 4]], [[10, 10], [10, 13], [13, 10], [13, 13]]];
+  const LHOME = [[[7, 1], [7, 2], [7, 3], [7, 4], [7, 5]], [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9]]];
+  let ludo = null;
+  const lMe = () => ludo ? (ludo.red === me ? 0 : 1) : 0;
+  const lCell = (p, pos, k) => pos < 0 ? LBASE[p][k] : pos <= 50 ? LT[(LSTART[p] + pos) % 52] : pos <= 55 ? LHOME[p][pos - 51] : [7, 7];
+  const lCan = (p, k, d) => { const pos = ludo.tok[p][k]; return pos < 0 ? d === 6 : pos + d <= 56; };
+  const lMoves = (p, d) => [0, 1, 2, 3].filter(k => lCan(p, k, d));
+  function ludoRender() {
+    const g = $('ludo'); g.innerHTML = ''; const cells = [];
+    for (let rr = 0; rr < 15; rr++) for (let cc = 0; cc < 15; cc++) { const el = document.createElement('i');
+      let cl = rr < 6 && cc < 6 ? 'rb' : rr < 6 && cc > 8 ? 'gb' : rr > 8 && cc > 8 ? 'yb' : rr > 8 && cc < 6 ? 'bb' : rr > 5 && rr < 9 && cc > 5 && cc < 9 ? 'ctr' : 'tr';
+      el.className = cl; cells.push(el); g.appendChild(el); }
+    const at = ([rr, cc]) => cells[rr * 15 + cc];
+    LHOME[0].forEach(c => at(c).className = 'rh'); LHOME[1].forEach(c => at(c).className = 'yh');
+    at(LT[0]).className = 'rs'; at(LT[26]).className = 'ys'; [8, 13, 21, 34, 39, 47].forEach(k => at(LT[k]).classList.add('star'));
+    if (!ludo) { $('ludoTxt').textContent = 'Naya khel dabayein. Jo shuru kare woh laal 🔴.'; $('ludoDie').disabled = true; return; }
+    const mine = lMe(), myTurn = ludo.turn === mine && ludo.win < 0;
+    const movable = myTurn && ludo.rolled ? lMoves(mine, ludo.die) : [];
+    [0, 1].forEach(p => ludo.tok[p].forEach((pos, k) => { const b = document.createElement('b'); b.className = p ? 'y' : 'r'; if (pos === 56) b.textContent = '✓';
+      if (p === mine && movable.includes(k)) { b.classList.add('can'); b.onclick = () => ludoMove(k); }
+      at(lCell(p, pos, k)).appendChild(b); }));
+    const DIE = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅']; $('ludoDie').textContent = DIE[ludo.die] || '🎲';
+    $('ludoDie').disabled = !(myTurn && !ludo.rolled);
+    const col = mine ? '🟡 peela' : '🔴 laal';
+    $('ludoTxt').textContent = ludo.win >= 0 ? (ludo.win === mine ? '🎉 Aap jeet gaye!' : '😅 ' + partnerName + ' jeet gaye!') : myTurn ? (ludo.rolled ? (movable.length ? 'Chamakti goti dabayein (' + ludo.die + ')' : 'Koi chaal nahi…') : 'Aap ki baari (' + col + ') — 🎲 dabayein') : partnerName + ' ki baari…' + (ludo.rolled ? ' (' + ludo.die + ')' : '');
+  }
+  const ludoSync = () => { ludo.n++; send({ t: 'ludo', s: ludo }); ludoRender(); };
+  $('ludoNew').onclick = () => { ludo = { red: me, tok: [[-1, -1, -1, -1], [-1, -1, -1, -1]], turn: 0, die: 0, rolled: false, win: -1, n: 0 }; ludoSync(); toast('🎲 Ludo shuru — aap laal hain'); };
+  $('ludoDie').onclick = () => {
+    if (!ludo || ludo.turn !== lMe() || ludo.rolled || ludo.win >= 0) return;
+    const d = 1 + Math.floor(Math.random() * 6); ludo.die = d; ludo.rolled = true; vib(30);
+    $('ludoDie').classList.remove('roll'); void $('ludoDie').offsetWidth; $('ludoDie').classList.add('roll');
+    ludoSync();
+    if (!lMoves(lMe(), d).length) setTimeout(() => { if (ludo && ludo.rolled && ludo.die === d) { ludo.rolled = false; ludo.turn ^= 1; ludoSync(); } }, 1200);
+    else if (lMoves(lMe(), d).length === 1 && ludo.tok[lMe()].filter(x => x >= 0 && x < 56).length <= 1) setTimeout(() => ludoMove(lMoves(lMe(), d)[0]), 700);
+  };
+  function ludoMove(k) {
+    const p = lMe(), d = ludo.die; if (!ludo.rolled || ludo.turn !== p || !lCan(p, k, d)) return;
+    const pos = ludo.tok[p][k], np = pos < 0 ? 0 : pos + d; ludo.tok[p][k] = np; let again = d === 6;
+    if (np <= 50) { const gl = (LSTART[p] + np) % 52; if (!LSAFE.includes(gl)) ludo.tok[1 - p].forEach((q, j) => { if (q >= 0 && q <= 50 && (LSTART[1 - p] + q) % 52 === gl) { ludo.tok[1 - p][j] = -1; again = true; toast('💥 Goti maar di!'); vib([60, 40, 60]); } }); }
+    if (np === 56) { again = true; toast('🏠 Goti ghar pahunch gayi!'); }
+    if (ludo.tok[p].every(x => x === 56)) { ludo.win = p; heartRain(); }
+    ludo.rolled = false; if (!again) ludo.turn ^= 1; vib(20); ludoSync();
+  }
+  // ---------- ♟️ Chess (whoever starts plays white; full legal moves incl. castling, en passant, promotion to queen) ----------
+  const CH_G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+  let ch = null, chSel = -1;
+  const chInit = () => { const b = Array(64).fill(''); const back = 'RNBQKBNR'; for (let c = 0; c < 8; c++) { b[c] = 'b' + back[c]; b[8 + c] = 'bP'; b[48 + c] = 'wP'; b[56 + c] = 'w' + back[c]; } return { b, turn: 'w', ep: -1, cr: 'KQkq', last: null, white: me, n: 0, over: '' }; };
+  const rc = i => [i >> 3, i & 7], on = (r2, c2) => r2 >= 0 && r2 < 8 && c2 >= 0 && c2 < 8;
+  function chAttacked(b, sq, by) {
+    const [r2, c2] = rc(sq), at = (rr, cc) => on(rr, cc) ? b[rr * 8 + cc] : null;
+    const pd = by === 'w' ? 1 : -1; for (const dc of [-1, 1]) if (at(r2 + pd, c2 + dc) === by + 'P') return true;
+    for (const [dr, dc] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) if (at(r2 + dr, c2 + dc) === by + 'N') return true;
+    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { if (at(r2 + dr, c2 + dc) === by + 'K') return true;
+      let rr = r2 + dr, cc = c2 + dc; while (on(rr, cc)) { const p = b[rr * 8 + cc]; if (p) { if (p[0] === by && (p[1] === 'Q' || (p[1] === 'R' && (!dr || !dc)) || (p[1] === 'B' && dr && dc))) return true; break; } rr += dr; cc += dc; } }
+    return false;
+  }
+  function chPseudo(s) {
+    const { b } = s, side = s.turn, en = side === 'w' ? 'b' : 'w', mv = [];
+    for (let i = 0; i < 64; i++) { const p = b[i]; if (!p || p[0] !== side) continue; const [r2, c2] = rc(i), t = p[1];
+      const add = (rr, cc) => { if (!on(rr, cc)) return false; const q = b[rr * 8 + cc]; if (q && q[0] === side) return false; mv.push({ f: i, t: rr * 8 + cc }); return !q; };
+      if (t === 'P') { const d = side === 'w' ? -1 : 1, st = side === 'w' ? 6 : 1;
+        if (on(r2 + d, c2) && !b[(r2 + d) * 8 + c2]) { mv.push({ f: i, t: (r2 + d) * 8 + c2 }); if (r2 === st && !b[(r2 + 2 * d) * 8 + c2]) mv.push({ f: i, t: (r2 + 2 * d) * 8 + c2, dbl: 1 }); }
+        for (const dc of [-1, 1]) { const rr = r2 + d, cc = c2 + dc; if (!on(rr, cc)) continue; const tq = rr * 8 + cc; if (b[tq] && b[tq][0] === en) mv.push({ f: i, t: tq }); else if (tq === s.ep) mv.push({ f: i, t: tq, ep: 1 }); } }
+      else if (t === 'N') [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([dr, dc]) => add(r2 + dr, c2 + dc));
+      else if (t === 'K') { [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([dr, dc]) => add(r2 + dr, c2 + dc));
+        const row = side === 'w' ? 7 : 0, K = side === 'w' ? 'K' : 'k', Q = side === 'w' ? 'Q' : 'q';
+        if (i === row * 8 + 4 && !chAttacked(b, i, en)) {
+          if (s.cr.includes(K) && !b[row * 8 + 5] && !b[row * 8 + 6] && b[row * 8 + 7] === side + 'R' && !chAttacked(b, row * 8 + 5, en)) mv.push({ f: i, t: row * 8 + 6, cs: 1 });
+          if (s.cr.includes(Q) && !b[row * 8 + 3] && !b[row * 8 + 2] && !b[row * 8 + 1] && b[row * 8] === side + 'R' && !chAttacked(b, row * 8 + 3, en)) mv.push({ f: i, t: row * 8 + 2, cs: 1 }); } }
+      else { const dirs = t === 'R' ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : t === 'B' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+        dirs.forEach(([dr, dc]) => { let rr = r2 + dr, cc = c2 + dc; while (add(rr, cc)) { rr += dr; cc += dc; } }); } }
+    return mv;
+  }
+  function chApply(s, m) {
+    const b = s.b.slice(), p = b[m.f], side = s.turn; b[m.t] = p; b[m.f] = '';
+    if (m.ep) b[m.t + (side === 'w' ? 8 : -8)] = '';
+    if (p[1] === 'P' && (m.t < 8 || m.t >= 56)) b[m.t] = side + 'Q';
+    if (m.cs) { const row = m.t >> 3; if ((m.t & 7) === 6) { b[row * 8 + 5] = b[row * 8 + 7]; b[row * 8 + 7] = ''; } else { b[row * 8 + 3] = b[row * 8]; b[row * 8] = ''; } }
+    let cr = s.cr; const strip = x => cr = cr.replace(x, '');
+    if (p === 'wK') { strip('K'); strip('Q'); } if (p === 'bK') { strip('k'); strip('q'); }
+    [[63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']].forEach(([sq, c]) => { if (m.f === sq || m.t === sq) strip(c); });
+    return Object.assign({}, s, { b, turn: side === 'w' ? 'b' : 'w', ep: m.dbl ? (m.f + m.t) / 2 : -1, cr, last: { f: m.f, t: m.t } });
+  }
+  const chKing = (b, side) => b.indexOf(side + 'K');
+  const chLegal = s => chPseudo(s).filter(m => { const n = chApply(s, m); return !chAttacked(n.b, chKing(n.b, s.turn), n.turn); });
+  function chRender() {
+    const g = $('chess'); g.innerHTML = '';
+    if (!ch) { $('chTxt').textContent = 'Naya khel dabayein. Jo shuru kare woh safed (white).'; ch = null; }
+    const s = ch || chInit(), myCol = ch ? (ch.white === me ? 'w' : 'b') : 'w', flip = myCol === 'b';
+    const legal = ch && !ch.over && ch.turn === myCol ? chLegal(ch) : [];
+    const tg = chSel >= 0 ? legal.filter(m => m.f === chSel).map(m => m.t) : [];
+    const inChk = ch && chAttacked(s.b, chKing(s.b, s.turn), s.turn === 'w' ? 'b' : 'w');
+    for (let k = 0; k < 64; k++) { const i = flip ? 63 - k : k, [r2, c2] = rc(i), p = s.b[i]; const el = document.createElement('i');
+      el.className = ((r2 + c2) % 2 ? 'd' : 'l') + (p ? (p[0] === 'w' ? ' pw' : ' pb') : '') + (i === chSel ? ' sel' : '') + (tg.includes(i) ? ' tgt' : '') + (s.last && (s.last.f === i || s.last.t === i) ? ' last' : '') + (inChk && p === s.turn + 'K' ? ' chk' : '');
+      el.textContent = p ? CH_G[p[1]] : '';
+      el.onclick = () => chClick(i, legal); g.appendChild(el); }
+    if (ch) $('chTxt').textContent = ch.over || (ch.turn === myCol ? 'Aap ki baari (' + (myCol === 'w' ? 'safed' : 'kaale') + ')' + (inChk ? ' — Shah! ⚠️' : '') : partnerName + ' soch rahe hain…' + (inChk ? ' (Shah!)' : ''));
+  }
+  function chClick(i, legal) {
+    if (!ch || ch.over) return;
+    const mv = legal.find(m => m.f === chSel && m.t === i);
+    if (mv) { ch = chApply(ch, mv); chSel = -1; ch.n++; chStatus(); send({ t: 'chess', s: ch }); vib(20); chRender(); return; }
+    chSel = legal.some(m => m.f === i) ? i : -1; chRender();
+  }
+  function chStatus() { if (chLegal(ch).length) return; const chk = chAttacked(ch.b, chKing(ch.b, ch.turn), ch.turn === 'w' ? 'b' : 'w'); const winner = ch.turn === 'w' ? 'b' : 'w'; const myCol = ch.white === me ? 'w' : 'b';
+    ch.over = chk ? (winner === myCol ? '🎉 Shah maat! Aap jeet gaye' : '😅 Shah maat — ' + partnerName + ' jeet gaye') : '🤝 Barabar (stalemate)'; if (chk && winner === myCol) heartRain(); }
+  $('chNew').onclick = () => { ch = chInit(); chSel = -1; send({ t: 'chess', s: ch }); chRender(); toast('♟️ Aap safed hain — pehli chaal aap ki'); };
+  $('chResign').onclick = () => { if (!ch || ch.over || !confirm('Haar maan lein?')) return; ch.over = '🏳️ ' + myName() + ' ne haar maan li'; ch.n++; send({ t: 'chess', s: ch }); chRender(); };
+  function onGames2(m, who) {
+    switch (m.t) {
+      case 'ludo': { const s = m.s; if (!s || !Array.isArray(s.tok) || s.tok.length !== 2 || !s.tok.every(a => Array.isArray(a) && a.length === 4 && a.every(x => Number.isInteger(x) && x >= -1 && x <= 56))) return true;
+        if (ludo && s.n <= ludo.n && s.red === ludo.red) return true;
+        const fresh = !ludo || s.red !== ludo.red || s.n === 1; ludo = { red: String(s.red), tok: s.tok, turn: s.turn ? 1 : 0, die: Math.max(0, Math.min(6, s.die | 0)), rolled: !!s.rolled, win: s.win === 0 || s.win === 1 ? s.win : -1, n: s.n | 0 };
+        ludoRender(); if (fresh && s.n === 1 && tab !== 'play') toast('🎲 ' + who + ' ne Ludo shuru kiya — aap peele hain'); if (ludo.win === lMe()) heartRain(); return true; }
+      case 'chess': { const s = m.s; if (!s || !Array.isArray(s.b) || s.b.length !== 64 || !s.b.every(x => x === '' || /^[wb][KQRBNP]$/.test(x)) || !['w', 'b'].includes(s.turn)) return true;
+        if (ch && (s.n | 0) <= ch.n && s.white === ch.white && s.n) return true;
+        const fresh = !s.n; ch = { b: s.b, turn: s.turn, ep: Number.isInteger(s.ep) ? s.ep : -1, cr: String(s.cr || '').replace(/[^KQkq]/g, ''), last: s.last && Number.isInteger(s.last.f) ? { f: s.last.f, t: s.last.t } : null, white: String(s.white), n: s.n | 0, over: String(s.over || '').slice(0, 60) };
+        chSel = -1; if (!ch.over && !chLegal(ch).length) chStatus(); chRender(); if (fresh && tab !== 'play') toast('♟️ ' + who + ' ne Shatranj shuru ki — aap kaale hain'); return true; }
+      case 'vd': if (Array.isArray(m.p) && m.p.length > 1) { vdStrokes.push({ p: m.p.slice(0, 300).filter(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])), c: '#4fc3ff', at: Date.now() }); vdCanvas(); vdLoop(); } return true;
+    }
+    return false;
+  }
+  ludoRender(); chRender(); setTimeout(clipRender, 0);
 
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
