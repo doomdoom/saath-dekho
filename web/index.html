@@ -1016,6 +1016,9 @@
   .chess i.l { background:#f0d9b5; } .chess i.d { background:#b58863; } .chess i.sel { box-shadow:inset 0 0 0 4px #4caf50; } .chess i.last { background-color:#cdd26a; }
   .chess i.tgt::after { content:''; position:absolute; width:28%; height:28%; border-radius:50%; background:#0003; } .chess i.chk { background:#e57373; }
   .chess i.pw { color:#fff; text-shadow:0 0 2px #000, 0 0 1px #000; } .chess i.pb { color:#111; }
+  .vbar button.ptt { margin-right:auto; background:var(--p); color:#fff; font-weight:600; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .vbar button.ptt.on { background:#e53950; animation:tkbeat .9s ease-in-out infinite; }
+  .ptt-pill { position:fixed; left:50%; top:76px; transform:translateX(-50%); z-index:60; background:#1b1c24ee; color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; box-shadow:0 6px 20px #0005; pointer-events:none; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1084,7 +1087,7 @@
 
   <!-- ===== In a room: player (always on top) ===== -->
   <div id="stageWrap" class="hide"><div id="stage"></div>
-    <div class="vbar" id="vBar"><button type="button" id="vdBtn">✏️ Video par likho</button><button type="button" id="clipBtn">⭐ Scene save</button></div>
+    <div class="vbar" id="vBar"><button type="button" id="pttBtn" class="ptt">🎙️ Dabaye rakhein, bolein</button><button type="button" id="vdBtn">✏️ Video par likho</button><button type="button" id="clipBtn">⭐ Scene save</button></div>
     <div class="nextep hide" id="nextEp"><span id="nextTxt"></span><button type="button" id="nextGo">Abhi</button><button type="button" id="nextNo">✕</button></div>
     <div class="sleepbar" id="sleepBar">
       <span class="sl-l"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> <b id="sleepTxt">Sone ka timer</b></span>
@@ -3643,6 +3646,44 @@
   function nextPlay() { clearInterval(nextT); $('nextEp').classList.add('hide'); const it = nextItem; nextItem = null; if (!it) return; wlMerge([], [it.id]); send({ t: 'wl', items: [], dels: [it.id] }); $('url').value = it.url; $('load').click(); }
   $('nextGo').onclick = nextPlay;
   $('nextNo').onclick = () => { clearInterval(nextT); nextItem = null; $('nextEp').classList.add('hide'); };
+  // ---------- 🎙️ Walkie-talkie while watching: hold, talk, let go — it plays by itself on the partner's phone ----------
+  let ptt = null, pttPill = null;
+  function pttShow(t) { if (!pttPill) { pttPill = document.createElement('div'); pttPill.className = 'ptt-pill'; document.body.appendChild(pttPill); } pttPill.textContent = t; pttPill.classList.toggle('hide', !t); }
+  function duck(on) {     // lower the show while someone talks
+    try { const v = $('stage').querySelector('video'); if (v) { if (on) { v.__vol = v.volume; v.volume = Math.min(v.volume, .2); } else if (v.__vol != null) { v.volume = v.__vol; v.__vol = null; } } } catch (e) { }
+    try { if (window.Android && Android.pageCmd && webPlayer) Android.pageCmd(JSON.stringify({ vol: on ? .2 : 1 })); } catch (e) { }
+  }
+  async function pttStart(e) {
+    e.preventDefault(); if (ptt) return;
+    const btn = $('pttBtn'); ptt = { at: Date.now(), chunks: [], stop: false };
+    let s; try { s = await getMic(); } catch (err) { ptt = null; toast('Mic ki ijazat chahiye'); return; }
+    if (!ptt || ptt.stop) { s.getTracks().forEach(t => t.stop()); ptt = null; toast('Button dabaye rakhein aur bolein'); return; }
+    const type = window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    const rc = new MediaRecorder(s, type ? { mimeType: type, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
+    ptt.rc = rc; ptt.at = Date.now();
+    rc.ondataavailable = ev => { if (ev.data && ev.data.size) ptt && ptt.chunks.push(ev.data); };
+    rc.onstop = async () => {
+      s.getTracks().forEach(t => t.stop()); const p = ptt; ptt = null; btn.classList.remove('on'); btn.textContent = '🎙️ Dabaye rakhein, bolein'; pttShow(''); duck(false);
+      const dur = (Date.now() - p.at) / 1000; if (dur < 0.6) { toast('Thora lamba dabayein'); return; }
+      const data = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(null); fr.readAsDataURL(new Blob(p.chunks, { type: 'audio/webm' })); });
+      if (!data) return; send({ t: 'ptt', data: data.replace(/^data:[^;,]*/, 'data:audio/webm'), dur: Math.round(dur * 10) / 10 }); toast('🎙️ Bhej diya'); vib(20);
+    };
+    rc.start(); btn.classList.add('on'); btn.textContent = '🔴 Bol rahe hain… chhorein to jayega'; pttShow('🔴 Bolein…'); duck(true); vib(30);
+    ptt.max = setTimeout(() => { if (ptt && ptt.rc && ptt.rc.state === 'recording') ptt.rc.stop(); }, 30000);
+  }
+  function pttEnd() { if (!ptt) return; ptt.stop = true; clearTimeout(ptt.max); if (ptt.rc && ptt.rc.state === 'recording') ptt.rc.stop(); }
+  $('pttBtn').addEventListener('pointerdown', pttStart);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => $('pttBtn').addEventListener(t, pttEnd));
+  $('pttBtn').addEventListener('contextmenu', e => e.preventDefault());
+  const pttQueue = [];
+  function pttPlay() {
+    if (pttQueue.playing || !pttQueue.length) return;
+    const { data, who } = pttQueue.shift(); pttQueue.playing = true;
+    const a = new Audio(data); a.volume = 1; duck(true); pttShow('🎙️ ' + who + ' bol rahe hain…');
+    const done = () => { pttQueue.playing = false; duck(false); pttShow(''); pttPlay(); };
+    a.onended = done; a.onerror = done; a.play().catch(done);
+  }
+
   // ---------- ⭐ Scene clips ----------
   let clipStart = null, clipStopT = 0;
   const clipSame = it => current && current.kind === it.kind && (it.kind === 'file' ? current.name === it.nm : current.src === it.src);
@@ -3809,6 +3850,7 @@
         if (ch && (s.n | 0) <= ch.n && s.white === ch.white && s.n) return true;
         const fresh = !s.n; ch = { b: s.b, turn: s.turn, ep: Number.isInteger(s.ep) ? s.ep : -1, cr: String(s.cr || '').replace(/[^KQkq]/g, ''), last: s.last && Number.isInteger(s.last.f) ? { f: s.last.f, t: s.last.t } : null, white: String(s.white), n: s.n | 0, over: String(s.over || '').slice(0, 60) };
         chSel = -1; if (!ch.over && !chLegal(ch).length) chStatus(); chRender(); if (fresh && tab !== 'play') toast('♟️ ' + who + ' ne Shatranj shuru ki — aap kaale hain'); return true; }
+      case 'ptt': if (typeof m.data === 'string' && m.data.length < 400000 && /^data:audio\/webm;base64,[A-Za-z0-9+\/=]+$/.test(m.data)) { pttQueue.push({ data: m.data, who }); pttPlay(); log('🎙️ ' + who + ' ne video par baat ki'); } return true;
       case 'vd': if (Array.isArray(m.p) && m.p.length > 1) { vdStrokes.push({ p: m.p.slice(0, 300).filter(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])), c: '#4fc3ff', at: Date.now() }); vdCanvas(); vdLoop(); } return true;
     }
     return false;

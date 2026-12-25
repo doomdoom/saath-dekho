@@ -160,6 +160,7 @@
   window.__sd = {
     cmd: function (m) {
       if (typeof m.videoOnly === 'boolean') { voWant = m.videoOnly; return voApply(); }
+      if (typeof m.vol === 'number') { var vv = v || best(); if (vv && isFinite(m.vol)) vv.volume = Math.max(0, Math.min(1, m.vol)); return; }
       if (m.share === 'start') return scStart(m.ice);
       if (m.share === 'answer') { if (sc) sc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(function (e) { emit({ t: 'sc-error', why: 'webrtc', msg: String(e) }); }); return; }
       if (m.share === 'stop') return scStop();
