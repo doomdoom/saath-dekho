@@ -991,6 +991,9 @@
   .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .stats div { background:var(--in); border-radius:14px; padding:10px; text-align:center; font-size:12px; } .stats b { display:block; font-size:24px; color:var(--p); }
   .pin-ov { position:fixed; inset:0; z-index:100; background:var(--bg, #fff); display:grid; place-items:center; } .pin-ov input { text-align:center; font-size:22px; letter-spacing:6px; }
   #ckPick { width:100%; }
+  #toast:not(.show) { pointer-events:none !important; }
+  #toast { white-space:normal; text-align:center; border-radius:18px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; width:max-content; }
+  #toast.go { padding-top:12px; padding-bottom:12px; box-shadow:0 8px 26px #0005; }
   #toast.go { cursor:pointer; pointer-events:auto; padding-right:40px; } #toast.go::after { content:'›'; position:absolute; right:14px; top:50%; transform:translateY(-52%); font-size:20px; opacity:.85; }
   #toast { pointer-events:none; } #toast.show.go { pointer-events:auto; }
   .card.flash { animation:cardflash 1.4s ease; } @keyframes cardflash { 0%, 60% { box-shadow:0 0 0 3px var(--p), 0 10px 30px #0002; } }
@@ -1887,10 +1890,16 @@
     if (pageOpen()) { Android.toast(t); return; }   // app UI is hidden behind the in-app browser
     const el = $('toast'); el.textContent = t; el.classList.add('show');
     el.dataset.go = toastGo || ''; el.classList.toggle('go', !!toastGo);
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
+    clearTimeout(toastTimer); toastLeft = toastGo ? 10000 : 5000; toastArm();
   }
+  // Partner's notes stay long enough to read and tap (10 s); a finger on it keeps it there.
+  let toastLeft = 0, toastStart = 0;
+  function toastArm() { const el = $('toast'); toastStart = Date.now(); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastLeft); }
+  $('toast').addEventListener('pointerdown', () => { clearTimeout(toastTimer); toastLeft = Math.max(2500, toastLeft - (Date.now() - toastStart)); });
+  $('toast').addEventListener('pointerup', () => toastArm());
+  $('toast').addEventListener('pointercancel', () => toastArm());
   const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', fav: 'us:memCard:fav', dk: 'us:memCard:dk', qs: 'us:memCard:qs', qsb: 'us:memCard:qs', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'us:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'us:focusCard', wo: 'us:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'deen:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'deen:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'us:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_T = { ptt: 'watch', vd: 'watch', seek: 'watch', wl: 'watch', 'sc-offer': 'watch', dgg: 'play:dgCard', count: 'play:playCard', 'ttt-new': 'play:playCard', 'tod-done': 'play:playCard', 'note-open': 'play:playCard', chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'us:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'us:focusCard', wo: 'us:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'deen:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'deen:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'us:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
   // ---------- Har tab ke hisse: ek waqt mein ek hissa, taake pata rahe kya kahan hai ----------
   const GROUPS = {
@@ -1956,7 +1965,7 @@
   addEventListener('orientationchange', () => { kbFull = 0; setTimeout(() => { kbFull = innerHeight; kbCheck(); }, 500); });
   // used by notifications from the Android side; on a cold start the room setup may still switch tabs, so check again
   window.openTarget = g => { goTo(g); [1500, 3500, 6000].forEach(ms => setTimeout(() => { if (tab !== String(g).split(':')[0]) goTo(g); }, ms)); };
-  $('toast').onclick = () => { const g = $('toast').dataset.go; if (g) { $('toast').classList.remove('show'); goTo(g); } };
+  $('toast').onclick = () => { const g = $('toast').dataset.go; if (g && $('toast').classList.contains('show')) { $('toast').classList.remove('show'); goTo(g); } };
 
   function setLive(text, on) { $('liveTxt').textContent = text; $('liveTxt').classList.toggle('off', !on); }
 
