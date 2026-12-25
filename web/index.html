@@ -892,6 +892,8 @@
   /* picture-in-picture: only the video */
   body.pip header, body.pip #tabs, body.pip main > *:not(#stageWrap), body.pip #stageWrap > *:not(#stage), body.pip #toast { display:none !important; }
   body.pip, body.pip main { padding:0 !important; margin:0 !important; background:#000 !important; overflow:hidden !important; }
+  /* phone videos play in a native view BEHIND the page: keep the page see-through or the small window turns black */
+  html:has(body.pip.nvon), body.pip.nvon, body.pip.nvon main, body.pip.nvon #stageWrap, body.pip.nvon #stage { background:transparent !important; }
   body.pip #stage { position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important; max-height:none !important; aspect-ratio:auto !important; border-radius:0 !important; z-index:50; }
   /* shared memories */
   .mem-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; } .mem-tabs::-webkit-scrollbar { display:none; }
@@ -978,6 +980,24 @@
   .sky { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .sky:empty { display:none; }
   .sky div { background:var(--in); border-radius:14px; padding:10px; font-size:13px; } .sky b { font-size:22px; display:block; }
   #avThem { box-shadow:0 0 0 3px var(--pglow, transparent), 0 0 16px var(--pglow, transparent); transition:box-shadow .6s; }
+  .lamp-ov { position:fixed; inset:0; z-index:90; background:#000; display:grid; place-items:center; touch-action:manipulation; }
+  .lamp-glow { width:70vmin; height:70vmin; border-radius:50%; background:radial-gradient(circle, hsl(var(--lh,30) 100% 70% / .95) 0, hsl(var(--lh,30) 100% 55% / .45) 35%, transparent 70%); transition:background 1.2s; animation:lampb 4s ease-in-out infinite; }
+  .lamp-glow.pulse { animation:lampp 1s ease-in-out 3; }
+  @keyframes lampb { 50% { opacity:.75; transform:scale(.96); } } @keyframes lampp { 50% { transform:scale(1.15); filter:brightness(1.4); } }
+  .lamp-ov small { position:absolute; bottom:40px; color:#fff6; font-size:13px; } .lamp-ov button { position:absolute; top:20px; right:20px; background:none; border:0; color:#fff6; font-size:22px; }
+  .tl-list { border-left:3px solid var(--pl); margin-left:8px; padding-left:14px; display:grid; gap:12px; }
+  .tl-list .mem-it::before { content:''; position:absolute; left:-22px; top:14px; width:12px; height:12px; border-radius:50%; background:var(--p); }
+  .gl-bar { height:10px; border-radius:6px; background:#0001; overflow:hidden; margin:6px 0; } .gl-bar i { display:block; height:100%; background:var(--ok); }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .stats div { background:var(--in); border-radius:14px; padding:10px; text-align:center; font-size:12px; } .stats b { display:block; font-size:24px; color:var(--p); }
+  .pin-ov { position:fixed; inset:0; z-index:100; background:var(--bg, #fff); display:grid; place-items:center; } .pin-ov input { text-align:center; font-size:22px; letter-spacing:6px; }
+  #ckPick { width:100%; }
+  #toast.go { cursor:pointer; pointer-events:auto; padding-right:40px; } #toast.go::after { content:'›'; position:absolute; right:14px; top:50%; transform:translateY(-52%); font-size:20px; opacity:.85; }
+  #toast { pointer-events:none; } #toast.show.go { pointer-events:auto; }
+  .card.flash { animation:cardflash 1.4s ease; } @keyframes cardflash { 0%, 60% { box-shadow:0 0 0 3px var(--p), 0 10px 30px #0002; } }
+  /* keyboard open: the floating tab bar would sit on top of the message box, so it steps aside */
+  body.kb nav.tabs { display:none !important; }
+  body.kb.inroom { padding-bottom:8px !important; }
+  body.kb #log { height:auto; max-height:32vh; min-height:120px; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1192,6 +1212,17 @@
     </div>
   </section>
 
+  <!-- Hum: lamp + room sound -->
+  <section class="card hide tabpane" id="lampCard" data-tab="us">
+    <span class="label">🏮 Raat ka chiragh · 🌧️ Mahol ki awaaz</span>
+    <p class="mute-s">Raat ko chiragh jala kar phone rakh dein. Partner apne chiragh ko chhuye to aap ka chiragh rang badlega.</p>
+    <button type="button" class="btn-main" id="lampOpen">🏮 Chiragh jalao</button>
+    <p class="mute-s">Apne kamre ki 10 second awaaz (baarish, pankha, chai) bhejein — partner ke paas halki halki chalti rahegi.</p>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="ambRec">🎙️ 10 sec awaaz bhejo</button><button type="button" class="btn-soft hide" id="ambStop">🔇 Awaaz band</button></div>
+    <small class="mute-s" id="ambTxt"></small>
+  </section>
+  <div id="lampOv" class="lamp-ov hide"><div class="lamp-glow" id="lampGlow"></div><small id="lampTxt">Chhuyein to partner ka chiragh chamkega</small><button type="button" id="lampClose">✕</button></div>
+
   <!-- Hum: tap code + resolve a fight -->
   <section class="card hide tabpane" id="tapCard" data-tab="us">
     <span class="label">📳 Tap code</span>
@@ -1211,7 +1242,7 @@
   <section class="card hide tabpane" id="memCard" data-tab="us">
     <span class="label">📚 Hamari yaadein</span>
     <div class="mem-tabs" id="memTabs">
-      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button><button type="button" data-m="slow">🐌 Der se</button><button type="button" data-m="ghar">🛒 Ghar</button><button type="button" data-m="song">🎵 Gaane</button><button type="button" data-m="promise">🤝 Waaday</button><button type="button" data-m="xd">📓 Baari diary</button>
+      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button><button type="button" data-m="slow">🐌 Der se</button><button type="button" data-m="ghar">🛒 Ghar</button><button type="button" data-m="song">🎵 Gaane</button><button type="button" data-m="promise">🤝 Waaday</button><button type="button" data-m="xd">📓 Baari diary</button><button type="button" data-m="night">🍿 Movie night</button><button type="button" data-m="tl">📜 Timeline</button><button type="button" data-m="goal">🎯 Goals</button><button type="button" data-m="cook">🍳 Saath pakao</button><button type="button" data-m="stats">📊 Stats</button>
     </div>
     <div class="mem-pane" data-m="diary">
       <p class="mute-s">Aaj ka din kaisa tha? Dono ek hi diary mein likhte hain.</p>
@@ -1278,6 +1309,37 @@
       <button type="button" class="btn-main" id="xdAdd">Likh kar partner ko do 📓</button>
       <div id="xdList" class="mem-list"></div>
     </div>
+    <div class="mem-pane hide" data-m="night">
+      <p class="mute-s">Movie night tay karein — waqt par dono ko yaad dilaya jayega aur link saath chalega.</p>
+      <input id="ntTi" maxlength="60" placeholder="Kya dekhenge? (jaise: Humsafar episode 5)" autocomplete="off">
+      <input id="ntLk" maxlength="300" placeholder="Link (ikhtiyari)" inputmode="url" autocomplete="off">
+      <div class="row"><input id="ntAt" type="datetime-local"><button type="button" class="btn-main" id="ntAdd">Tay karo</button></div>
+      <div id="ntList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="tl">
+      <p class="mute-s">Hamari kahani: pehli mulaqat, mangni, shaadi, pehla safar… tareekh ke saath.</p>
+      <input id="tlTi" maxlength="50" placeholder="Kya hua? (jaise: Pehli mulaqat)" autocomplete="off">
+      <textarea id="tlTx" maxlength="400" rows="2" placeholder="Thodi si yaad…"></textarea>
+      <div class="row"><input id="tlDt" type="date"><button type="button" class="btn-main" id="tlAdd">Jodo</button></div>
+      <div id="tlList" class="tl-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="goal">
+      <p class="mute-s">Saanjhe goals — jaise "Umrah ke liye 2 lakh jama", "5 kitaabein parhni".</p>
+      <input id="glTx" maxlength="60" placeholder="Goal (jaise: 5 kitaabein)" autocomplete="off">
+      <div class="row"><input id="glTg" type="number" min="1" max="10000000" placeholder="Kitna? (jaise 5)"><button type="button" class="btn-main" id="glAdd">Jodo</button></div>
+      <div id="glList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="cook">
+      <p class="mute-s">Ek hi recipe dono apne ghar banayein. Har qadam dono ke paas ek saath badlega.</p>
+      <select id="ckPick"><option value="">— Recipe chunein —</option></select>
+      <textarea id="ckSteps" maxlength="2000" rows="4" placeholder="Ya apni recipe: har qadam nayi line par"></textarea>
+      <button type="button" class="btn-main" id="ckGo">Saath shuru karo</button>
+      <div class="ck-box hide" id="ckBox"><small class="mute-s" id="ckN"></small><div class="wo-move" id="ckStep"></div><div class="row tk-row"><button type="button" class="btn-soft" id="ckPrev">← Pichla</button><button type="button" class="btn-main" id="ckNext">Agla →</button></div></div>
+    </div>
+    <div class="mem-pane hide" data-m="stats">
+      <p class="mute-s">Is mahine hum ne kya kya kiya 💕</p>
+      <div id="stOut" class="stats"></div>
+    </div>
     <div class="mem-pane hide" data-m="dates">
       <p class="mute-s">Saalgirah, birthday, pehli mulaqat… Har saal yaad dilaayenge.</p>
       <input id="dtTi" maxlength="40" placeholder="Kya hai? (jaise: Sara ki saalgirah)" autocomplete="off">
@@ -1285,6 +1347,7 @@
       <div id="dtList" class="mem-list"></div>
     </div>
   </section>
+  <div id="pinOv" class="pin-ov hide"><div class="sorry-box"><div class="sorry-face">🔒</div><b>HumNawa</b><input id="pinIn" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="off"><button type="button" class="btn-main" id="pinGo">Kholo</button><small class="mute-s" id="pinErr"></small></div></div>
   <div id="sorryOv" class="sorry-ov hide"><div class="sorry-box"><div class="sorry-face">🥺</div><b id="sorryTxt"></b><small>Maaf kar dein?</small><div class="row"><button type="button" class="btn-main" id="sorryYes">🤗 Maaf kiya</button><button type="button" class="btn-soft" id="sorryNo">😤 Abhi naraz</button></div></div></div>
 
   <!-- Hum: shared pet -->
@@ -1310,6 +1373,13 @@
   </section>
 
   <!-- Tab: Khel -->
+  <section class="card hide tabpane" id="llCard" data-tab="play">
+    <span class="label">💗 Pyaar ki zubaan</span>
+    <p class="mute-s">10 sawal. Pata chalega aap ko pyaar kis tarah sab se zyada mehsoos hota hai — aur partner ko kaise.</p>
+    <div id="llQ" class="hide"><small class="mute-s" id="llN"></small><div class="tot"><button type="button" id="llA"></button><span>ya</span><button type="button" id="llB"></button></div></div>
+    <div id="llOut"></div>
+    <button type="button" class="btn-main" id="llGo">Quiz shuru karo</button>
+  </section>
   <section class="card hide tabpane" id="totCard" data-tab="play">
     <span class="label">🤔 Ye ya Woh?</span>
     <div class="tot"><button type="button" id="totA"></button><span>ya</span><button type="button" id="totB"></button></div>
@@ -1478,6 +1548,13 @@
     <div class="qk" id="qkGrid"></div>
     <button type="button" class="btn-soft hide" id="qkNew">🎉 Naya khatam shuru karein</button>
   </section>
+  <section class="card hide tabpane" id="rozaCard" data-tab="deen">
+    <span class="label">🌙 Sehri · Iftar · Namaz ke waqt</span>
+    <div id="ptOut" class="sky"></div>
+    <div id="iftarCd" class="focus-t"></div>
+    <div class="nz-row"><span>Roza</span><div class="row tk-row"><button type="button" class="btn-soft" id="rzMine">Aaj mera roza ✓</button><small class="mute-s" id="rzTxt"></small></div></div>
+    <small class="mute-s">Shehar Hum tab → "Dono shehron ka aasman" mein likhein. Waqt Karachi University hisaab (Hanafi Asr).</small>
+  </section>
   <section class="card hide tabpane" id="namazCard" data-tab="deen">
     <span class="label">🕌 Aaj ki namaz</span>
     <div class="nz-row"><span>Aap</span><div class="nz" id="nzMine"></div></div>
@@ -1491,6 +1568,12 @@
     <div id="duaList" class="mem-list"></div>
   </section>
 
+  <section class="card hide tabpane" id="lockCard" data-tab="room">
+    <span class="label">🔒 App lock</span>
+    <p class="mute-s" id="lockTxt">App kholne par 4 number ka PIN maange.</p>
+    <div class="row"><input id="lockIn" type="password" inputmode="numeric" maxlength="8" placeholder="Naya PIN (4–8 number)" autocomplete="off"><button type="button" class="btn-main" id="lockSet">Lagao</button></div>
+    <button type="button" class="btn-soft hide" id="lockOff">Lock hatao</button>
+  </section>
   <section class="card hide tabpane" id="roomCard" data-tab="room">
     <div class="room-head">
       <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3"/></svg></span>Aapka room</span>
@@ -1502,7 +1585,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">HumNawa · v11 · 25 Dec</p>
+    <p class="appver" id="appVer">HumNawa · v12 · 25 Dec</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1534,7 +1617,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn', 'rz', 'll', 'ck'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1599,11 +1682,46 @@
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   let toastTimer = 0;
   const pageOpen = () => !!(window.Android && Android.isPageOpen && Android.isPageOpen());
+  // A toast raised while handling the partner's message remembers where that thing lives; tapping it goes there.
+  let toastGo = null;
   function toast(t) {
     if (pageOpen()) { Android.toast(t); return; }   // app UI is hidden behind the in-app browser
     const el = $('toast'); el.textContent = t; el.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    el.dataset.go = toastGo || ''; el.classList.toggle('go', !!toastGo);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
   }
+  const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
+  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
+  function goTo(where) {
+    if (!where || typeof where !== 'string') return;
+    const [t, card, pane] = where.split(':');
+    if (!['watch', 'chat', 'play', 'us', 'deen', 'room'].includes(t)) return;
+    if (pageOpen && pageOpen() && window.Android && Android.pageHide) try { Android.pageHide(); } catch (e) { }
+    const btn = document.querySelector('#tabs button[data-tab=' + t + ']'); if (btn) btn.click(); else setTab(t);
+    if (pane) { const b = document.querySelector('#memTabs button[data-m=' + pane + ']'); if (b) b.click(); }
+    const el = card && document.getElementById(card);
+    if (el) setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }, 80);
+  }
+  // ---------- ⌨️ Keep the message box above the keyboard ----------
+  let kbFull = innerHeight;
+  const isTyping = () => { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|range|date|time|datetime-local|number)$/.test(a.type))); };
+  function kbCheck() {
+    const hNow = window.visualViewport ? visualViewport.height : innerHeight;
+    if (!isTyping()) kbFull = Math.max(kbFull, innerHeight);
+    const open = isTyping() && hNow < kbFull * 0.8;
+    if (open !== document.body.classList.contains('kb')) {
+      document.body.classList.toggle('kb', open);
+      if (open) setTimeout(() => { const a = document.activeElement; const box = a && (a.closest('.composer') || a); if (box && box.scrollIntoView) box.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, 60);
+    }
+  }
+  addEventListener('resize', kbCheck); if (window.visualViewport) visualViewport.addEventListener('resize', kbCheck);
+  document.addEventListener('focusin', () => setTimeout(kbCheck, 350));
+  document.addEventListener('focusout', () => setTimeout(kbCheck, 150));
+  addEventListener('orientationchange', () => { kbFull = 0; setTimeout(() => { kbFull = innerHeight; kbCheck(); }, 500); });
+  // used by notifications from the Android side; on a cold start the room setup may still switch tabs, so check again
+  window.openTarget = g => { goTo(g); [1500, 3500, 6000].forEach(ms => setTimeout(() => { if (tab !== String(g).split(':')[0]) goTo(g); }, ms)); };
+  $('toast').onclick = () => { const g = $('toast').dataset.go; if (g) { $('toast').classList.remove('show'); goTo(g); } };
 
   function setLive(text, on) { $('liveTxt').textContent = text; $('liveTxt').classList.toggle('off', !on); }
 
@@ -1729,12 +1847,16 @@
 
   // ---------- Remote events ----------
   function onRemote(m) {
+    toastGo = goFor(m);
+    try { onRemote2(m); } finally { toastGo = null; }
+  }
+  function onRemote2(m) {
     const wasOn = $('avThem').classList.contains('on');
     partnerName = (m.name || 'Partner').slice(0, 20); partnerSeen = Date.now();
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who) || onMore4(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2749,7 +2871,7 @@
 
   // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
   // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
-  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd'];
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd', 'night', 'tl', 'goal'];
   let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
   const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const memOf = k => mem.filter(x => x.k === k && !x.del);
@@ -2773,6 +2895,9 @@
     if (x.k === 'eidi') { o.tx = S(x.tx, 200); o.due = +x.due || o.at; o.nm = S(x.nm, 30); }
     if (x.k === 'promise') { o.tx = S(x.tx, 120); o.dn = +x.dn || 0; }
     if (x.k === 'xd') o.tx = S(x.tx, 1500);
+    if (x.k === 'night') { o.ti = S(x.ti, 60); o.lk = /^https?:\/\//i.test(x.lk || '') ? S(x.lk, 300) : ''; o.when = +x.when || 0; if (!o.when) return null; }
+    if (x.k === 'tl') { o.ti = S(x.ti, 50); o.tx = S(x.tx, 400); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; }
+    if (x.k === 'goal') { o.tx = S(x.tx, 60); o.tg = Math.max(1, Math.min(1e7, +x.tg || 1)); o.v = Math.max(0, Math.min(1e7, +x.v || 0)); }
     if (x.k === 'para') { o.p = Math.max(0, Math.min(30, x.p | 0)); o.r = Math.max(1, x.r | 0); o.dn = +x.dn || 0; }
     if (x.k === 'dua') { o.tx = S(x.tx, 150); o.am = +x.am || 0; o.ok = +x.ok || 0; }
     if (x.k === 'coupon') { o.tx = S(x.tx, 80); o.used = +x.used || 0; }
@@ -2792,6 +2917,7 @@
     try { deenRender(); } catch (e) { }       // defined further down; skipped until the page has finished loading
     try { more2Render(); } catch (e) { }
     try { more3Render(); } catch (e) { }
+    try { more4Render(); } catch (e) { }
     // diary
     let box = $('diList'), L = memOf('diary').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Abhi kuch nahi likha. Pehla panna aap likhein ✍️');
     L.slice(0, 60).forEach(it => box.appendChild(memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + memWhen(it.at) + '</small>', true)));
@@ -2847,7 +2973,7 @@
     const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
     if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
   }
-  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di' };
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di', night: '🍿 {w} ne movie night tay ki', tl: '📜 {w} ne timeline mein ek yaad jodi', goal: '🎯 {w} ne naya goal banaya' };
   function onMem(m, who) {
     if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
     if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
@@ -3259,7 +3385,7 @@
     const parts = await Promise.all(list.map(([c, w]) => skyOne(c).then(s => '<div><small>' + esc2(w) + ' · ' + esc2(s.n) + '</small><b>' + s.t + '° ' + WMO(s.c).split(' ')[0] + '</b>' + WMO(s.c).split(' ').slice(1).join(' ') + '<br>🕐 ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: s.tz }) + ' · 🌇 Maghrib ~' + s.ss + '</div>').catch(() => '<div><small>' + esc2(w) + '</small>"' + esc2(c) + '" nahi mila</div>')));
     $('skyOut').innerHTML = parts.join('');
   }
-  $('citySet').onclick = () => { city = $('cityIn').value.trim().slice(0, 40); store.setItem('city', city); send({ t: 'city', c: city }); skyRender(); };
+  $('citySet').onclick = () => { city = $('cityIn').value.trim().slice(0, 40); store.setItem('city', city); send({ t: 'city', c: city }); skyRender(); try { ptRender(); } catch (e) { } };
   // ---------- 🧧 Eidi, 💑 Sunnah, 🤝 promises, 📓 exchange diary ----------
   function nextEid() { const now = new Date(); for (let k = 0; k < 400; k++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k), x = hj(d); if (x && ((x.m === 10 && x.d === 1) || (x.m === 12 && x.d === 10))) { const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7).getTime(); if (at > Date.now() - 864e5 * 2) return { at, nm: x.m === 10 ? 'Eid ul Fitr' : 'Eid ul Azha' }; } } return null; }
   const SUNNAH = [
@@ -3309,7 +3435,7 @@
       case 'nr': if (Array.isArray(m.a)) { if (!nr.id) nr.id = String(m.rid || '').slice(0, 20); const fresh = !nr.them; nr.them = m.a.slice(0, 2).map(x => String(x || '').slice(0, 200)); nr.tw = who; nrSave(); nrRender(); if (fresh) toast('🕊️ ' + who + ' ne dil ki baat likhi — Hum tab'); } return true;
       case 'nrend': nr = { id: '', mine: null, them: null, tw: '' }; nrSave(); nrRender(); heartRain(); toast('🤝 ' + who + ': sulah ho gayi 💕'); return true;
       case 'qh': if (m.s && /^\d\d:\d\d$/.test(m.s.fr) && /^\d\d:\d\d$/.test(m.s.to)) { qhThem = { fr: m.s.fr, to: m.s.to, w: who }; store.setItem('qhThem', JSON.stringify(qhThem)); qhRender(); } return true;
-      case 'city': if (typeof m.c === 'string') { const c = m.c.slice(0, 40); if (!cityThem || cityThem.c !== c) { cityThem = { c, w: who }; store.setItem('cityThem', JSON.stringify(cityThem)); skyRender(); } } return true;
+      case 'city': if (typeof m.c === 'string') { const c = m.c.slice(0, 40); if (!cityThem || cityThem.c !== c) { cityThem = { c, w: who }; store.setItem('cityThem', JSON.stringify(cityThem)); skyRender(); try { ptRender(); } catch (e) { } } } return true;
       case 'sn': snRender(); if (m.d === sn.d && !sn.them) { sn.them = 1; sn.tw = who; store.setItem('sn', JSON.stringify(sn)); snRender(); toast('💑 ' + who + ' ne aaj ki Sunnah par amal kiya'); } return true;
     }
     return false;
@@ -3317,6 +3443,128 @@
   setTimeout(() => { more3Render(); nrRender(); qhRender(); snRender(); skyRender(); }, 0);
   setInterval(() => { if (tab === 'us' || tab === 'deen') { more3Render(); qhRender(); } }, 60000);
   setInterval(() => { if (tab === 'us') skyRender(); }, 15 * 60000);
+
+  // ---------- 🏮 Lamp ----------
+  let lampHue = 30;
+  $('lampOpen').onclick = () => { $('lampOv').classList.remove('hide'); try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  $('lampClose').onclick = e => { e.stopPropagation(); $('lampOv').classList.add('hide'); try { document.fullscreenElement && document.exitFullscreen(); } catch (e2) {} };
+  $('lampOv').onclick = () => { lampHue = (lampHue + 47) % 360; $('lampOv').style.setProperty('--lh', lampHue); send({ t: 'lamp', h: lampHue }); $('lampTxt').textContent = 'Partner ke chiragh ko chamka diya ✨'; };
+  // ---------- 🌧️ Room sound ----------
+  let ambAudio = null;
+  $('ambRec').onclick = async () => {
+    let s; try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); } catch (e) { toast('Mic ki ijazat chahiye'); return; }
+    const type = window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    const rc = new MediaRecorder(s, type ? { mimeType: type, audioBitsPerSecond: 20000 } : { audioBitsPerSecond: 20000 }); const ch = [];
+    rc.ondataavailable = e => e.data.size && ch.push(e.data);
+    rc.onstop = () => { s.getTracks().forEach(t => t.stop()); const fr = new FileReader(); fr.onload = () => { const d = String(fr.result).replace(/^data:audio\/webm[^,]*,/, 'data:audio/webm;base64,'); send({ t: 'amb', data: d }); $('ambTxt').textContent = '✅ Awaaz bhej di'; $('ambRec').disabled = false; }; fr.readAsDataURL(new Blob(ch, { type: 'audio/webm' })); };
+    rc.start(); $('ambRec').disabled = true; let n = 10; $('ambTxt').textContent = '🎙️ Record ho raha hai… 10';
+    const t = setInterval(() => { n--; $('ambTxt').textContent = '🎙️ Record ho raha hai… ' + n; if (n <= 0) { clearInterval(t); rc.stop(); } }, 1000);
+  };
+  $('ambStop').onclick = () => { if (ambAudio) { ambAudio.pause(); ambAudio = null; } $('ambStop').classList.add('hide'); $('ambTxt').textContent = ''; };
+  // ---------- 🌙 Prayer times, sehri/iftar, roza ----------
+  const ptCache = {};
+  async function ptOne(c) {
+    const d = new Date(), k = c + dqDayKey(d); if (ptCache[k]) return ptCache[k];
+    const ds = String(d.getDate()).padStart(2, '0') + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
+    const j = await fetch('https://api.aladhan.com/v1/timingsByAddress/' + ds + '?method=1&school=1&address=' + encodeURIComponent(c)).then(r => r.json());
+    if (!j.data || !j.data.timings) throw new Error('nf');
+    return ptCache[k] = j.data.timings;
+  }
+  let ptMine = null;
+  async function ptRender() {
+    const list = [[city, 'Aap'], [cityThem && cityThem.c, cityThem && (cityThem.w || partnerName)]].filter(x => x[0]);
+    if (!list.length) { $('ptOut').innerHTML = '<div>Pehle Hum tab mein apna shehar likhein</div>'; return; }
+    const cut = s => String(s || '').slice(0, 5);
+    const parts = await Promise.all(list.map(([c, w], k) => ptOne(c).then(t => { if (k === 0) ptMine = t; return '<div><small>' + esc2(w) + ' · ' + esc2(c) + '</small><b>🌅 ' + cut(t.Imsak) + ' · 🌇 ' + cut(t.Maghrib) + '</b>Sehri · Iftar<br>Fajr ' + cut(t.Fajr) + ' · Zuhr ' + cut(t.Dhuhr) + '<br>Asr ' + cut(t.Asr) + ' · Isha ' + cut(t.Isha) + '</div>'; }).catch(() => '<div><small>' + esc2(w) + '</small>Waqt nahi mile</div>')));
+    $('ptOut').innerHTML = parts.join(''); iftarTick();
+  }
+  function iftarTick() {
+    if (!ptMine) { $('iftarCd').textContent = ''; return; }
+    const t = hj(new Date()), now = new Date(), [h2, m2] = String(ptMine.Maghrib).slice(0, 5).split(':').map(Number), at = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h2, m2);
+    const ramzan = t && t.m === 9, left = Math.floor((at - now) / 1000);
+    $('iftarCd').textContent = (ramzan || rz.me) && left > 0 && left < 18 * 3600 ? '⏳ Iftar ' + mmss(Math.floor(left / 60)).replace(':', 'h ') + 'm' : '';
+  }
+  let rz = (() => { try { return JSON.parse(store.getItem('rz') || 'null'); } catch (e) { return null; } })();
+  function rzFix() { const d = dqDayKey(new Date()); if (!rz || rz.d !== d) rz = { d, me: 0, them: 0, tw: rz && rz.tw || '', total: rz ? rz.total || 0 : 0 }; }
+  function rzRender() { rzFix(); $('rzMine').textContent = rz.me ? '✅ Aaj mera roza' : 'Aaj mera roza ✓'; $('rzTxt').textContent = (rz.them ? '✅ ' + (rz.tw || partnerName) + ' ka bhi roza · ' : '') + 'Kul ' + rz.total + ' roze'; }
+  $('rzMine').onclick = () => { rzFix(); rz.me = rz.me ? 0 : 1; rz.total = Math.max(0, rz.total + (rz.me ? 1 : -1)); store.setItem('rz', JSON.stringify(rz)); send({ t: 'rz', d: rz.d, on: rz.me }); rzRender(); iftarTick(); };
+  // ---------- 🍿 Movie night, 📜 timeline, 🎯 goals ----------
+  const ntWarned = new Set();
+  function more4Render() {
+    const now = Date.now();
+    let box = $('ntList'), L = memOf('night').sort((a, b) => a.when - b.when); box.innerHTML = L.length ? '' : empty('Koi movie night tay nahi 🍿');
+    L.forEach(it => { const past = it.when < now - 3 * 36e5; const d = memEl(it, '🍿 <b>' + esc2(it.ti) + '</b><small>' + fmtAt(it.when) + (it.when > now ? ' · ' + (it.when - now > 864e5 ? Math.ceil((it.when - now) / 864e5) + ' din baaki' : Math.ceil((it.when - now) / 6e4) + ' min baaki') : past ? ' · guzar gayi' : ' · ab chal rahi hai!') + ' · ' + esc2(memWho(it)) + '</small>', true);
+      if (!past && it.lk) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '▶️ Saath shuru karo'; b.onclick = () => { setTab('watch'); $('url').value = it.lk; $('load').click(); }; d.appendChild(b); } if (past) d.style.opacity = .55; box.appendChild(d); });
+    box = $('tlList'); L = memOf('tl').sort((a, b) => (a.dt || '').localeCompare(b.dt || '')); box.innerHTML = L.length ? '' : empty('Hamari kahani ka pehla lamha likhein 📜');
+    L.forEach(it => box.appendChild(memEl(it, '<small style="margin:0 0 2px">' + (it.dt ? new Date(it.dt + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '') + '</small><b>' + esc2(it.ti) + '</b>' + (it.tx ? '\n' + esc2(it.tx) : '') + '<small>' + esc2(memWho(it)) + ' ne likha</small>', true)));
+    box = $('glList'); L = memOf('goal').sort((a, b) => (a.v >= a.tg) - (b.v >= b.tg) || b.at - a.at); box.innerHTML = L.length ? '' : empty('Pehla saanjha goal banayein 🎯');
+    L.forEach(it => { const pct = Math.min(100, Math.round(it.v / it.tg * 100)); const d = memEl(it, (pct >= 100 ? '🏆 ' : '🎯 ') + '<b>' + esc2(it.tx) + '</b><div class="gl-bar"><i style="width:' + pct + '%"></i></div><small>' + it.v.toLocaleString() + ' / ' + it.tg.toLocaleString() + ' (' + pct + '%)</small>', true);
+      if (pct < 100) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '+ Progress'; b.onclick = () => { const n = prompt('Kitna aur hua? (jaise 1)', '1'); const v = parseFloat(n); if (!(v > 0)) return; const nv = Math.min(it.tg, it.v + v); memPut(Object.assign({}, it, { v: nv })); if (nv >= it.tg) { heartRain(); toast('🏆 Goal poora: ' + it.tx); } }; d.appendChild(b); } box.appendChild(d); });
+    statsRender();
+  }
+  $('ntAdd').onclick = () => { const ti = need('ntTi', 'Kya dekhenge?'); if (!ti) return; const when = new Date($('ntAt').value).getTime(); if (!(when > Date.now())) { toast('Aane wala waqt chunein'); return; } const lk = $('ntLk').value.trim(); if (lk && !/^https?:\/\//i.test(lk)) { toast('Link https:// se shuru ho'); return; } memNew('night', { ti, lk, when }); $('ntTi').value = $('ntLk').value = $('ntAt').value = ''; toast('🍿 Movie night tay — ' + fmtAt(when)); };
+  $('tlAdd').onclick = () => { const ti = need('tlTi', 'Kya hua tha?'); if (!ti) return; memNew('tl', { ti, tx: $('tlTx').value.trim(), dt: $('tlDt').value }); $('tlTi').value = $('tlTx').value = $('tlDt').value = ''; };
+  $('glAdd').onclick = () => { const tx = need('glTx', 'Goal likhein'); if (!tx) return; const tg = parseFloat($('glTg').value); if (!(tg > 0)) { toast('Kitna — number likhein'); return; } memNew('goal', { tx, tg, v: 0 }); $('glTx').value = $('glTg').value = ''; };
+  setInterval(() => { const now = Date.now(); memOf('night').forEach(it => { const mins = (it.when - now) / 6e4; if (mins <= 10 && mins > 0 && !ntWarned.has(it.id + 'a')) { ntWarned.add(it.id + 'a'); toast('🍿 ' + Math.ceil(mins) + ' min mein movie night: ' + it.ti); vib([80, 60, 80]); } if (mins <= 0 && mins > -5 && !ntWarned.has(it.id + 'b')) { ntWarned.add(it.id + 'b'); toast('🍿 Movie night ka waqt! ' + it.ti + ' — Hum tab'); vib([120, 80, 120, 80, 120]); } }); }, 20000);
+  // ---------- 📊 Monthly stats ----------
+  function statsRender() {
+    const d = new Date(), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime(), mk = dqDayKey(d).slice(0, 7);
+    const cnt = k => memOf(k).filter(x => x.at >= m0).length;
+    const days = (typeof streakDays !== 'undefined' ? streakDays : []).filter(x => x.startsWith(mk)).length;
+    const S2 = [['💑', days, 'din saath baat'], ['🔥', typeof streakCount === 'function' ? streakCount() : 0, 'din lagataar'], ['📖', cnt('diary') + cnt('xd'), 'diary panne'], ['💌', cnt('letters') + cnt('slow'), 'khat'], ['🫙', cnt('jar'), 'shukriya parchiyan'], ['🤲', cnt('dua'), 'duaein'], ['📿', memOf('para').filter(x => x.dn >= m0).length, 'pare mukammal'], ['🎟️', memOf('coupon').filter(x => x.used >= m0).length, 'coupon use'], ['🤝', memOf('promise').filter(x => x.dn >= m0).length, 'waaday poore'], ['🎯', memOf('goal').filter(x => x.v >= x.tg).length, 'goals poore']];
+    $('stOut').innerHTML = S2.map(([e, n, t]) => '<div><b>' + e + ' ' + n + '</b>' + t + '</div>').join('');
+  }
+  // ---------- 🍳 Cook together ----------
+  const RECIPES = { 'Chai (doodh patti)': ['1 cup paani aur 1 cup doodh pateeli mein daalein', '2 chamach chai ki patti aur cheeni daalein', '2 elaichi kooт kar daalein'.replace('т', 't'), 'Ubaal aane dein, phir halki aanch par 3 min pakaayein', 'Chhaan kar cup mein daalein — cheers 🫖'], 'Anday ka khagina': ['1 pyaaz aur 1 tamatar baarik kaatein', 'Tel garam karke pyaaz sunehri karein', 'Tamatar, namak, laal mirch, haldi daal kar bhoonein', '3 anday phent kar daalein aur halka halka hilaayein', 'Hari mirch aur dhaniya daal kar paratha ke saath khaayein 🍳'], 'Maggi / noodles': ['1.5 cup paani ubaalein', 'Noodles aur masala daalein', '2 min pakaayein, beech mein hilaayein', 'Upar se thoda sa chaat masala aur ketchup 😋'], 'Fruit chaat': ['Kela, seb, amrood aur kele chhote tukdon mein kaatein'.replace('aur kele ', ''), 'Anaar ke daane daalein', 'Chaat masala, thoda namak aur cheeni chhirkein', '1 nimbu nichod kar hilaayein', 'Thanda karke khaayein 🍎'] };
+  Object.keys(RECIPES).forEach(k => { const o = document.createElement('option'); o.value = o.textContent = k; $('ckPick').appendChild(o); });
+  $('ckPick').onchange = () => { const r2 = RECIPES[$('ckPick').value]; if (r2) $('ckSteps').value = r2.join('\n'); };
+  let ck = (() => { try { return JSON.parse(store.getItem('ck') || 'null'); } catch (e) { return null; } })();
+  function ckRender() { $('ckBox').classList.toggle('hide', !ck); if (!ck) return; $('ckN').textContent = 'Qadam ' + (ck.i + 1) + ' / ' + ck.s.length; $('ckStep').textContent = ck.s[ck.i]; $('ckPrev').disabled = ck.i === 0; $('ckNext').textContent = ck.i === ck.s.length - 1 ? '✓ Tayyar!' : 'Agla →'; }
+  const ckSave = share => { store.setItem('ck', JSON.stringify(ck)); if (share) send({ t: 'ck', s: ck }); ckRender(); };
+  $('ckGo').onclick = () => { const s = $('ckSteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 30).map(x => x.slice(0, 200)); if (!s.length) { toast('Recipe chunein ya qadam likhein'); return; } ck = { s, i: 0 }; ckSave(true); toast('🍳 Saath pakana shuru!'); };
+  $('ckPrev').onclick = () => { if (ck && ck.i > 0) { ck.i--; ckSave(true); } };
+  $('ckNext').onclick = () => { if (!ck) return; if (ck.i < ck.s.length - 1) { ck.i++; ckSave(true); vib(20); } else { heartRain(); toast('🍽️ Mubarak ho! Ab saath khaayein'); ck = null; ckSave(true); } };
+  // ---------- 💗 Love language quiz (5 ways: alfaaz, waqt, tohfe, khidmat, chhuana) ----------
+  const LL = ['💬 Pyaar bhare alfaaz', '⏰ Saath waqt', '🎁 Tohfe', '🤲 Khidmat / madad', '🤗 Qurbat / chhuana'];
+  const LLQ = [['Partner kahe "mujhe tum par fakhr hai"', 0, 'Partner saara din sirf mere saath guzaare', 1], ['Partner achanak chhota sa tohfa bheje', 2, 'Partner mera koi kaam khud kar de', 3], ['Partner ka haath thaamna / gale lagna', 4, 'Partner pyaara sa message likhe', 0], ['Lambi call, poori tawajjo ke saath', 1, 'Partner mujhe koi cheez la kar de', 2], ['Thakan mein partner chai bana de', 3, 'Partner paas baith kar sar dabaaye', 4], ['Partner meri tareef sab ke saamne kare', 0, 'Partner mera pasandeeda khana khud bana kar bheje', 3], ['Partner Eid par khaas tohfa chune', 2, 'Saath walk par jaana, bina phone ke', 1], ['Jhappi jo der tak rahe', 4, '"Main tumhare saath hoon" sunna', 0], ['Partner meri zimmedari baant le', 3, 'Partner yaadgaar cheez sambhaal ke rakhe jo maine di', 2], ['Saath movie, phone side par rakh kar', 1, 'Partner mera haath pakad kar chale', 4]];
+  let ll = (() => { try { return JSON.parse(store.getItem('ll') || 'null'); } catch (e) { return null; } })() || { me: null, them: null, tw: '' };
+  let llRun = null;
+  const llTop = sc => sc.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]);
+  function llRender() {
+    $('llQ').classList.toggle('hide', !llRun); $('llGo').classList.toggle('hide', !!llRun); $('llGo').textContent = ll.me ? 'Dobara karo' : 'Quiz shuru karo';
+    if (llRun) { const q = LLQ[llRun.i]; $('llN').textContent = 'Sawal ' + (llRun.i + 1) + '/10 — kya zyada acha lagega?'; $('llA').textContent = q[0]; $('llB').textContent = q[2]; }
+    const line = (sc, w) => { const t = llTop(sc); return '<div class="dq-a"><b>' + esc2(w) + ':</b> ' + LL[t[0][1]] + '<br><small class="mute-s">Phir: ' + LL[t[1][1]] + '</small></div>'; };
+    $('llOut').innerHTML = (ll.me ? line(ll.me, 'Aap') : '') + (ll.them ? line(ll.them, ll.tw || partnerName) + '<small class="mute-s">💡 ' + esc2(ll.tw || partnerName) + ' ko pyaar dikhane ka behtareen tareeqa: ' + LL[llTop(ll.them)[0][1]] + '</small>' : ll.me ? '<small class="mute-s">Partner se bhi quiz karwayein 💕</small>' : '');
+  }
+  $('llGo').onclick = () => { llRun = { i: 0, sc: [0, 0, 0, 0, 0] }; llRender(); };
+  const llPick = k => { const q = LLQ[llRun.i]; llRun.sc[k ? q[3] : q[1]]++; llRun.i++; if (llRun.i >= LLQ.length) { ll.me = llRun.sc; llRun = null; store.setItem('ll', JSON.stringify(ll)); send({ t: 'll', sc: ll.me }); heartRain(); } llRender(); };
+  $('llA').onclick = () => llPick(0); $('llB').onclick = () => llPick(1);
+  // ---------- 🔒 App lock (PIN kept only on this phone, as a hash) ----------
+  const pinHash = async p => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('humnawa:' + p)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+  const lockKey = 'hnLock';
+  function lockRender() { const on = !!localStorage.getItem(lockKey); $('lockTxt').textContent = on ? '🔒 Lock laga hua hai — app kholne par PIN maangega.' : 'App kholne par PIN maange (sirf is phone par).'; $('lockOff').classList.toggle('hide', !on); }
+  $('lockSet').onclick = async () => { const p = $('lockIn').value.trim(); if (!/^\d{4,8}$/.test(p)) { toast('4 se 8 number ka PIN'); return; } if (!crypto.subtle) { toast('Is phone par lock nahi lag sakta'); return; } localStorage.setItem(lockKey, await pinHash(p)); $('lockIn').value = ''; lockRender(); toast('🔒 Lock lag gaya. PIN yaad rakhein!'); };
+  $('lockOff').onclick = () => { if (!confirm('Lock hata dein?')) return; localStorage.removeItem(lockKey); lockRender(); };
+  let hiddenAt = 0;
+  const lockShow = () => { if (!localStorage.getItem(lockKey)) return; $('pinOv').classList.remove('hide'); $('pinIn').value = ''; $('pinErr').textContent = ''; setTimeout(() => $('pinIn').focus(), 200); };
+  $('pinGo').onclick = async () => { if (await pinHash($('pinIn').value.trim()) === localStorage.getItem(lockKey)) $('pinOv').classList.add('hide'); else { $('pinErr').textContent = 'Ghalat PIN'; vib(200); } };
+  $('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('pinGo').click(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 60000) lockShow(); });
+  lockShow(); lockRender();
+  function onMore4(m, who) {
+    switch (m.t) {
+      case 'hello': rzFix(); if (rz.me) send({ t: 'rz', d: rz.d, on: 1 }); if (ll.me) send({ t: 'll', sc: ll.me }); return false;
+      case 'lamp': if (Number.isFinite(m.h)) { lampHue = m.h % 360; $('lampOv').style.setProperty('--lh', lampHue); const g = $('lampGlow'); g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); $('lampTxt').textContent = '✨ ' + who + ' ne aap ka chiragh chhua'; if ($('lampOv').classList.contains('hide')) toast('🏮 ' + who + ' ne chiragh chhua'); vib(40); } return true;
+      case 'amb': if (typeof m.data === 'string' && /^data:audio\/webm;base64,[A-Za-z0-9+\/=]+$/.test(m.data) && m.data.length < 400000) { if (ambAudio) ambAudio.pause(); ambAudio = new Audio(m.data); ambAudio.loop = true; ambAudio.volume = .35; ambAudio.play().catch(() => {}); $('ambStop').classList.remove('hide'); $('ambTxt').textContent = '🌧️ ' + who + ' ke kamre ki awaaz chal rahi hai'; toast('🌧️ ' + who + ' ne apne kamre ki awaaz bheji'); } return true;
+      case 'rz': rzFix(); if (m.d === rz.d) { rz.them = m.on ? 1 : 0; rz.tw = who; store.setItem('rz', JSON.stringify(rz)); rzRender(); } return true;
+      case 'ck': if (m.s === null) { ck = null; ckSave(false); heartRain(); return true; } if (m.s && Array.isArray(m.s.s)) { const fresh = !ck; ck = { s: m.s.s.slice(0, 30).map(x => String(x).slice(0, 200)), i: Math.max(0, Math.min(29, m.s.i | 0)) }; ckSave(false); if (fresh) toast('🍳 ' + who + ' ne saath pakana shuru kiya — Hum tab → Saath pakao'); } return true;
+      case 'll': if (Array.isArray(m.sc) && m.sc.length === 5) { ll.them = m.sc.map(x => +x || 0); ll.tw = who; store.setItem('ll', JSON.stringify(ll)); llRender(); } return true;
+    }
+    return false;
+  }
+  setTimeout(() => { more4Render(); rzRender(); ckRender(); llRender(); ptRender(); }, 0);
+  setInterval(() => { if (tab === 'deen') iftarTick(); }, 30000);
+  setInterval(() => { if (tab === 'deen') ptRender(); }, 30 * 60000);
 
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
