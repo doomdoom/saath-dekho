@@ -1051,6 +1051,13 @@
   .sw-row { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45; } .sw-row input { margin-top:3px; width:20px; height:20px; flex:none; }
   #callSleep { font-size:18px; }
   .suno-now { display:grid; gap:4px; padding:12px; border-radius:14px; background:linear-gradient(135deg,#1e1b4b,#4a4fd8); color:#fff; text-align:center; } .suno-now .btn-soft { color:#fff; background:#ffffff22; }
+  .subnav { position:sticky; top:var(--hdrH,64px); z-index:15; display:flex; gap:8px; overflow-x:auto; padding:8px 2px 10px; margin:0 0 4px; scrollbar-width:none; background:linear-gradient(var(--bg) 70%, transparent); }
+  .subnav::-webkit-scrollbar { display:none; }
+  .subnav button { flex:none; border:0; border-radius:999px; padding:9px 15px; font:inherit; font-size:14px; font-weight:600; background:var(--in); color:inherit; box-shadow:inset 0 0 0 1px var(--hair, #0001); }
+  .subnav button.on { background:linear-gradient(135deg,#8f6bff,#7357f6); color:#fff; box-shadow:0 4px 14px #7357f655; }
+  .subnav button { display:flex; flex-direction:column; align-items:flex-start; line-height:1.25; padding:8px 14px; }
+  .subnav small { display:block; font-size:10.5px; font-weight:500; opacity:.75; margin:0; }
+  body.kb .subnav { display:none !important; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1092,6 +1099,7 @@
 <audio id="remoteAudio" autoplay playsinline></audio>
 
 <main>
+  <nav id="subNav" class="subnav hide" aria-label="Hisse"></nav>
   <!-- ===== Welcome ===== -->
   <section class="hero" id="joinHero">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -1144,7 +1152,7 @@
   </section>
 
   <!-- Tab: Dekho -->
-  <section class="card hide tabpane" id="sunoCard" data-tab="watch">
+  <section class="card hide tabpane" id="sunoCard" data-tab="deen">
     <span class="label">🎧 Saath suno</span>
     <p class="mute-s">Tilawat ya gaana — dono phones par ek saath. Screen band ho ya app peeche, awaz chalti rahegi.</p>
     <div class="row qk-row" id="snPre"></div>
@@ -1252,7 +1260,8 @@
   </section>
   <section class="card hide tabpane" id="doodleCard" data-tab="us">
     <span class="label">✏️ Home screen par doodle</span>
-    <p class="mute-s">Kuch banayein — partner ke HumNawa widget par dikhega 💞 (widget home screen par lagana hoga)</p>
+    <div id="wdGot" class="hide"><p class="mute-s" id="wdGotTxt"></p><canvas id="wdRecv" class="dg-canvas" width="480" height="240" style="aspect-ratio:2/1"></canvas></div>
+    <p class="mute-s">Kuch banayein — partner ki app mein yahin dikhega, aur home screen par HumNawa widget laga ho to wahan bhi 💞</p>
     <canvas id="wdCanvas" class="dg-canvas" width="480" height="240" style="aspect-ratio:2/1"></canvas>
     <div class="row tk-row"><span class="wd-cols" id="wdCols"></span><button type="button" class="btn-soft" id="wdClr">Mitao</button><button type="button" class="btn-main" id="wdSend">Bhejo</button></div>
   </section>
@@ -1502,7 +1511,7 @@
   </section>
 
   <!-- Tab: Khel -->
-  <section class="card hide tabpane" id="llCard" data-tab="play">
+  <section class="card hide tabpane" id="llCard" data-tab="us">
     <span class="label">💗 Pyaar ki zubaan</span>
     <p class="mute-s">10 sawal. Pata chalega aap ko pyaar kis tarah sab se zyada mehsoos hota hai — aur partner ko kaise.</p>
     <div id="llQ" class="hide"><small class="mute-s" id="llN"></small><div class="tot"><button type="button" id="llA"></button><span>ya</span><button type="button" id="llB"></button></div></div>
@@ -1523,14 +1532,14 @@
     <div id="akLog" class="mem-list ak-log"></div>
     <button type="button" class="btn-soft" id="akNew">Naya khel</button>
   </section>
-  <section class="card hide tabpane" id="focusCard" data-tab="play">
+  <section class="card hide tabpane" id="focusCard" data-tab="us">
     <span class="label">⏱️ Saath padhai / kaam</span>
     <p class="mute-s">Dono phone rakh kar kaam karein. Timer dono ke paas ek saath chalega.</p>
     <div class="focus-t" id="focusT">25:00</div>
     <div class="row tk-row"><select id="focusMin"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select><button type="button" class="btn-main" id="focusGo">Shuru</button><button type="button" class="btn-soft hide" id="focusStop">Roko</button></div>
     <small class="mute-s" id="focusTxt"></small>
   </section>
-  <section class="card hide tabpane" id="woCard" data-tab="play">
+  <section class="card hide tabpane" id="woCard" data-tab="us">
     <span class="label">🧘 Saath warzish (8 min)</span>
     <div class="wo-move" id="woMove">Halki stretching, dono ek saath</div>
     <div class="focus-t" id="woT"></div>
@@ -1568,7 +1577,7 @@
     <div class="row" id="wdRow"><input id="wdIn" maxlength="5" placeholder="5 harf" autocomplete="off" style="text-transform:uppercase"><button type="button" class="btn-main" id="wdGo">Try</button></div>
     <p class="mute-s">🟩 sahi jagah · 🟨 lafz mein hai, jagah ghalat · ⬛ nahi hai</p>
   </section>
-  <section class="card hide tabpane" id="lrCard" data-tab="play">
+  <section class="card hide tabpane" id="lrCard" data-tab="deen">
     <span class="label">📘 Saath seekho — Quran ke alfaaz</span>
     <div class="lr-words" id="lrWords"></div>
     <div id="lrQuiz" class="lr-quiz"></div>
@@ -1721,7 +1730,7 @@
     <div class="row tk-row"><button type="button" class="btn-main" id="snDo">✓ Aaj main ne kiya</button></div>
     <small class="mute-s" id="snWho"></small>
   </section>
-  <section class="card hide tabpane" id="sherCard" data-tab="deen">
+  <section class="card hide tabpane" id="sherCard" data-tab="us">
     <span class="label">✍️ Aaj ka sher</span>
     <div class="sher" id="sherTxt"></div>
     <div class="row tk-row"><button type="button" class="btn-soft" id="sherNext">Aur sher</button><button type="button" class="btn-main" id="sherSend">Partner ko bhejo</button></div>
@@ -1807,7 +1816,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn', 'rz', 'll', 'ck', 'rd', 'swMine', 'swThem', 'wdMe', 'wdThem', 'lrMe', 'lrThem', 'dgScore', 'pzDone', 'alSet'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn', 'rz', 'll', 'ck', 'rd', 'swMine', 'swThem', 'wdMe', 'wdThem', 'lrMe', 'lrThem', 'dgScore', 'pzDone', 'alSet', 'wdGot'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1881,11 +1890,46 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
   }
   const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', fav: 'us:memCard:fav', dk: 'us:memCard:dk', qs: 'us:memCard:qs', qsb: 'us:memCard:qs', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'watch:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'play:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'us:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'us:focusCard', wo: 'us:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'deen:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'deen:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'us:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
+  // ---------- Har tab ke hisse: ek waqt mein ek hissa, taake pata rahe kya kahan hai ----------
+  const GROUPS = {
+    deen: [['namaz', '🕌 Namaz', 'Waqt · roza · tareekh', ['namazCard', 'rozaCard', 'hijriCard']],
+           ['quran', '📖 Quran', 'Parho · suno · seekho', ['quranCard', 'sunoCard', 'lrCard']],
+           ['dua', '🤲 Dua o Sunnah', '', ['duaCard', 'sunnahCard']],
+           ['eid', '🧧 Eid', '', ['eidiCard']]],
+    play: [['quick', '⚡ Jaldi wale', 'Tic tac toe, sawal…', ['playCard', 'totCard']],
+           ['board', '🎲 Board', 'Ludo, shatranj…', ['ludoCard', 'chessCard', 'c4Card', 'slCard', 'dbCard']],
+           ['brain', '🧠 Dimagh', 'Paheli, lafz, tasveer', ['pzCard', 'wdCard', 'dgCard', 'mmCard', 'akCard']]],
+    us: [['hum', '💞 Hum dono', 'Din, paltu, roz ka', ['usCard', 'dayCard', 'petCard', 'sherCard']],
+         ['yaad', '📚 Yaadein', 'Diary, khat, goals…', ['memCard']],
+         ['touch', '📳 Chhoo lo', 'Touch, doodle, chiragh', ['touchCard', 'tapCard', 'doodleCard', 'lampCard']],
+         ['saath', '⏰ Saath karo', 'Alarm, padhai, warzish', ['alarmCard', 'focusCard', 'woCard', 'llCard', 'nrCard']]],
+    watch: [['video', '🎬 Video', '', ['videoCard', 'clipCard']],
+            ['pick', '🍿 Kya dekhein', '', ['swCard']],
+            ['read', '📖 Saath parho', '', ['rdCard']]]
+  };
+  const grpSel = (() => { try { return JSON.parse(LS.getItem('grpSel') || '{}'); } catch (e) { return {}; } })();
+  function grpApply(t) {
+    const G = GROUPS[t], nav = $('subNav');
+    const videoOn = t === 'watch' && !$('stageWrap').classList.contains('hide');   // video on: nothing between header and player
+    if (!G || !room || videoOn) { nav.classList.add('hide'); if (G) document.querySelectorAll('.tabpane[data-tab="' + t + '"]').forEach(p => p.classList.remove('hide')); return; }
+    let cur = grpSel[t]; if (!G.some(g => g[0] === cur)) cur = G[0][0];
+    nav.innerHTML = ''; nav.classList.remove('hide');
+    G.forEach(([k, lab, sub]) => { const b = document.createElement('button'); b.type = 'button'; b.className = k === cur ? 'on' : ''; b.innerHTML = lab + (sub ? '<small>' + sub + '</small>' : ''); b.onclick = () => { grpSel[t] = k; LS.setItem('grpSel', JSON.stringify(grpSel)); grpApply(t); scrollTo({ top: 0, behavior: 'smooth' }); }; nav.appendChild(b); });
+    const all = new Set(G.flatMap(g => g[3])), show = new Set(G.find(g => g[0] === cur)[3]);
+    document.querySelectorAll('.tabpane[data-tab="' + t + '"]').forEach(p => { if (all.has(p.id)) p.classList.toggle('hide', !show.has(p.id)); });
+    const on = nav.querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    // a hidden card could not follow the partner's scroll: catch up now that it shows
+    if (t === 'watch' && show.has('rdCard') && isFinite(window.__rdP)) setTimeout(() => { const b = $('rdBox'); b.scrollTop = Math.max(0, Math.min(1, window.__rdP)) * (b.scrollHeight - b.clientHeight); }, 60);
+  }
+  try { const hd = document.querySelector('header'); const setH = () => document.documentElement.style.setProperty('--hdrH', hd.offsetHeight + 'px'); setH(); new ResizeObserver(setH).observe(hd); } catch (e) { }
+  function grpOf(t, card) { const g = (GROUPS[t] || []).find(x => x[3].includes(card)); return g && g[0]; }
   function goTo(where) {
     if (!where || typeof where !== 'string') return;
-    const [t, card, pane] = where.split(':');
+    let [t, card, pane] = where.split(':');
+    { const el0 = card && document.getElementById(card); if (el0 && el0.dataset.tab) t = el0.dataset.tab; }   // cards moved between tabs: follow the card
+    { const g = card && grpOf(t, card); if (g) { grpSel[t] = g; } }
     if (!['watch', 'chat', 'play', 'us', 'deen', 'room'].includes(t)) return;
     if (pageOpen && pageOpen() && window.Android && Android.pageHide) try { Android.pageHide(); } catch (e) { }
     const btn = document.querySelector('#tabs button[data-tab=' + t + ']'); if (btn) btn.click(); else setTab(t);
@@ -1934,6 +1978,7 @@
     document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hide', p.dataset.tab !== t));
     $('vchatCard').classList.toggle('hide', !watchChat);
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    try { grpApply(t); } catch (e) { }
     if (t === 'chat') { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
   }
   function bumpUnread() {
@@ -4272,6 +4317,13 @@
     c.addEventListener('pointerdown', e => { e.preventDefault(); wdCur = [pt(e)]; }); c.addEventListener('pointermove', e => { if (wdCur) { wdCur.push(pt(e)); wdPaint(); } });
     const end = () => { if (wdCur && wdCur.length > 1 && wdStrokes.length < 60) wdStrokes.push(wdCur.slice(0, 250)); wdCur = null; wdPaint(); }; c.addEventListener('pointerup', end); c.addEventListener('pointerleave', end); })();
   $('wdClr').onclick = () => { wdStrokes = []; wdPaint(); };
+  // the partner's last doodle, shown in the app too (not only on the widget)
+  function wdShowGot() {
+    const g = jget('wdGot', null); $('wdGot').classList.toggle('hide', !g); if (!g) return;
+    $('wdGotTxt').textContent = '💌 ' + g.who + ' ka doodle · ' + fmtAt(g.at);
+    const c = $('wdRecv'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = /^#[0-9a-f]{6}$/i.test(g.c) ? g.c : '#C2185B';
+    (g.s || []).slice(0, 60).forEach(s => { if (!Array.isArray(s)) return; x.beginPath(); s.slice(0, 250).forEach((p, k) => { const px = +p[0] * c.width, py = +p[1] * c.height; k ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); });
+  }
   $('wdSend').onclick = () => { if (!wdStrokes.length) { toast('Pehle kuch banayein'); return; } send({ t: 'wdoodle', s: wdStrokes, c: wdCol }); toast('✏️ ' + partnerName + ' ki home screen par bhej diya'); };
   // ---------- 🌙 Sirf awaz / 😴 neend call ----------
   let audOv = null, sleepEndT = 0;
@@ -4335,7 +4387,7 @@
       case 'sunoPos': { if (!suno || m.u !== suno.u || snLead) return true; const s = snNowPos(); if (s.pl && Math.abs(s.pos - (+m.pos + 0.3)) > 2) snApply(suno.u, suno.ti, +m.pos + 0.3, true); return true; }
       case 'alarm': if (m.off) { toast('⏰ ' + who + ' ne alarm hata diya'); return true; } if (m.at > Date.now()) { log('⏰ ' + who + ' ne aap ke liye alarm lagaya: ' + fmtAt(+m.at)); toast('⏰ ' + who + ' aap ko ' + fmtAt(+m.at) + ' par jagayenge' + (hasNative('bgPref') ? '' : ' — iske liye app update karein')); } return true;
       case 'pres': { const T2 = { awake: '☀️ ' + who + ' jaag gaye', sleep: '🌙 ' + who + ' so gaye', woke: '⏰✓ ' + who + ' alarm se uth gaye', snooze: '😴 ' + who + ' ne 5 minute aur maange', missed: '😅 ' + who + ' alarm par nahi uthe' }[m.k]; if (T2) { log(T2); toast(T2); if (m.rid) { const L = jget('alSet', []); const a = L.find(x => x.rid === m.rid); if (a) { a.st = T2; jset('alSet', L); alRender(); } } } return true; }
-      case 'wdoodle': toast('✏️ ' + who + ' ne aap ki home screen par doodle bheja'); return true;
+      case 'wdoodle': if (Array.isArray(m.s)) { jset('wdGot', { s: m.s, c: m.c, who, at: Date.now() }); wdShowGot(); } toast('✏️ ' + who + ' ne doodle bheja — dekhne ke liye tap karein', 'us:doodleCard'); log('✏️ ' + who + ' ne doodle bheja'); return true;
       case 'dg': if (m.s && typeof m.s.w === 'string' && Array.isArray(m.s.strokes) && DG_WORDS.includes(m.s.w)) { const fresh = !dg || dg.rid !== m.s.rid; dg = { rid: String(m.s.rid), dr: String(m.s.dr), w: m.s.w, strokes: m.s.strokes.slice(0, 300), win: String(m.s.win || '') }; if (fresh && tab !== 'play') toast('🎨 ' + who + ' drawing bana rahe hain — pehchano!'); dgRender(); } return true;
       case 'dgs': if (dg && m.rid === dg.rid && Array.isArray(m.p)) { dg.strokes.push(m.p.slice(0, 200)); dgDraw(); } return true;
       case 'dgg': if (dg && m.rid === dg.rid && dg.dr === me) toast('🤔 ' + who + ': "' + String(m.g || '').slice(0, 30) + '"'); return true;
@@ -4349,12 +4401,12 @@
       case 'sw': { if (m.reset) { jset('swThem', {}); swRender(); return true; } if (typeof m.k !== 'string' || m.k.length > 220) return true; const them = jget('swThem', {}); them[m.k] = !!m.y; jset('swThem', them); if (m.y && jget('swMine', {})[m.k]) { toast('💞 Match! Dono dekhna chahte hain'); heartRain(); } swRender(); return true; }
       case 'rd': if (m.s === null) { rd = null; jset('rd', null); rdRender(); return true; } if (m.s && typeof m.s.tx === 'string') { rd = { rid: String(m.s.rid), ti: String(m.s.ti || '').slice(0, 60), tx: m.s.tx.slice(0, 15000), hl: Array.isArray(m.s.hl) ? m.s.hl.map(x => x | 0) : [], by: String(m.s.by) }; jset('rd', rd); rdRender(); toast('📖 ' + who + ' ne saath parhne ke liye kuch khola'); } return true;
       case 'rdh': if (rd && m.rid === rd.rid && Array.isArray(m.hl)) { rd.hl = m.hl.map(x => x | 0).slice(0, 400); jset('rd', rd); rdRender(); } return true;
-      case 'rds': if (rd && m.rid === rd.rid && rdFollow && isFinite(m.p)) { const b = $('rdBox'); rdQuiet = Date.now() + 600; b.scrollTop = Math.max(0, Math.min(1, +m.p)) * (b.scrollHeight - b.clientHeight); } return true;
+      case 'rds': if (rd && m.rid === rd.rid && rdFollow && isFinite(m.p)) { window.__rdP = +m.p; const b = $('rdBox'); rdQuiet = Date.now() + 600; b.scrollTop = Math.max(0, Math.min(1, +m.p)) * (b.scrollHeight - b.clientHeight); } return true;
     }
     return false;
   }
   function f18Render() { try { f18HumRender(); } catch (e) { } }
-  setTimeout(() => { alRender(); alDefault('subah'); dgRender(); pzRender(); wdRender(); lrRender(); dbRender(); mmRender(); slRender(); swRender(); rdRender(); f18Render(); }, 0);
+  setTimeout(() => { try { wdShowGot(); } catch (e) { } alRender(); alDefault('subah'); dgRender(); pzRender(); wdRender(); lrRender(); dbRender(); mmRender(); slRender(); swRender(); rdRender(); f18Render(); }, 0);
   setInterval(() => { if (tab === 'play') { wdRender(); } }, 60000);
 
   // ---------- 🥺 Maafi ----------
@@ -4745,7 +4797,7 @@
         return true;
       case 'draw':
         if (Array.isArray(m.pts) && m.pts.length <= 700 && m.pts.every(Number.isFinite) && /^#[0-9a-f]{6}$/i.test(m.c)) {
-          if ($('drawBox').classList.contains('hide')) { setTab('play'); drawOpen(); toast('🎨 ' + who + ' drawing bana rahe hain'); }
+          if ($('drawBox').classList.contains('hide') || tab !== 'play' || $('playCard').classList.contains('hide')) { goTo('play:playCard'); drawOpen(); toast('🎨 ' + who + ' drawing bana rahe hain'); }
           strokeLine(m.pts, m.c, Math.max(1, Math.min(30, +m.w || 8)));
         }
         return true;
@@ -4859,7 +4911,7 @@
     if (!mine) {
       const o = $('beatOv'); o.classList.remove('hide'); o.querySelector('.bh').classList.remove('thump'); void o.offsetWidth; o.querySelector('.bh').classList.add('thump');
       clearTimeout(beatHide); beatHide = setTimeout(() => o.classList.add('hide'), 1600);
-      vib([70, 110, 90]);
+      vib([160, 120, 240]);
     }
   }
   function beatStart(e) {
