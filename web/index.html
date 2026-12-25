@@ -996,6 +996,13 @@
   .card.flash { animation:cardflash 1.4s ease; } @keyframes cardflash { 0%, 60% { box-shadow:0 0 0 3px var(--p), 0 10px 30px #0002; } }
   /* keyboard open: the floating tab bar would sit on top of the message box, so it steps aside */
   body.kb nav.tabs { display:none !important; }
+  /* typing with a video on: the player stays pinned at the top and keeps playing; the chat sits under it */
+  body.kb.inroom header { display:none !important; }
+  body.kb #stageWrap:not(.hide) { position:sticky; top:0; z-index:25; background:var(--bg); padding-top:4px; }
+  body.kb #stageWrap:not(.hide) #stage { max-height:30vh; }
+  body.kb #stageWrap .vbar, body.kb #stageWrap .sleepbar, body.kb #stageWrap .nextep { display:none !important; }
+  body.kb:has(#stageWrap:not(.hide)) #log { max-height:22vh; min-height:80px; }
+  body.kb #vlog { max-height:20vh; min-height:60px; }
   body.kb.inroom { padding-bottom:8px !important; }
   body.kb #log { height:auto; max-height:32vh; min-height:120px; }
   .vbar { display:flex; gap:6px; justify-content:flex-end; padding:6px 2px 0; } .vbar button { border:0; border-radius:999px; padding:6px 10px; font-size:12px; background:var(--in); color:inherit; } .vbar button.on { background:var(--p); color:#fff; }
@@ -1019,6 +1026,30 @@
   .vbar button.ptt { margin-right:auto; background:var(--p); color:#fff; font-weight:600; touch-action:none; user-select:none; -webkit-user-select:none; }
   .vbar button.ptt.on { background:#e53950; animation:tkbeat .9s ease-in-out infinite; }
   .ptt-pill { position:fixed; left:50%; top:76px; transform:translateX(-50%); z-index:60; background:#1b1c24ee; color:#fff; padding:8px 16px; border-radius:999px; font-size:13px; box-shadow:0 6px 20px #0005; pointer-events:none; }
+  .dk-card { padding:22px 16px; border-radius:18px; background:linear-gradient(135deg,#ffe3ec,#e8e4ff); color:#2b2d6e; font-size:16px; text-align:center; font-weight:600; min-height:70px; display:grid; place-items:center; }
+  body.dark .dk-card { background:linear-gradient(135deg,#4a2740,#2c2a55); color:#fff; }
+  .qs-book { padding:14px; border-radius:14px; background:#fffaf0; color:#3b2f1a; line-height:1.8; font-family:Georgia,serif; min-height:60px; } body.dark .qs-book { background:#2a2520; color:#f3e8d6; }
+  .qs-ti { display:block; margin-bottom:6px; font-family:inherit; } .qs-line.mine { color:#8a3f9e; } body.dark .qs-line.mine { color:#e0a8f0; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; } .badges span { width:72px; text-align:center; font-size:24px; opacity:.28; filter:grayscale(1); } .badges span.got { opacity:1; filter:none; } .badges small { display:block; font-size:10px; line-height:1.2; }
+  .dg-canvas { width:100%; aspect-ratio:10/7; background:#fff; border-radius:14px; box-shadow:inset 0 0 0 1px #0002; touch-action:none; } .dg-canvas.on { cursor:crosshair; box-shadow:inset 0 0 0 2px var(--p); }
+  .pz-clue { padding:14px; border-radius:14px; background:var(--in); line-height:1.5; }
+  .wd-wrap { display:flex; gap:14px; justify-content:center; } .wd-wrap small { display:block; text-align:center; font-size:11px; margin-bottom:4px; }
+  .wd-grid div { display:flex; gap:3px; margin-bottom:3px; } .wd-grid i { width:26px; height:26px; border-radius:5px; display:grid; place-items:center; font-style:normal; font-weight:700; font-size:13px; background:var(--in); box-shadow:inset 0 0 0 1px #0001; }
+  .wd-grid i.g { background:#43a047; color:#fff; } .wd-grid i.y { background:#f9a825; color:#fff; } .wd-grid i.b { background:#78788a; color:#fff; }
+  .lr-words { display:flex; flex-direction:column; gap:4px; font-size:13px; margin-bottom:8px; } .ar { font-family:'Amiri','Noto Naskh Arabic',serif; font-size:20px; direction:rtl; } .lr-q { text-align:center; margin:8px 0; } .lr-q .ar { font-size:34px; } .lr-quiz { display:grid; gap:6px; }
+  .db-board svg { width:100%; max-width:340px; display:block; margin:auto; } .db-board line { cursor:pointer; }
+  .mm-board { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; } .mm-c { aspect-ratio:1; font-size:28px; border:0; border-radius:12px; background:linear-gradient(135deg,#7357f6,#8f6bff); color:#fff; } .mm-c.up { background:var(--in); color:inherit; } .mm-c.mine { box-shadow:inset 0 0 0 3px #e53950; } .mm-c.theirs { box-shadow:inset 0 0 0 3px #3b6fe0; }
+  .sl-board { display:grid; grid-template-columns:repeat(10,1fr); border-radius:10px; overflow:hidden; } .sl-board i { position:relative; aspect-ratio:1; font-style:normal; display:grid; place-items:center; font-size:12px; background:#fff8e1; box-shadow:inset 0 0 0 .5px #0001; }
+  .sl-board i:nth-child(odd) { background:#e8f5e9; } body.dark .sl-board i { background:#262636; } body.dark .sl-board i:nth-child(odd) { background:#1f2a24; } .sl-board small { position:absolute; left:2px; top:1px; font-size:7px; opacity:.6; }
+  .sl-board b { position:absolute; width:42%; height:42%; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 3px #0007; } .sl-board b.r { background:#d32f2f; left:6%; bottom:6%; } .sl-board b.y { background:#f9a825; right:6%; bottom:6%; }
+  .sw-card { padding:26px 16px; border-radius:20px; background:linear-gradient(135deg,#1e1b4b,#7357f6); color:#fff; text-align:center; display:grid; gap:6px; } .sw-card b { font-size:20px; } .sw-card small { opacity:.8; }
+  .rd-box { max-height:52vh; overflow:auto; padding:12px; border-radius:14px; background:#fffdf7; color:#2a2a2a; line-height:1.7; font-size:15px; } body.dark .rd-box { background:#1e1e28; color:#eee; } .rd-box p { margin:0 0 10px; padding:4px 6px; border-radius:8px; } .rd-box p.hl { background:#fff3a8; } body.dark .rd-box p.hl { background:#5a4f12; }
+  #rdIn { width:100%; margin:6px 0; border-radius:12px; padding:10px; border:1px solid var(--line); background:var(--in); color:inherit; font:inherit; box-sizing:border-box; }
+  .aud-ov { position:fixed; inset:0; z-index:200; background:#000; color:#555; display:grid; place-items:center; text-align:center; font-size:14px; }
+  .aud-ov b { display:block; font-size:42px; margin-bottom:8px; color:#333; }
+  .wd-cols { display:flex; gap:6px; margin-right:auto; } .wd-cols i { width:24px; height:24px; border-radius:50%; cursor:pointer; box-shadow:0 0 0 2px #fff, 0 0 0 3px #0002; } .wd-cols i.on { box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--p); }
+  .sw-row { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45; } .sw-row input { margin-top:3px; width:20px; height:20px; flex:none; }
+  #callSleep { font-size:18px; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1053,6 +1084,7 @@
     <button id="callMute" class="hide" title="Mute"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button>
     <button id="callSpk" class="hide" title="Speaker"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
     <button id="callAccept" class="acc hide" title="Uthayein"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+    <button id="callSleep" class="hide" title="Neend mode" type="button">😴</button>
     <button id="callEnd" class="end" title="Band karein"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
@@ -1087,7 +1119,7 @@
 
   <!-- ===== In a room: player (always on top) ===== -->
   <div id="stageWrap" class="hide"><div id="stage"></div>
-    <div class="vbar" id="vBar"><button type="button" id="pttBtn" class="ptt">🎙️ Dabaye rakhein, bolein</button><button type="button" id="vdBtn">✏️ Video par likho</button><button type="button" id="clipBtn">⭐ Scene save</button></div>
+    <div class="vbar" id="vBar"><button type="button" id="pttBtn" class="ptt">🎙️ Dabaye rakhein, bolein</button><button type="button" id="audBtn">🌙 Sirf awaz</button><button type="button" id="vdBtn">✏️ Video par likho</button><button type="button" id="clipBtn">⭐ Scene save</button></div>
     <div class="nextep hide" id="nextEp"><span id="nextTxt"></span><button type="button" id="nextGo">Abhi</button><button type="button" id="nextNo">✕</button></div>
     <div class="sleepbar" id="sleepBar">
       <span class="sl-l"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> <b id="sleepTxt">Sone ka timer</b></span>
@@ -1111,6 +1143,26 @@
   </section>
 
   <!-- Tab: Dekho -->
+  <section class="card hide tabpane" id="swCard" data-tab="watch">
+    <span class="label">🍿 Kya dekhein? — swipe karo</span>
+    <p class="mute-s">Dono alag alag haan/na karein. Jo dono ko pasand ho — match! 💞</p>
+    <div id="swCardBox"></div>
+    <div class="row tk-row"><button type="button" class="btn-soft sw-no" id="swNo">👎 Nahi</button><button type="button" class="btn-main sw-yes" id="swYes">❤️ Haan</button></div>
+    <div id="swMatches" class="mem-list"></div>
+    <button type="button" class="btn-soft" id="swReset" style="margin-top:6px">↺ Dobara shuru</button>
+  </section>
+  <section class="card hide tabpane" id="rdCard" data-tab="watch">
+    <span class="label">📖 Saath parho</span>
+    <div id="rdSetup">
+      <p class="mute-s">Koi article, kahani ya tarjuma paste karein — dono ke paas khulega, scroll aur highlight saath chalenge.</p>
+      <input id="rdTiIn" maxlength="60" placeholder="Naam (jaise: Surah Yaseen tarjuma)" autocomplete="off">
+      <textarea id="rdIn" rows="4" maxlength="15000" placeholder="Text yahan paste karein…"></textarea>
+      <button type="button" class="btn-main" id="rdGo">Saath parhna shuru</button>
+    </div>
+    <div class="row tk-row hide" id="rdBar"><b id="rdTi"></b><button type="button" class="btn-soft" id="rdFollow">🔗 Saath scroll: on</button><button type="button" class="btn-soft" id="rdEnd">Band</button></div>
+    <div id="rdBox" class="rd-box hide"></div>
+    <p class="mute-s">Paragraph par tap = dono ke liye highlight ✨</p>
+  </section>
   <section class="card hide tabpane" id="clipCard" data-tab="watch">
     <span class="label">⭐ Pasandeeda scenes</span>
     <p class="mute-s">Video chalte waqt "⭐ Scene save" dabayein (shuru), phir dobara (khatam). Yahan se dono saath dobara dekh sakte hain.</p>
@@ -1179,6 +1231,20 @@
   </section>
 
   <!-- Hum: touch from afar -->
+  <section class="card hide tabpane" id="alarmCard" data-tab="us">
+    <span class="label">⏰ Jagao — partner ke phone par alarm</span>
+    <p class="mute-s">Sehri, Tahajjud ya subah — aap waqt lagayein, ${partner} ka phone usi waqt alarm ki tarah bajega (app band ho tab bhi).</p>
+    <div class="row qk-row"><button type="button" class="btn-soft" data-al="sehri">🌙 Sehri</button><button type="button" class="btn-soft" data-al="tahajjud">✨ Tahajjud</button><button type="button" class="btn-soft" data-al="fajr">🕌 Fajr</button><button type="button" class="btn-soft" data-al="subah">☀️ Subah 7</button></div>
+    <div class="row"><input id="alAt" type="datetime-local"><input id="alMsg" maxlength="60" placeholder="Paigham (jaise: utho, sehri!)" autocomplete="off"></div>
+    <button type="button" class="btn-main" id="alSet">⏰ Alarm lagao</button>
+    <div id="alList" class="mem-list"></div>
+  </section>
+  <section class="card hide tabpane" id="doodleCard" data-tab="us">
+    <span class="label">✏️ Home screen par doodle</span>
+    <p class="mute-s">Kuch banayein — partner ke HumNawa widget par dikhega 💞 (widget home screen par lagana hoga)</p>
+    <canvas id="wdCanvas" class="dg-canvas" width="480" height="240" style="aspect-ratio:2/1"></canvas>
+    <div class="row tk-row"><span class="wd-cols" id="wdCols"></span><button type="button" class="btn-soft" id="wdClr">Mitao</button><button type="button" class="btn-main" id="wdSend">Bhejo</button></div>
+  </section>
   <section class="card hide tabpane" id="touchCard" data-tab="us">
     <span class="label">👆 Chhoo kar batao</span>
     <p class="mute-s">Dono is dabbe mein ungli rakhein. Ungliyan ek jagah milein to dono phone dhadkenge.</p>
@@ -1270,7 +1336,7 @@
   <section class="card hide tabpane" id="memCard" data-tab="us">
     <span class="label">📚 Hamari yaadein</span>
     <div class="mem-tabs" id="memTabs">
-      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button><button type="button" data-m="slow">🐌 Der se</button><button type="button" data-m="ghar">🛒 Ghar</button><button type="button" data-m="song">🎵 Gaane</button><button type="button" data-m="promise">🤝 Waaday</button><button type="button" data-m="xd">📓 Baari diary</button><button type="button" data-m="night">🍿 Movie night</button><button type="button" data-m="tl">📜 Timeline</button><button type="button" data-m="goal">🎯 Goals</button><button type="button" data-m="cook">🍳 Saath pakao</button><button type="button" data-m="stats">📊 Stats</button>
+      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="fav">💚 Pasand</button><button type="button" data-m="otd">🕰️ Aaj ke din</button><button type="button" data-m="dk">🎴 Date ideas</button><button type="button" data-m="qs">📚 Kahani</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button><button type="button" data-m="slow">🐌 Der se</button><button type="button" data-m="ghar">🛒 Ghar</button><button type="button" data-m="song">🎵 Gaane</button><button type="button" data-m="promise">🤝 Waaday</button><button type="button" data-m="xd">📓 Baari diary</button><button type="button" data-m="night">🍿 Movie night</button><button type="button" data-m="tl">📜 Timeline</button><button type="button" data-m="goal">🎯 Goals</button><button type="button" data-m="cook">🍳 Saath pakao</button><button type="button" data-m="stats">📊 Stats</button>
     </div>
     <div class="mem-pane" data-m="diary">
       <p class="mute-s">Aaj ka din kaisa tha? Dono ek hi diary mein likhte hain.</p>
@@ -1364,9 +1430,33 @@
       <button type="button" class="btn-main" id="ckGo">Saath shuru karo</button>
       <div class="ck-box hide" id="ckBox"><small class="mute-s" id="ckN"></small><div class="wo-move" id="ckStep"></div><div class="row tk-row"><button type="button" class="btn-soft" id="ckPrev">← Pichla</button><button type="button" class="btn-main" id="ckNext">Agla →</button></div></div>
     </div>
+    <div class="mem-pane hide" data-m="fav">
+      <p class="mute-s">Ek doosre ki pasand yaad rakhein — pasand, naapasand, size, allergy, jo baat kabhi batayi thi.</p>
+      <div class="row"><select id="fvCat"><option>💚 Pasand</option><option>🚫 Naapasand</option><option>📏 Size</option><option>⚠️ Allergy</option><option>💭 Yaad rakhna</option></select><select id="fvAb"><option value="them">Partner ke baare mein</option><option value="me">Mere baare mein</option></select></div>
+      <div class="row"><input id="fvTx" maxlength="80" placeholder="Jaise: chai mein cheeni kam" autocomplete="off"><button type="button" class="btn-main" id="fvAdd">Jodo</button></div>
+      <div id="fvList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="otd">
+      <p class="mute-s">Pichle saalon mein isi din hum ne kya likha, kya dekha 🕰️</p>
+      <div id="otdList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="dk">
+      <p class="mute-s">Door reh kar bhi date — card kholein, dono saath karein, phir ✓ lagayein.</p>
+      <div class="dk-card" id="dkCard"></div>
+      <div class="row tk-row"><button type="button" class="btn-soft" id="dkNext">🎴 Agla card</button><button type="button" class="btn-main" id="dkDone">✓ Kar liya</button></div>
+      <div id="dkList" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="qs">
+      <p class="mute-s">Baari baari ek ek line — mil kar kahani likhein 📚</p>
+      <div id="qsList" class="qs-book"></div>
+      <div class="row"><input id="qsIn" maxlength="200" placeholder="Agli line likhein…" autocomplete="off"><button type="button" class="btn-main" id="qsAdd">Likho</button></div>
+      <button type="button" class="btn-soft" id="qsNew" style="margin-top:6px">📕 Nayi kahani</button>
+    </div>
     <div class="mem-pane hide" data-m="stats">
       <p class="mute-s">Is mahine hum ne kya kya kiya 💕</p>
       <div id="stOut" class="stats"></div>
+      <p class="mute-s" style="margin-top:10px">🏅 Hamare inaam</p>
+      <div id="bdgOut"></div>
     </div>
     <div class="mem-pane hide" data-m="dates">
       <p class="mute-s">Saalgirah, birthday, pehli mulaqat… Har saal yaad dilaayenge.</p>
@@ -1446,6 +1536,50 @@
     <p class="mute-s" id="chTxt">Naya khel dabayein. Jo shuru kare woh safed (white).</p>
     <div class="chess" id="chess"></div>
     <div class="row tk-row"><button type="button" class="btn-soft" id="chNew">Naya khel</button><button type="button" class="btn-soft" id="chResign">Haar maano</button></div>
+  </section>
+  <section class="card hide tabpane" id="dgCard" data-tab="play">
+    <span class="label">🎨 Bana kar pehchano</span>
+    <p class="mute-s" id="dgTxt"></p>
+    <canvas id="dgCanvas" class="dg-canvas" width="600" height="420"></canvas>
+    <div class="row hide" id="dgGuessRow"><input id="dgIn" maxlength="30" placeholder="Kya hai? (jaise: chai)" autocomplete="off"><button type="button" class="btn-main" id="dgGo">Bata do</button></div>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="dgNew">Naya round</button><button type="button" class="btn-soft" id="dgClear">Mitao</button><span class="mute-s" id="dgScore"></span></div>
+  </section>
+  <section class="card hide tabpane" id="pzCard" data-tab="play">
+    <span class="label">🧩 Mil kar paheli</span>
+    <p class="pz-clue" id="pzClue"></p>
+    <div class="row hide" id="pzRow"><input id="pzIn" maxlength="30" placeholder="Jawab…" autocomplete="off"><button type="button" class="btn-main" id="pzGo">Jawab</button></div>
+    <button type="button" class="btn-soft" id="pzNew">Nayi paheli</button>
+  </section>
+  <section class="card hide tabpane" id="wdCard" data-tab="play">
+    <span class="label">🔤 Roz ka lafz</span>
+    <p class="mute-s" id="wdTxt"></p>
+    <div class="wd-wrap"><div><small>Aap</small><div id="wdMine"></div></div><div><small id="wdThemTxt"></small><div id="wdTheirs"></div></div></div>
+    <div class="row" id="wdRow"><input id="wdIn" maxlength="5" placeholder="5 harf" autocomplete="off" style="text-transform:uppercase"><button type="button" class="btn-main" id="wdGo">Try</button></div>
+    <p class="mute-s">🟩 sahi jagah · 🟨 lafz mein hai, jagah ghalat · ⬛ nahi hai</p>
+  </section>
+  <section class="card hide tabpane" id="lrCard" data-tab="play">
+    <span class="label">📘 Saath seekho — Quran ke alfaaz</span>
+    <div class="lr-words" id="lrWords"></div>
+    <div id="lrQuiz" class="lr-quiz"></div>
+    <div class="row tk-row"><button type="button" class="btn-main" id="lrStart">Aaj ka quiz (5 sawal)</button><span class="mute-s" id="lrThem"></span></div>
+  </section>
+  <section class="card hide tabpane" id="dbCard" data-tab="play">
+    <span class="label">🔲 Dabbe band karo</span>
+    <p class="mute-s" id="dbTxt"></p>
+    <div class="db-board" id="dbBoard"></div>
+    <button type="button" class="btn-soft" id="dbNew">Naya khel</button>
+  </section>
+  <section class="card hide tabpane" id="mmCard" data-tab="play">
+    <span class="label">🃏 Jode milao</span>
+    <p class="mute-s" id="mmTxt"></p>
+    <div class="mm-board" id="mmBoard"></div>
+    <button type="button" class="btn-soft" id="mmNew">Naya khel</button>
+  </section>
+  <section class="card hide tabpane" id="slCard" data-tab="play">
+    <span class="label">🐍 Saanp seerhi</span>
+    <p class="mute-s" id="slTxt"></p>
+    <div class="sl-board" id="slBoard"></div>
+    <div class="row tk-row"><button type="button" class="ludo-die" id="slDie">🎲</button><button type="button" class="btn-soft" id="slNew">Naya khel</button></div>
   </section>
   <section class="card hide tabpane" id="c4Card" data-tab="play">
     <span class="label">🔴🟡 Char ki line</span>
@@ -1614,6 +1748,11 @@
     <div class="row"><input id="lockIn" type="password" inputmode="numeric" maxlength="8" placeholder="Naya PIN (4–8 number)" autocomplete="off"><button type="button" class="btn-main" id="lockSet">Lagao</button></div>
     <button type="button" class="btn-soft hide" id="lockOff">Lock hatao</button>
   </section>
+  <section class="card hide tabpane" id="presCard" data-tab="room">
+    <span class="label">🌅 Jag gaye / so gaye</span>
+    <label class="sw-row"><input type="checkbox" id="presOn"> <span>Subah phone pehli dafa kholoon to partner ko "jaag gaye ☀️" — aur raat ko 40 min phone band rahe to "so gaye 🌙" khud bata do</span></label>
+    <p class="mute-s" id="presNote"></p>
+  </section>
   <section class="card hide tabpane" id="roomCard" data-tab="room">
     <div class="room-head">
       <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3"/></svg></span>Aapka room</span>
@@ -1657,7 +1796,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn', 'rz', 'll', 'ck'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb', 'nz', 'wk', 'tcMap', 'nr', 'city', 'cityThem', 'qh', 'qhThem', 'sn', 'rz', 'll', 'ck', 'rd', 'swMine', 'swThem', 'wdMe', 'wdThem', 'lrMe', 'lrThem', 'dgScore', 'pzDone', 'alSet'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1730,8 +1869,8 @@
     el.dataset.go = toastGo || ''; el.classList.toggle('go', !!toastGo);
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
   }
-  const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', fav: 'us:memCard:fav', dk: 'us:memCard:dk', qs: 'us:memCard:qs', qsb: 'us:memCard:qs', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
+  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'play:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
   function goTo(where) {
     if (!where || typeof where !== 'string') return;
@@ -1752,6 +1891,7 @@
     const open = isTyping() && hNow < kbFull * 0.8;
     if (open !== document.body.classList.contains('kb')) {
       document.body.classList.toggle('kb', open);
+      setTimeout(() => { try { nvDockNow(); } catch (e) { } try { if (docked) dockNow(); } catch (e) { } }, 120);   // the pinned player moved: move the phone/site video with it
       if (open) setTimeout(() => { const a = document.activeElement; const box = a && (a.closest('.composer') || a); if (box && box.scrollIntoView) box.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, 60);
     }
   }
@@ -1869,6 +2009,7 @@
     on = on && names.length > 0;
     $('avThem').classList.toggle('on', on);
     $('avThem').textContent = !on ? '♡' : names.length > 1 ? String(names.length) : initial(names[0]);
+    if (Date.now() < (window.__typUntil || 0)) return;         // "… bol rahe hain" is showing for a moment
     $('partnerTxt').textContent = !on ? (room ? 'Doosron ka intezar…' : 'Ek video, do dil')
       : names.length === 1 ? names[0] + ' bhi yahan hain'
       : names.length <= 3 ? names.join(', ') + ' yahan hain'
@@ -1896,7 +2037,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who) || onMore4(m, who) || onGames2(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who) || onDeen(m, who) || onMore2(m, who) || onPlay2(m, who) || onMore3(m, who) || onMore4(m, who) || onGames2(m, who) || onF18(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2633,7 +2774,7 @@
       if (recCancel || dur < 0.8) return;
       sendVoice(new Blob(chunks, { type: 'audio/webm' }), dur);
     };
-    rec.start();
+    rec.start(); send({ t: 'typing', k: 'rec' });
     setRecUI(true);
     recTick = setInterval(() => {
       const sec = (Date.now() - recStart) / 1000;
@@ -2846,8 +2987,9 @@
     if (rec || !$('chatIn').value.trim()) return;
     if (Date.now() - lastTyping > 2500) { lastTyping = Date.now(); send({ t: 'typing' }); }
   });
-  function showTyping(who) {
-    $('typingTxt').textContent = who + ' likh rahe hain';
+  function showTyping(who, k) {
+    const what = k === 'rec' ? 'bol rahe hain' : 'likh rahe hain';
+    $('typingTxt').textContent = who + ' ' + what; try { typHead(who, what); } catch (e) { }
     $('typing').classList.remove('hide');
     clearTimeout(typingTimer); typingTimer = setTimeout(() => $('typing').classList.add('hide'), 4000);
   }
@@ -2936,7 +3078,7 @@
 
   // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
   // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
-  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd', 'night', 'tl', 'goal', 'clip'];
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon', 'para', 'dua', 'slow', 'ghar', 'song', 'rt', 'eidi', 'promise', 'xd', 'night', 'tl', 'goal', 'clip', 'fav', 'dk', 'qs', 'qsb'];
   let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
   const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const memOf = k => mem.filter(x => x.k === k && !x.del);
@@ -2963,6 +3105,10 @@
     if (x.k === 'night') { o.ti = S(x.ti, 60); o.lk = /^https?:\/\//i.test(x.lk || '') ? S(x.lk, 300) : ''; o.when = +x.when || 0; if (!o.when) return null; }
     if (x.k === 'tl') { o.ti = S(x.ti, 50); o.tx = S(x.tx, 400); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; }
     if (x.k === 'goal') { o.tx = S(x.tx, 60); o.tg = Math.max(1, Math.min(1e7, +x.tg || 1)); o.v = Math.max(0, Math.min(1e7, +x.v || 0)); }
+    if (x.k === 'fav') { o.tx = S(x.tx, 80); o.cat = S(x.cat, 20); o.ab = x.ab === 'me' ? 'me' : 'them'; }
+    if (x.k === 'dk') { o.n = Math.max(0, Math.min(99, x.n | 0)); }
+    if (x.k === 'qs') { o.tx = S(x.tx, 200); o.bk = S(x.bk || 'b0', 24); }
+    if (x.k === 'qsb') { o.ti = S(x.ti, 40); }
     if (x.k === 'clip') { o.ti = S(x.ti, 60); o.nm = S(x.nm, 80); o.kind = ['yt', 'url', 'file'].includes(x.kind) ? x.kind : 'url'; o.src = S(x.src, 600); o.s = Math.max(0, +x.s || 0); o.e = Math.max(o.s + 1, +x.e || 0); }
     if (x.k === 'para') { o.p = Math.max(0, Math.min(30, x.p | 0)); o.r = Math.max(1, x.r | 0); o.dn = +x.dn || 0; }
     if (x.k === 'dua') { o.tx = S(x.tx, 150); o.am = +x.am || 0; o.ok = +x.ok || 0; }
@@ -2982,6 +3128,7 @@
   function memRender() {
     try { deenRender(); } catch (e) { }       // defined further down; skipped until the page has finished loading
     try { more2Render(); } catch (e) { }
+    try { f18Render(); } catch (e) { }
     try { more3Render(); } catch (e) { }
     try { more4Render(); } catch (e) { }
     try { clipRender(); } catch (e) { }
@@ -3040,7 +3187,7 @@
     const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
     if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
   }
-  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di', night: '🍿 {w} ne movie night tay ki', tl: '📜 {w} ne timeline mein ek yaad jodi', goal: '🎯 {w} ne naya goal banaya', clip: '⭐ {w} ne pasandeeda scene save kiya' };
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya', dua: '🤲 {w} ne ek dua likhi — Ameen kahein', para: '', slow: '🐌 {w} ka ek khat raaste mein hai…', ghar: '🛒 {w} ne ghar ke list mein kuch joda', song: '🎵 {w} ne aap ke liye gaana dedicate kiya', rt: '', eidi: '🧧 {w} ne aap ke liye Eidi ka lifafa band kiya — Eid par khulega', promise: '🤝 {w} ne ek waada kiya', xd: '📓 {w} ne baari wali diary likh kar aap ko di', night: '🍿 {w} ne movie night tay ki', tl: '📜 {w} ne timeline mein ek yaad jodi', goal: '🎯 {w} ne naya goal banaya', clip: '⭐ {w} ne pasandeeda scene save kiya', fav: '💚 {w} ne aap ki ek pasand yaad rakhi', dk: '🎴 {w} ne date ka card mukammal kiya', qs: '📚 {w} ne kahani mein agli line likhi — aap ki baari', qsb: '📕 {w} ne nayi kahani shuru ki' };
   function onMem(m, who) {
     if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
     if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
@@ -3579,6 +3726,7 @@
     const cnt = k => memOf(k).filter(x => x.at >= m0).length;
     const days = (typeof streakDays !== 'undefined' ? streakDays : []).filter(x => x.startsWith(mk)).length;
     const S2 = [['💑', days, 'din saath baat'], ['🔥', typeof streakCount === 'function' ? streakCount() : 0, 'din lagataar'], ['📖', cnt('diary') + cnt('xd'), 'diary panne'], ['💌', cnt('letters') + cnt('slow'), 'khat'], ['🫙', cnt('jar'), 'shukriya parchiyan'], ['🤲', cnt('dua'), 'duaein'], ['📿', memOf('para').filter(x => x.dn >= m0).length, 'pare mukammal'], ['🎟️', memOf('coupon').filter(x => x.used >= m0).length, 'coupon use'], ['🤝', memOf('promise').filter(x => x.dn >= m0).length, 'waaday poore'], ['🎯', memOf('goal').filter(x => x.v >= x.tg).length, 'goals poore']];
+    try { $('bdgOut').innerHTML = badgesHtml(); } catch (e) { }
     $('stOut').innerHTML = S2.map(([e, n, t]) => '<div><b>' + e + ' ' + n + '</b>' + t + '</div>').join('');
   }
   // ---------- 🍳 Cook together ----------
@@ -3668,7 +3816,7 @@
       const data = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(null); fr.readAsDataURL(new Blob(p.chunks, { type: 'audio/webm' })); });
       if (!data) return; send({ t: 'ptt', data: data.replace(/^data:[^;,]*/, 'data:audio/webm'), dur: Math.round(dur * 10) / 10 }); toast('🎙️ Bhej diya'); vib(20);
     };
-    rc.start(); btn.classList.add('on'); btn.textContent = '🔴 Bol rahe hain… chhorein to jayega'; pttShow('🔴 Bolein…'); duck(true); vib(30);
+    rc.start(); send({ t: 'typing', k: 'rec' }); btn.classList.add('on'); btn.textContent = '🔴 Bol rahe hain… chhorein to jayega'; pttShow('🔴 Bolein…'); duck(true); vib(30);
     ptt.max = setTimeout(() => { if (ptt && ptt.rc && ptt.rc.state === 'recording') ptt.rc.stop(); }, 30000);
   }
   function pttEnd() { if (!ptt) return; ptt.stop = true; clearTimeout(ptt.max); if (ptt.rc && ptt.rc.state === 'recording') ptt.rc.stop(); }
@@ -3857,6 +4005,302 @@
   }
   ludoRender(); chRender(); setTimeout(clipRender, 0);
 
+  // =================== 18 naye features ===================
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  const jget = (k, d) => { try { const v = JSON.parse(store.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const jset = (k, v) => store.setItem(k, JSON.stringify(v));
+  const playBtn = (id, fn) => $(id).onclick = fn;
+
+  // ---------- 💚 Pasand ki baatein (Forget-me-not) ----------
+  $('fvAdd').onclick = () => { const tx = need('fvTx', 'Kya yaad rakhna hai?'); if (!tx) return; memNew('fav', { tx, cat: $('fvCat').value.slice(0, 20), ab: $('fvAb').value === 'me' ? 'me' : 'them' }); $('fvTx').value = ''; toast('💚 Yaad rakh liya'); };
+  // ---------- 🎴 Date ideas ----------
+  const DATE_IDEAS = ['☕ Dono ek hi waqt chai banayein aur video call par saath piyein', '🍽️ Ek hi recipe dono ghar pakaayein (Hum › Pakao)', '🎬 Ek purani pasandeeda film saath dekhein', '📸 Apne bachpan ki koi kahani sunayein', '🌙 Chand dekhte hue 10 minute baat karein', '🕌 Saath Isha parh kar ek doosre ke liye dua karein', '📖 Quran ki ek surah ka tarjuma saath parhein', '🎤 Antakshari khelein (Khel tab)', '✍️ Ek doosre ko haath se khat likh kar photo ke baghair parh kar sunayein', '🗺️ Agli mulaqat ka poora din plan karein', '🛒 Ek doosre ke liye online kuch chhota sa pasand karein (sirf list mein)', '🎵 Apni pasandeeda 3 naatein ya gaane ek doosre ko sunayein', '🤔 "Kya hota agar…" 10 sawal ek doosre se', '📝 Ek doosre ki 5 khoobiyan likh kar sunayein', '🌅 Fajr ke baad subah ki sair par call par saath chalein', '🧩 Mil kar paheli hal karein (Khel tab)', '🎨 Ek hi cheez ki drawing banayein aur milayein', '📚 Ek hi kitaab ka ek chapter saath parhein (Dekho › Saath parho)', '🍿 Movie swipe karein aur match wali film dekhein', '💭 Pehli mulaqat ki yaadein dobara taaza karein', '🏡 Apne khwabon ke ghar ka naqsha banayein', '🧕 Ek doosre ki ammi ke haath ki pasandeeda dish batayein', '🎲 Ludo ki 3 baazi — haarne wala sher sunaye', '🌧️ Baarish ki awaz laga kar purani baatein karein', '🎁 Agli Eid ke liye ek doosre ki khwahish likhein', '⭐ Taare ginte hue raat ki baatein', '📜 Apni timeline mein 3 yaadein jodein', '🤲 Ek doosre ke ghar walon ke liye dua karein', '😂 Apni sab se mazedar ghalti sunayein', '🎯 Agle mahine ka ek saanjha goal banayein'];
+  let dkI = Math.floor(Math.random() * DATE_IDEAS.length);
+  function dkShow() { $('dkCard').textContent = DATE_IDEAS[dkI]; const done = memOf('dk').some(x => x.n === dkI); $('dkDone').disabled = done; $('dkDone').textContent = done ? '✓ Ho chuka' : '✓ Kar liya'; }
+  $('dkNext').onclick = () => { const left = DATE_IDEAS.map((_, i) => i).filter(i => i !== dkI && !memOf('dk').some(x => x.n === i)); dkI = left.length ? pick(left) : Math.floor(Math.random() * DATE_IDEAS.length); dkShow(); };
+  $('dkDone').onclick = () => { if (memOf('dk').some(x => x.n === dkI)) return; memNew('dk', { n: dkI }); heartRain(); toast('💞 Date mukammal!'); };
+  // ---------- 📚 Kahani mil kar ----------
+  $('qsAdd').onclick = () => {
+    const L = memOf('qs').filter(x => x.bk === qsBook()).sort((a, b) => a.at - b.at);
+    if (L.length && L[L.length - 1].by === me) { toast('Ab ' + partnerName + ' ki baari hai ✋'); return; }
+    const tx = need('qsIn', 'Agli line likhein'); if (!tx) return; memNew('qs', { tx, bk: qsBook() }); $('qsIn').value = '';
+  };
+  const qsBook = () => { const b = memOf('qsb').sort((a, b2) => b2.at - a.at)[0]; return b ? b.id : 'b0'; };
+  $('qsNew').onclick = () => { const ti = (prompt('Nayi kahani ka naam?', 'Ek din…') || '').trim().slice(0, 40); if (!ti) return; memNew('qsb', { ti }); };
+  function f18HumRender() {
+    // pasand
+    let box = $('fvList'), L = memOf('fav').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '' : empty('Pehli baat likhein 💚');
+    L.forEach(it => { const about = it.ab === 'me' ? it.bn : (it.by === me ? partnerName : myName()); box.appendChild(memEl(it, esc2(it.cat) + ' <b>' + esc2(it.tx) + '</b><small>' + esc2(about) + ' · ' + esc2(memWho(it)) + '</small>', true)); });
+    // aaj ke din
+    const now = new Date(), md = (now.getMonth() + 1) + '-' + now.getDate(), y = now.getFullYear(), out = [];
+    mem.filter(x => !x.del && x.at).forEach(x => { const d = new Date(x.at); if ((d.getMonth() + 1) + '-' + d.getDate() === md && d.getFullYear() < y) out.push({ y: d.getFullYear(), t: (MEM_ICON[x.k] || '💭') + ' ' + (x.tx || x.ti || x.nm || x.k), w: x.bn }); });
+    memOf('tl').forEach(x => { if (!x.dt) return; const [yy, mm, dd] = x.dt.split('-').map(Number); if (mm + '-' + dd === md && yy < y) out.push({ y: yy, t: '📜 ' + (x.ti || ''), w: x.bn }); });
+    box = $('otdList'); box.innerHTML = out.length ? '' : empty('Pichle saalon ki is din ki koi yaad nahi — aaj kuch likhein, agle saal yahan milega 🕰️');
+    out.sort((a, b) => b.y - a.y).forEach(o => { const d = document.createElement('div'); d.className = 'mem-it'; d.innerHTML = '<small style="margin:0 0 2px">' + (y - o.y) + ' saal pehle · ' + o.y + '</small>' + esc2(String(o.t).slice(0, 160)) + '<small>' + esc2(o.w || '') + '</small>'; box.appendChild(d); });
+    // date ideas
+    dkShow(); box = $('dkList'); L = memOf('dk').sort((a, b) => b.at - a.at); box.innerHTML = L.length ? '<small class="mute-s">' + L.length + ' / ' + DATE_IDEAS.length + ' dates ho chuki</small>' : '';
+    L.slice(0, 8).forEach(it => box.appendChild(memEl(it, '✓ ' + esc2(DATE_IDEAS[it.n] || '') + '<small>' + memWhen(it.at) + '</small>', false)));
+    // kahani
+    const bk = qsBook(), book = memOf('qsb').find(x => x.id === bk);
+    L = memOf('qs').filter(x => (x.bk || 'b0') === bk).sort((a, b) => a.at - b.at); box = $('qsList');
+    box.innerHTML = '<b class="qs-ti">📕 ' + esc2(book ? book.ti : 'Hamari kahani') + '</b>' + (L.length ? '' : '<div class="wl-empty">Pehli line aap likhein…</div>');
+    L.forEach(it => { const p = document.createElement('span'); p.className = 'qs-line' + (it.by === me ? ' mine' : ''); p.textContent = it.tx + ' '; p.title = it.bn; box.appendChild(p); });
+    const last = L[L.length - 1]; $('qsIn').placeholder = last && last.by === me ? partnerName + ' ki baari…' : 'Agli line likhein…';
+  }
+  const MEM_ICON = { diary: '📖', letters: '💌', jar: '🫙', wish: '🎁', dates: '📅', coupon: '🎟️', dua: '🤲', slow: '🐌', song: '🎵', promise: '🤝', xd: '📓', night: '🍿', tl: '📜', goal: '🎯', clip: '⭐', fav: '💚', qs: '📚' };
+  // ---------- 🏅 Inaam (badges) ----------
+  function badgesHtml() {
+    const all = k => memOf(k).length, st = typeof streakCount === 'function' ? streakCount() : 0, days = (typeof streakDays !== 'undefined' ? streakDays : []).length;
+    const B = [['🔥', '7 din lagataar', st >= 7], ['🔥🔥', '30 din lagataar', st >= 30], ['💯', '100 din lagataar', st >= 100], ['💑', '50 din saath', days >= 50], ['🏡', '365 din saath', days >= 365],
+      ['💌', '10 khat', all('letters') + all('slow') >= 10], ['📖', '30 diary panne', all('diary') + all('xd') >= 30], ['🫙', '25 shukriya', all('jar') >= 25], ['🤲', '20 duaein', all('dua') >= 20],
+      ['🎴', '10 dates', all('dk') >= 10], ['📚', '20 kahani lines', all('qs') >= 20], ['💚', '15 pasand yaad', all('fav') >= 15], ['🎯', 'Pehla goal poora', memOf('goal').some(g => g.v >= g.tg)], ['⭐', '5 scenes', all('clip') >= 5]];
+    return '<div class="badges">' + B.map(([e, t, ok]) => '<span class="' + (ok ? 'got' : '') + '" title="' + t + '">' + e + '<small>' + t + '</small></span>').join('') + '</div>';
+  }
+
+  // ---------- 🎨 Bana kar pehchano ----------
+  const DG_WORDS = ['chai', 'ghar', 'chand', 'sooraj', 'billi', 'gari', 'phool', 'darakht', 'machli', 'kitaab', 'chaata', 'ainak', 'joota', 'ghari', 'cycle', 'aam', 'kela', 'seb', 'pankha', 'phone', 'bus', 'jahaz', 'kashti', 'pahaar', 'baarish', 'dil', 'taara', 'masjid', 'chabi', 'botal', 'topi', 'khargosh', 'haathi', 'sher', 'murghi', 'anda', 'pizza', 'cake', 'patang', 'tarbooz'];
+  let dg = null, dgCur = null;
+  const dgCv = () => $('dgCanvas');
+  function dgDraw() {
+    const c = dgCv(), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.lineWidth = 4; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#2b2d6e';
+    (dg ? dg.strokes : []).concat(dgCur ? [dgCur] : []).forEach(s => { x.beginPath(); s.forEach(([px, py], k) => k ? x.lineTo(px * c.width, py * c.height) : x.moveTo(px * c.width, py * c.height)); x.stroke(); });
+  }
+  function dgRender() {
+    const drawer = dg && dg.dr === me; $('dgGuessRow').classList.toggle('hide', !dg || drawer || dg.win);
+    $('dgTxt').textContent = !dg ? 'Naya round dabayein — aap drawing banayenge, ' + partnerName + ' pehchanenge.' : dg.win ? '🎉 ' + (dg.win === me ? 'Aap ne' : partnerName + ' ne') + ' pehchan liya: "' + dg.w + '"' : drawer ? '✏️ Banayein: "' + dg.w + '" (likhna mana hai 😄)' : '🤔 ' + partnerName + ' kya bana rahe hain? Andaza lagayein';
+    $('dgScore').textContent = '⭐ ' + (jget('dgScore', 0));
+    dgCv().classList.toggle('on', !!drawer && !dg.win); dgDraw();
+  }
+  $('dgNew').onclick = () => { dg = { rid: memId(), dr: me, w: pick(DG_WORDS), strokes: [], win: '' }; send({ t: 'dg', s: dg }); dgRender(); };
+  $('dgClear').onclick = () => { if (!dg || dg.dr !== me) return; dg.strokes = []; send({ t: 'dg', s: dg }); dgRender(); };
+  (() => { const c = dgCv(); const pt = e => { const r = c.getBoundingClientRect(); return [+((e.clientX - r.left) / r.width).toFixed(3), +((e.clientY - r.top) / r.height).toFixed(3)]; };
+    c.addEventListener('pointerdown', e => { if (!dg || dg.dr !== me || dg.win) return; e.preventDefault(); dgCur = [pt(e)]; });
+    c.addEventListener('pointermove', e => { if (dgCur) { dgCur.push(pt(e)); dgDraw(); } });
+    const end = () => { if (!dgCur) return; if (dgCur.length > 1) { dg.strokes.push(dgCur.slice(0, 200)); send({ t: 'dgs', rid: dg.rid, p: dgCur.slice(0, 200) }); } dgCur = null; dgDraw(); };
+    c.addEventListener('pointerup', end); c.addEventListener('pointerleave', end); })();
+  $('dgGo').onclick = () => {
+    if (!dg || dg.win) return; const g = $('dgIn').value.trim().toLowerCase(); if (!g) return; $('dgIn').value = '';
+    if (g === dg.w) { dg.win = me; jset('dgScore', jget('dgScore', 0) + 1); send({ t: 'dgw', rid: dg.rid, by: me, g }); heartRain(); dgRender(); }
+    else { send({ t: 'dgg', rid: dg.rid, g: g.slice(0, 30) }); toast('❌ Nahi — dobara try karein'); }
+  };
+
+  // ---------- 🧩 Mil kar paheli (each sees a different clue) ----------
+  const PZ = [['Mere daant hain magar main kha nahi sakti', 'Baalon mein phirti hoon', ['kanghi', 'comb']], ['Jitna zyada lo, utna peeche chhorte jao', 'Raste par nishaan bante hain', ['qadam', 'kadam', 'footsteps', 'qadmon']], ['Mere paas sheher hain par ghar nahi', 'Diwaar par latakta hoon, safar mein kaam aata hoon', ['naqsha', 'map']], ['Main bolta nahi par sab ki awaz dohrata hoon', 'Pahaaron mein milta hoon', ['goonj', 'echo']], ['Jitna sukhao utna geela hota hoon', 'Naha kar mujhe dhoondte ho', ['tolia', 'towel', 'tauliya']], ['Mere haath hain par taali nahi bajata', 'Deewar par tik tik karta hoon', ['ghari', 'gharri', 'clock']], ['Raat ko aata hoon, bina bulaye', 'Din mein sooraj mujhe chhupa deta hai', ['taare', 'tara', 'taara', 'stars', 'star']], ['Mujhe todo to kaam aata hoon', 'Naashte mein ubla ya fry', ['anda', 'egg']], ['Main upar jata hoon par kabhi neeche nahi aata', 'Har saal barhti hai', ['umar', 'umr', 'age']], ['Mere andar chabiyan hain par koi taala nahi khulta', 'Ungliyon se mujh par likhte ho', ['keyboard']], ['Pani mein paida, pani mein mar jaun', 'Khane mein namkeen ho jata hai', ['namak', 'salt']], ['Mere paas ek aankh hai par dekh nahi sakti', 'Darzi mere bina kaam nahi karta', ['sui', 'suee', 'needle']], ['Jab bolo mera naam, main toot jaun', 'Main chup ka doosra naam hoon', ['khamoshi', 'khamooshi', 'silence']], ['Hara hoon, pinjre mein rehta hoon', 'Mitthu mian kehte ho', ['tota', 'tota', 'parrot']], ['Aag mein jalun to roshni doon', 'Shaadi aur birthday par sajti hoon', ['mombatti', 'candle']]];
+  let pz = null;
+  function pzRender() {
+    $('pzRow').classList.toggle('hide', !pz || !!pz.win);
+    if (!pz) { $('pzClue').textContent = 'Naya dabayein — aap dono ko alag alag ishara milega. Baat karke jawab dhoondein!'; return; }
+    const q = PZ[pz.i], mine = pz.st === me ? q[0] : q[1];
+    $('pzClue').innerHTML = pz.win ? '🎉 Hal ho gaya: <b>' + esc2(q[2][0]) + '</b> (' + esc2(pz.win) + ')' : '🔎 Aap ka ishara: <b>' + esc2(mine) + '</b><br><small>' + esc2(partnerName) + ' ke paas doosra ishara hai — unse poochein!</small>';
+  }
+  $('pzNew').onclick = () => { const done = jget('pzDone', []); const left = PZ.map((_, i) => i).filter(i => !done.includes(i)); pz = { i: left.length ? pick(left) : Math.floor(Math.random() * PZ.length), st: me, win: '' }; send({ t: 'pz', s: pz }); pzRender(); };
+  $('pzGo').onclick = () => { if (!pz || pz.win) return; const g = $('pzIn').value.trim().toLowerCase(); $('pzIn').value = ''; if (!g) return;
+    if (PZ[pz.i][2].includes(g)) { pz.win = myName(); jset('pzDone', [...new Set([...jget('pzDone', []), pz.i])]); send({ t: 'pz', s: pz }); heartRain(); pzRender(); } else toast('❌ Nahi — ishare milayein'); };
+
+  // ---------- 🔤 Roz ka lafz (daily 5-letter word, both get the same) ----------
+  const WD = ['PYAAR', 'KHUSH', 'SUBAH', 'DUNYA', 'SAMAA', 'DOSTI', 'KHAAB', 'BAHAR', 'SHAAM', 'BADAL', 'HAWAA', 'NAZAR', 'SAFAR', 'GHAZAL', 'ROSHN', 'APPLE', 'HEART', 'SMILE', 'HAPPY', 'LIGHT', 'DREAM', 'PEACE', 'HOUSE', 'WATER', 'CLOUD', 'TRAIN', 'BREAD', 'MANGO', 'PLANT', 'SWEET', 'MUSIC', 'NIGHT', 'STONE', 'RIVER', 'TIGER', 'GRAPE', 'HONEY', 'LEMON', 'OCEAN', 'QUEEN'].filter(w => w.length === 5);
+  const wdWord = () => WD[dayNum() % WD.length];
+  function wdScore(g, w) { const r = Array(5).fill('b'), left = {}; for (let i = 0; i < 5; i++) { if (g[i] === w[i]) r[i] = 'g'; else left[w[i]] = (left[w[i]] || 0) + 1; } for (let i = 0; i < 5; i++) if (r[i] !== 'g' && left[g[i]]) { r[i] = 'y'; left[g[i]]--; } return r.join(''); }
+  function wdState(k) { const s = jget(k, null); return s && s.day === dayNum() ? s : { day: dayNum(), rows: [], done: false, ok: false }; }
+  function wdGrid(s, showLetters) { return '<div class="wd-grid">' + Array.from({ length: 6 }, (_, i) => { const r = s.rows[i]; return '<div>' + Array.from({ length: 5 }, (_, j) => '<i class="' + (r ? r.p[j] : '') + '">' + (r && showLetters ? r.g[j] : '') + '</i>').join('') + '</div>'; }).join('') + '</div>'; }
+  function wdRender() {
+    const s = wdState('wdMe'), t = wdState('wdThem');
+    $('wdMine').innerHTML = wdGrid(s, true); $('wdTheirs').innerHTML = wdGrid(t, false);
+    $('wdThemTxt').textContent = partnerName + (t.done ? (t.ok ? ' ne ' + t.rows.length + '/6 mein kar liya ✓' : ' is dafa reh gaye') : t.rows.length ? ' khel rahe hain…' : ' ne abhi nahi khela');
+    $('wdRow').classList.toggle('hide', s.done);
+    $('wdTxt').textContent = s.done ? (s.ok ? '🎉 Aap ne ' + s.rows.length + '/6 mein kar liya!' : '😅 Aaj ka lafz tha: ' + wdWord()) : 'Aaj ka 5 harfi lafz (English ya Roman Urdu) — 6 koshishein';
+  }
+  $('wdGo').onclick = () => { const s = wdState('wdMe'); if (s.done) return; const g = $('wdIn').value.trim().toUpperCase().replace(/[^A-Z]/g, ''); if (g.length !== 5) { toast('Poore 5 harf likhein'); return; } $('wdIn').value = '';
+    const p = wdScore(g, wdWord()); s.rows.push({ g, p }); s.ok = p === 'ggggg'; s.done = s.ok || s.rows.length >= 6; jset('wdMe', s); send({ t: 'wd', day: s.day, rows: s.rows.map(r => ({ p: r.p })), done: s.done, ok: s.ok }); if (s.ok) heartRain(); wdRender(); };
+
+  // ---------- 📘 Saath seekho (Quran ke alfaaz) ----------
+  const LR = [['رَبّ', 'Rabb', 'Paalne wala'], ['رَحْمٰن', 'Rahmaan', 'Bohat meharbaan'], ['عِلْم', 'Ilm', 'Ilm / jaanna'], ['صَبْر', 'Sabr', 'Sabr'], ['شُكْر', 'Shukr', 'Shukriya'], ['جَنَّة', 'Jannah', 'Bagh / Jannat'], ['نُور', 'Noor', 'Roshni'], ['قَلْب', 'Qalb', 'Dil'], ['سَلَام', 'Salaam', 'Salamti'], ['كِتَاب', 'Kitaab', 'Kitaab'], ['أَرْض', 'Ard', 'Zameen'], ['سَمَاء', 'Samaa', 'Aasmaan'], ['مَاء', 'Maa', 'Paani'], ['شَمْس', 'Shams', 'Sooraj'], ['قَمَر', 'Qamar', 'Chaand'], ['نَجْم', 'Najm', 'Sitara'], ['يَوْم', 'Yaum', 'Din'], ['لَيْل', 'Lail', 'Raat'], ['إِنْسَان', 'Insaan', 'Insaan'], ['حَيَاة', 'Hayaat', 'Zindagi'], ['حَقّ', 'Haq', 'Sach'], ['خَيْر', 'Khair', 'Bhalai'], ['رَحْمَة', 'Rahmah', 'Rehmat'], ['هُدًى', 'Huda', 'Hidayat'], ['تَقْوَى', 'Taqwa', 'Allah ka dar / parhezgari'], ['تَوْبَة', 'Taubah', 'Tauba'], ['أَجْر', 'Ajr', 'Badla / sawaab'], ['صِدْق', 'Sidq', 'Sachai'], ['أَمَانَة', 'Amaanah', 'Amaanat'], ['زَوْج', 'Zauj', 'Jeevan saathi'], ['بَيْت', 'Bait', 'Ghar'], ['حُبّ', 'Hubb', 'Mohabbat'], ['جَمِيل', 'Jameel', 'Khoobsurat'], ['دُعَاء', "Du'aa", 'Dua / pukaar'], ['سَكِينَة', 'Sakeenah', 'Sukoon'], ['مَوَدَّة', 'Mawaddah', 'Pyaar'], ['أُمّ', 'Umm', 'Maa'], ['أَب', 'Ab', 'Baap'], ['شَجَرَة', 'Shajarah', 'Darakht'], ['طَرِيق', 'Tareeq', 'Raasta']];
+  let lrQ = null;
+  function lrDay() { const d = dayNum(), out = []; for (let i = 0; i < 5; i++) out.push((d * 5 + i * 7) % LR.length); return out; }
+  function lrRender() {
+    const s = jget('lrMe', {}), t = jget('lrThem', {}), today = dayNum(), qs = lrDay();
+    const wordList = qs.map(i => '<span><b class="ar">' + LR[i][0] + '</b> ' + LR[i][1] + ' — ' + LR[i][2] + '</span>').join('');
+    $('lrWords').innerHTML = wordList;
+    $('lrThem').textContent = t.day === today ? partnerName + ': ' + t.sc + '/5 ✓' : partnerName + ' ne aaj quiz nahi di';
+    if (s.day === today && !lrQ) { $('lrQuiz').innerHTML = '<b>Aap: ' + s.sc + '/5</b> ' + (s.sc === 5 ? '🌟' : '') + '<small> — kal naye alfaaz</small>'; $('lrStart').classList.add('hide'); return; }
+    $('lrStart').classList.toggle('hide', !!lrQ);
+    if (!lrQ) { $('lrQuiz').innerHTML = ''; return; }
+    const i = qs[lrQ.n], opts = [LR[i][2]]; while (opts.length < 4) { const o = pick(LR)[2]; if (!opts.includes(o)) opts.push(o); } opts.sort(() => Math.random() - .5);
+    $('lrQuiz').innerHTML = '<div class="lr-q"><b class="ar">' + LR[i][0] + '</b> <small>(' + LR[i][1] + ') — ' + (lrQ.n + 1) + '/5</small></div>';
+    opts.forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tot-opt'; b.textContent = o; b.onclick = () => { const ok = o === LR[i][2]; if (ok) lrQ.sc++; toast(ok ? '✓ Sahi!' : '✗ ' + LR[i][2]); lrQ.n++; if (lrQ.n >= 5) { const r = { day: today, sc: lrQ.sc }; jset('lrMe', r); send({ t: 'lr', r }); lrQ = null; } lrRender(); }; $('lrQuiz').appendChild(b); });
+  }
+  $('lrStart').onclick = () => { lrQ = { n: 0, sc: 0 }; lrRender(); };
+
+  // ---------- 🔲 Dots and boxes (4×4 boxes) ----------
+  const DBN = 4; let dbs = null;
+  function dbNew() { return { a: me, h: Array((DBN + 1) * DBN).fill(0), v: Array(DBN * (DBN + 1)).fill(0), b: Array(DBN * DBN).fill(0), turn: 1, n: 0 }; }
+  const dbMine = () => dbs ? (dbs.a === me ? 1 : 2) : 1;
+  function dbRender() {
+    const g = $('dbBoard'); const S = 300, P = 20, step = (S - 2 * P) / DBN; let svg = '<svg viewBox="0 0 ' + S + ' ' + S + '">';
+    const s = dbs || dbNew(), col = o => o === 1 ? '#e53950' : o === 2 ? '#3b6fe0' : '';
+    s.b.forEach((o, i) => { if (o) svg += '<rect x="' + (P + (i % DBN) * step + 3) + '" y="' + (P + Math.floor(i / DBN) * step + 3) + '" width="' + (step - 6) + '" height="' + (step - 6) + '" rx="6" fill="' + col(o) + '" opacity=".25"/>'; });
+    s.h.forEach((o, i) => { const r = Math.floor(i / DBN), c = i % DBN; svg += '<line data-k="h' + i + '" x1="' + (P + c * step) + '" y1="' + (P + r * step) + '" x2="' + (P + (c + 1) * step) + '" y2="' + (P + r * step) + '" stroke="' + (col(o) || '#0001') + '" stroke-width="' + (o ? 6 : 14) + '" stroke-linecap="round"/>'; });
+    s.v.forEach((o, i) => { const r = Math.floor(i / (DBN + 1)), c = i % (DBN + 1); svg += '<line data-k="v' + i + '" x1="' + (P + c * step) + '" y1="' + (P + r * step) + '" x2="' + (P + c * step) + '" y2="' + (P + (r + 1) * step) + '" stroke="' + (col(o) || '#0001') + '" stroke-width="' + (o ? 6 : 14) + '" stroke-linecap="round"/>'; });
+    for (let r = 0; r <= DBN; r++) for (let c = 0; c <= DBN; c++) svg += '<circle cx="' + (P + c * step) + '" cy="' + (P + r * step) + '" r="5" fill="#2b2d6e"/>';
+    g.innerHTML = svg + '</svg>';
+    g.querySelectorAll('line').forEach(l => l.onclick = () => dbMove(l.dataset.k));
+    const m1 = s.b.filter(x => x === 1).length, m2 = s.b.filter(x => x === 2).length, mine = dbMine();
+    $('dbTxt').textContent = !dbs ? 'Naya khel dabayein. Lakeer lagayein — dabba band karein to aap ka, aur ek aur baari.' : (m1 + m2 === DBN * DBN) ? ((mine === 1 ? m1 : m2) > (mine === 1 ? m2 : m1) ? '🎉 Aap jeet gaye ' : (m1 === m2 ? '🤝 Barabar ' : '😅 ' + partnerName + ' jeet gaye ')) + m1 + '–' + m2 : (s.turn === mine ? 'Aap ki baari' : partnerName + ' ki baari…') + ' · 🔴 ' + m1 + ' – 🔵 ' + m2;
+  }
+  function dbMove(k) {
+    if (!dbs || dbs.turn !== dbMine()) return; const arr = k[0] === 'h' ? dbs.h : dbs.v, i = +k.slice(1); if (arr[i]) return; arr[i] = dbMine();
+    let got = false; for (let bi = 0; bi < DBN * DBN; bi++) { if (dbs.b[bi]) continue; const r = Math.floor(bi / DBN), c = bi % DBN; if (dbs.h[r * DBN + c] && dbs.h[(r + 1) * DBN + c] && dbs.v[r * (DBN + 1) + c] && dbs.v[r * (DBN + 1) + c + 1]) { dbs.b[bi] = dbMine(); got = true; } }
+    if (!got) dbs.turn = dbs.turn === 1 ? 2 : 1; dbs.n++; send({ t: 'db', s: dbs }); vib(15); dbRender();
+  }
+  $('dbNew').onclick = () => { dbs = dbNew(); dbs.n = 1; send({ t: 'db', s: dbs }); dbRender(); };
+
+  // ---------- 🃏 Memory match ----------
+  const MM_E = ['🌙', '🌹', '☕', '🕌', '🎁', '💍', '🍰', '🦋'];
+  let mm = null, mmBusy = false;
+  const mmMine = () => mm ? (mm.a === me ? 0 : 1) : 0;
+  function mmRender() {
+    const g = $('mmBoard'); g.innerHTML = '';
+    (mm ? mm.c : Array(16).fill('')).forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; const open = mm && (mm.got[i] >= 0 || mm.up.includes(i)); b.className = 'mm-c' + (open ? ' up' : '') + (mm && mm.got[i] >= 0 ? (mm.got[i] === mmMine() ? ' mine' : ' theirs') : ''); b.textContent = open ? e : '❔'; b.onclick = () => mmFlip(i); g.appendChild(b); });
+    if (!mm) { $('mmTxt').textContent = 'Naya khel dabayein — jode milayein, jo zyada jode banaye woh jeete.'; return; }
+    const sc = [0, 1].map(p => mm.got.filter(x => x === p).length / 2), mine = mmMine();
+    $('mmTxt').textContent = mm.got.every(x => x >= 0) ? (sc[mine] > sc[1 - mine] ? '🎉 Aap jeet gaye ' : sc[mine] === sc[1 - mine] ? '🤝 Barabar ' : '😅 ' + partnerName + ' jeet gaye ') + sc[mine] + '–' + sc[1 - mine] : (mm.turn === mine ? 'Aap ki baari' : partnerName + ' ki baari…') + ' · Aap ' + sc[mine] + ' – ' + sc[1 - mine];
+  }
+  function mmFlip(i) {
+    if (!mm || mmBusy || mm.turn !== mmMine() || mm.got[i] >= 0 || mm.up.includes(i)) return;
+    mm.up.push(i); mm.n++; send({ t: 'mm', s: mm }); mmRender();
+    if (mm.up.length === 2) { const [x, y] = mm.up; mmBusy = true;
+      setTimeout(() => { mmBusy = false; if (mm.c[x] === mm.c[y]) { mm.got[x] = mm.got[y] = mmMine(); vib(30); } else mm.turn = 1 - mm.turn; mm.up = []; mm.n++; send({ t: 'mm', s: mm }); mmRender(); }, 900); }
+  }
+  $('mmNew').onclick = () => { const c = [...MM_E, ...MM_E].sort(() => Math.random() - .5); mm = { a: me, c, got: Array(16).fill(-1), up: [], turn: 0, n: 1 }; send({ t: 'mm', s: mm }); mmRender(); };
+
+  // ---------- 🐍 Saanp seerhi ----------
+  const SL = { 4: 25, 13: 46, 33: 49, 42: 63, 50: 69, 62: 81, 74: 92, 27: 5, 40: 3, 43: 18, 54: 31, 66: 45, 76: 58, 89: 53, 99: 41 };
+  let sl = null;
+  const slMine = () => sl ? (sl.a === me ? 0 : 1) : 0;
+  function slRender() {
+    const g = $('slBoard'); g.innerHTML = '';
+    for (let r = 9; r >= 0; r--) for (let k = 0; k < 10; k++) { const c = r % 2 ? 9 - k : k, n = r * 10 + c + 1; const d = document.createElement('i'); const to = SL[n]; d.className = to ? (to > n ? 'lad' : 'snk') : ''; d.innerHTML = '<small>' + n + '</small>' + (to ? (to > n ? '🪜' : '🐍') : '') + (sl && sl.p[0] === n ? '<b class="r"></b>' : '') + (sl && sl.p[1] === n ? '<b class="y"></b>' : ''); g.appendChild(d); }
+    if (!sl) { $('slTxt').textContent = 'Naya khel dabayein — 🪜 upar le jaati hai, 🐍 neeche. Pehle 100 par jeet!'; $('slDie').disabled = true; return; }
+    const mine = slMine(); $('slDie').disabled = sl.win >= 0 || sl.turn !== mine; $('slDie').textContent = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][sl.d || 0];
+    $('slTxt').textContent = sl.win >= 0 ? (sl.win === mine ? '🎉 Aap jeet gaye!' : '😅 ' + partnerName + ' jeet gaye!') : (sl.turn === mine ? 'Aap ki baari — 🎲 dabayein' : partnerName + ' ki baari…') + ' · Aap ' + (sl.p[mine] || 0) + ' · ' + partnerName + ' ' + (sl.p[1 - mine] || 0) + (sl.msg ? ' · ' + sl.msg : '');
+  }
+  $('slNew').onclick = () => { sl = { a: me, p: [0, 0], turn: 0, d: 0, win: -1, n: 1, msg: '' }; send({ t: 'sl', s: sl }); slRender(); };
+  $('slDie').onclick = () => { if (!sl || sl.win >= 0 || sl.turn !== slMine()) return; const m = slMine(), d = 1 + Math.floor(Math.random() * 6); sl.d = d; let p = sl.p[m] + d; sl.msg = '';
+    if (p > 100) { p = sl.p[m]; sl.msg = 'poora number chahiye'; } else if (SL[p]) { sl.msg = SL[p] > p ? '🪜 upar!' : '🐍 neeche!'; p = SL[p]; }
+    sl.p[m] = p; if (p === 100) { sl.win = m; heartRain(); } if (d !== 6 && sl.win < 0) sl.turn = 1 - m; sl.n++; vib(20); send({ t: 'sl', s: sl }); slRender(); };
+
+  // ---------- 🍿 Movie swipe ----------
+  const SW_RECS = ['Humsafar', 'Zindagi Gulzar Hai', 'Parizaad', 'Tere Bin', 'Kabhi Main Kabhi Tum', 'Sunn Mere Dil', 'Jo Bichar Gaye', 'Bin Roye', 'Mere Humsafar', 'Ishq Murshid', 'Khuda Aur Muhabbat', 'Dastaan', 'Suno Chanda', 'Ehd-e-Wafa', 'The Legend of Maula Jatt', 'Jawani Phir Nahi Ani', 'Punjab Nahi Jaungi', 'Ertugrul (Urdu)', 'Kurulus Osman (Urdu)', 'Sang-e-Mah', 'Meri Zaat Zarra-e-Benishan', 'Ghar Titli Ka Par'];
+  function swPool() { const out = []; (typeof wl !== 'undefined' ? wl : []).forEach(it => out.push({ k: 'u:' + it.url.slice(0, 200), ti: it.title || hostOf(it.url), url: it.url })); SW_RECS.forEach(t => out.push({ k: 'r:' + t, ti: t })); return out; }
+  function swRender() {
+    const mine = jget('swMine', {}), them = jget('swThem', {}), pool = swPool();
+    const next = pool.find(x => !(x.k in mine)); const box = $('swCardBox');
+    box.innerHTML = next ? '<div class="sw-card"><small>' + (next.url ? '📌 Dekhni hai list se' : '💡 Mashwara') + '</small><b>' + esc2(next.ti) + '</b>' + (next.k in them ? '<small>' + esc2(partnerName) + ' vote de chuke 🤫</small>' : '') + '</div>' : '<div class="wl-empty">Sab dekh liye! "Dekhni hai" mein aur videos save karein.</div>';
+    $('swYes').disabled = $('swNo').disabled = !next; box.dataset.k = next ? next.k : '';
+    const matches = pool.filter(x => mine[x.k] && them[x.k]); const ml = $('swMatches'); ml.innerHTML = matches.length ? '<b>💞 Match:</b>' : '';
+    matches.forEach(x => { const d = document.createElement('div'); d.className = 'mem-it'; d.innerHTML = '🍿 <b>' + esc2(x.ti) + '</b>'; if (x.url) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = '▶️ Saath dekho'; b.onclick = () => { setTab('watch'); $('url').value = x.url; $('load').click(); }; d.appendChild(b); } ml.appendChild(d); });
+  }
+  function swVote(y) { const k = $('swCardBox').dataset.k; if (!k) return; const mine = jget('swMine', {}); mine[k] = y; jset('swMine', mine); send({ t: 'sw', k, y }); if (y && jget('swThem', {})[k]) { toast('💞 Match! Dono dekhna chahte hain'); heartRain(); } swRender(); }
+  $('swYes').onclick = () => swVote(true); $('swNo').onclick = () => swVote(false);
+  $('swReset').onclick = () => { if (!confirm('Apne saare swipe mita kar dobara shuru karein?')) return; jset('swMine', {}); send({ t: 'sw', reset: 1 }); swRender(); };
+
+  // ---------- 📖 Saath parho ----------
+  let rd = jget('rd', null), rdFollow = true, rdScrollT = 0, rdQuiet = 0;
+  function rdRender() {
+    $('rdSetup').classList.toggle('hide', !!rd); $('rdBox').classList.toggle('hide', !rd); $('rdBar').classList.toggle('hide', !rd);
+    if (!rd) return; $('rdTi').textContent = rd.ti || 'Saath parh rahe hain';
+    const box = $('rdBox'); box.innerHTML = '';
+    rd.tx.split(/\n\s*\n|\n/).filter(p => p.trim()).slice(0, 400).forEach((p, i) => { const el = document.createElement('p'); el.textContent = p; if ((rd.hl || []).includes(i)) el.className = 'hl'; el.onclick = () => { const hl = new Set(rd.hl || []); hl.has(i) ? hl.delete(i) : hl.add(i); rd.hl = [...hl]; jset('rd', rd); send({ t: 'rdh', rid: rd.rid, hl: rd.hl }); rdRender(); }; box.appendChild(el); });
+  }
+  $('rdGo').onclick = () => { const tx = $('rdIn').value.trim().slice(0, 15000); if (tx.length < 20) { toast('Thora lamba text paste karein'); return; } rd = { rid: memId(), ti: ($('rdTiIn').value.trim() || 'Saath parhna').slice(0, 60), tx, hl: [], by: me }; jset('rd', rd); send({ t: 'rd', s: rd }); $('rdIn').value = ''; rdRender(); toast('📖 ' + partnerName + ' ke paas bhi khul gaya'); };
+  $('rdEnd').onclick = () => { rd = null; jset('rd', null); send({ t: 'rd', s: null }); rdRender(); };
+  $('rdFollow').onclick = () => { rdFollow = !rdFollow; $('rdFollow').textContent = rdFollow ? '🔗 Saath scroll: on' : '🔗 Saath scroll: off'; };
+  $('rdBox').addEventListener('scroll', () => { if (!rd || Date.now() < rdQuiet) return; clearTimeout(rdScrollT); rdScrollT = setTimeout(() => { const b = $('rdBox'); send({ t: 'rds', rid: rd.rid, p: +(b.scrollTop / Math.max(1, b.scrollHeight - b.clientHeight)).toFixed(4) }); }, 250); });
+
+  // ---------- ✍️ "bol rahe hain" + header hint ----------
+  let typHeadT = 0;
+  function typHead(who, what) { const el = $('partnerTxt'); if (!el) return; window.__typUntil = Date.now() + 4000; if (!el.dataset.keep) el.dataset.keep = el.textContent; el.textContent = who + ' ' + what + '…'; clearTimeout(typHeadT); typHeadT = setTimeout(() => { window.__typUntil = 0; if (el.dataset.keep) { el.textContent = el.dataset.keep; delete el.dataset.keep; } }, 4000); }
+
+  // ---------- ⏰ Jagao ----------
+  const hasNative = k => !!(window.Android && typeof Android[k] === 'function');
+  function alDefault(kind) {
+    const d = new Date(), z = (h2, m2, plusDay) => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (plusDay ? 1 : 0), h2, m2); if (t < d) t.setDate(t.getDate() + 1); return t; };
+    let t, msg;
+    const rz = (() => { try { return JSON.parse(store.getItem('rzTimes') || 'null'); } catch (e) { return null; } })();
+    if (kind === 'sehri') { t = z(4, 0); msg = 'Utho, sehri ka waqt hai 🌙'; if (rz && rz.Fajr) { const [hh, mm] = rz.Fajr.split(':').map(Number); t = z(hh, mm); t.setMinutes(t.getMinutes() - 45); if (t < d) t.setDate(t.getDate() + 1); } }
+    else if (kind === 'tahajjud') { t = z(3, 30); msg = 'Tahajjud ka waqt ✨ — dua mein yaad rakhna'; }
+    else if (kind === 'fajr') { t = z(5, 0); msg = 'Fajr ka waqt 🕌'; if (rz && rz.Fajr) { const [hh, mm] = rz.Fajr.split(':').map(Number); t = z(hh, mm); } }
+    else { t = z(7, 0); msg = 'Subah bakhair ☀️ utho!'; }
+    const pad = n => String(n).padStart(2, '0');
+    $('alAt').value = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' + pad(t.getHours()) + ':' + pad(t.getMinutes()); $('alMsg').value = msg;
+  }
+  document.querySelectorAll('#alarmCard [data-al]').forEach(b => b.onclick = () => alDefault(b.dataset.al));
+  function alRender() {
+    const L = jget('alSet', []).filter(a => a.at > Date.now()); jset('alSet', L); const box = $('alList'); box.innerHTML = L.length ? '' : empty('Koi alarm nahi laga');
+    L.sort((a, b) => a.at - b.at).forEach(a => { const d = document.createElement('div'); d.className = 'mem-it mine'; d.innerHTML = '⏰ <b>' + fmtAt(a.at) + '</b><small>' + esc2(a.msg || '') + (a.st ? ' · ' + esc2(a.st) : '') + '</small>'; const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.onclick = () => { send({ t: 'alarm', rid: a.rid, off: true }); jset('alSet', jget('alSet', []).filter(y => y.rid !== a.rid)); alRender(); toast('Alarm hata diya'); }; d.appendChild(x); box.appendChild(d); });
+  }
+  $('alSet').onclick = () => { const at = new Date($('alAt').value).getTime(); if (!(at > Date.now() + 30000)) { toast('Aane wala waqt chunein'); return; } const rid = memId().replace(/[^A-Za-z0-9]/g, '').slice(0, 20) || String(Date.now()); const msg = $('alMsg').value.trim().slice(0, 60);
+    send({ t: 'alarm', rid, at, msg }); const L = jget('alSet', []); L.push({ rid, at, msg }); jset('alSet', L); alRender(); toast('⏰ ' + partnerName + ' ka alarm laga diya — ' + fmtAt(at)); };
+  // ---------- ✏️ Widget doodle ----------
+  let wdStrokes = [], wdCur = null, wdCol = '#C2185B';
+  ['#C2185B', '#4A4FD8', '#2E7D32', '#F57C00', '#212121'].forEach((c, k) => { const e = document.createElement('i'); e.style.background = c; if (!k) e.className = 'on'; e.onclick = () => { wdCol = c; $('wdCols').querySelectorAll('i').forEach(z => z.classList.toggle('on', z === e)); wdPaint(); }; $('wdCols').appendChild(e); });
+  function wdPaint() { const c = $('wdCanvas'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.lineWidth = 6; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = wdCol; wdStrokes.concat(wdCur ? [wdCur] : []).forEach(s => { x.beginPath(); s.forEach(([px, py], k) => k ? x.lineTo(px * c.width, py * c.height) : x.moveTo(px * c.width, py * c.height)); x.stroke(); }); }
+  (() => { const c = $('wdCanvas'); const pt = e => { const r2 = c.getBoundingClientRect(); return [+((e.clientX - r2.left) / r2.width).toFixed(3), +((e.clientY - r2.top) / r2.height).toFixed(3)]; };
+    c.addEventListener('pointerdown', e => { e.preventDefault(); wdCur = [pt(e)]; }); c.addEventListener('pointermove', e => { if (wdCur) { wdCur.push(pt(e)); wdPaint(); } });
+    const end = () => { if (wdCur && wdCur.length > 1 && wdStrokes.length < 60) wdStrokes.push(wdCur.slice(0, 250)); wdCur = null; wdPaint(); }; c.addEventListener('pointerup', end); c.addEventListener('pointerleave', end); })();
+  $('wdClr').onclick = () => { wdStrokes = []; wdPaint(); };
+  $('wdSend').onclick = () => { if (!wdStrokes.length) { toast('Pehle kuch banayein'); return; } send({ t: 'wdoodle', s: wdStrokes, c: wdCol }); toast('✏️ ' + partnerName + ' ki home screen par bhej diya'); };
+  // ---------- 🌙 Sirf awaz / 😴 neend call ----------
+  let audOv = null, sleepEndT = 0;
+  function audOn(kind) {
+    if (audOv) return; audOv = document.createElement('div'); audOv.className = 'aud-ov';
+    audOv.innerHTML = kind === 'call' ? '<div><b>😴</b>Neend wali call chal rahi hai<br><small id="slpLeft"></small><br><br>Wapas aane ke liye do dafa tap karein</div>' : '<div><b>🌙</b>Sirf awaz — screen kaali hai, awaz chal rahi hai<br><br>Wapas aane ke liye do dafa tap karein</div>';
+    audOv.ondblclick = audOff; let lastTap = 0; audOv.onclick = () => { if (Date.now() - lastTap < 400) audOff(); lastTap = Date.now(); };
+    document.body.appendChild(audOv); if (hasNative('dim')) Android.dim(true);
+  }
+  function audOff() { if (!audOv) return; audOv.remove(); audOv = null; clearInterval(sleepEndT); if (hasNative('dim')) Android.dim(false); }
+  $('audBtn').onclick = () => audOn('aud');
+  $('callSleep').onclick = () => {
+    const ch = prompt('Kitni der baad call khud band ho? (ghante, jaise 2) — ya "fajr"', '2'); if (ch == null) return;
+    let end; const rz = (() => { try { return JSON.parse(store.getItem('rzTimes') || 'null'); } catch (e) { return null; } })();
+    if (/fajr/i.test(ch) && rz && rz.Fajr) { const [hh, mm] = rz.Fajr.split(':').map(Number); const t = new Date(); t.setHours(hh, mm, 0, 0); if (t < new Date()) t.setDate(t.getDate() + 1); end = t.getTime(); }
+    else end = Date.now() + Math.max(0.25, Math.min(10, parseFloat(ch) || 2)) * 36e5;
+    audOn('call'); toast('😴 Neend mode — call ' + fmtAt(end) + ' par khud band hogi');
+    sleepEndT = setInterval(() => { const left = end - Date.now(); const el = document.getElementById('slpLeft'); if (el) el.textContent = 'Band hogi: ' + fmtAt(end); if (left <= 0) { clearInterval(sleepEndT); try { endCall(true); } catch (e) { } audOff(); } }, 15000);
+  };
+  setInterval(() => { $('callSleep').classList.toggle('hide', $('callMute').classList.contains('hide')); if (audOv && $('callMute').classList.contains('hide') && audOv.textContent.includes('Neend')) audOff(); }, 1500);
+  // ---------- 🌅 jag gaye / so gaye ----------
+  (() => { const ok = hasNative('bgPref'); $('presOn').disabled = !ok; $('presNote').textContent = ok ? '' : 'Iske liye app ka naya version (v13) chahiye.'; try { if (ok) $('presOn').checked = Android.bgPrefGet('autoPres'); } catch (e) { }
+    $('presOn').onchange = () => { if (hasNative('bgPref')) Android.bgPref('autoPres', $('presOn').checked); toast($('presOn').checked ? '🌅 On — partner ko khud pata chalega' : 'Band kar diya'); }; })();
+
+  // ---------- incoming ----------
+  function onF18(m, who) {
+    switch (m.t) {
+      case 'alarm': if (m.off) { toast('⏰ ' + who + ' ne alarm hata diya'); return true; } if (m.at > Date.now()) { log('⏰ ' + who + ' ne aap ke liye alarm lagaya: ' + fmtAt(+m.at)); toast('⏰ ' + who + ' aap ko ' + fmtAt(+m.at) + ' par jagayenge' + (hasNative('bgPref') ? '' : ' — iske liye app update karein')); } return true;
+      case 'pres': { const T2 = { awake: '☀️ ' + who + ' jaag gaye', sleep: '🌙 ' + who + ' so gaye', woke: '⏰✓ ' + who + ' alarm se uth gaye', snooze: '😴 ' + who + ' ne 5 minute aur maange', missed: '😅 ' + who + ' alarm par nahi uthe' }[m.k]; if (T2) { log(T2); toast(T2); if (m.rid) { const L = jget('alSet', []); const a = L.find(x => x.rid === m.rid); if (a) { a.st = T2; jset('alSet', L); alRender(); } } } return true; }
+      case 'wdoodle': toast('✏️ ' + who + ' ne aap ki home screen par doodle bheja'); return true;
+      case 'dg': if (m.s && typeof m.s.w === 'string' && Array.isArray(m.s.strokes) && DG_WORDS.includes(m.s.w)) { const fresh = !dg || dg.rid !== m.s.rid; dg = { rid: String(m.s.rid), dr: String(m.s.dr), w: m.s.w, strokes: m.s.strokes.slice(0, 300), win: String(m.s.win || '') }; if (fresh && tab !== 'play') toast('🎨 ' + who + ' drawing bana rahe hain — pehchano!'); dgRender(); } return true;
+      case 'dgs': if (dg && m.rid === dg.rid && Array.isArray(m.p)) { dg.strokes.push(m.p.slice(0, 200)); dgDraw(); } return true;
+      case 'dgg': if (dg && m.rid === dg.rid && dg.dr === me) toast('🤔 ' + who + ': "' + String(m.g || '').slice(0, 30) + '"'); return true;
+      case 'dgw': if (dg && m.rid === dg.rid) { dg.win = String(m.by); heartRain(); toast('🎉 ' + who + ' ne pehchan liya!'); dgRender(); } return true;
+      case 'pz': if (m.s && Number.isInteger(m.s.i) && PZ[m.s.i]) { const fresh = !pz || pz.i !== m.s.i || pz.st !== m.s.st; pz = { i: m.s.i, st: String(m.s.st), win: String(m.s.win || '').slice(0, 30) }; if (pz.win) { jset('pzDone', [...new Set([...jget('pzDone', []), pz.i])]); heartRain(); } else if (fresh && tab !== 'play') toast('🧩 ' + who + ' ne paheli shuru ki'); pzRender(); } return true;
+      case 'wd': if (m.day === dayNum() && Array.isArray(m.rows)) { jset('wdThem', { day: m.day, rows: m.rows.slice(0, 6).map(r => ({ p: String(r.p || '').replace(/[^gyb]/g, '').slice(0, 5) })), done: !!m.done, ok: !!m.ok }); wdRender(); } return true;
+      case 'lr': if (m.r && m.r.day === dayNum()) { jset('lrThem', { day: m.r.day, sc: Math.max(0, Math.min(5, m.r.sc | 0)) }); lrRender(); } return true;
+      case 'db': { const s = m.s; if (!s || !Array.isArray(s.h) || s.h.length !== (DBN + 1) * DBN || !Array.isArray(s.v) || !Array.isArray(s.b)) return true; if (dbs && s.a === dbs.a && (s.n | 0) <= dbs.n) return true; const fresh = !dbs || s.a !== dbs.a || s.n === 1; dbs = { a: String(s.a), h: s.h.map(x => x | 0), v: s.v.map(x => x | 0), b: s.b.map(x => x | 0), turn: s.turn === 2 ? 2 : 1, n: s.n | 0 }; if (fresh && s.n === 1 && tab !== 'play') toast('🔲 ' + who + ' ne Dabbe wala khel shuru kiya'); dbRender(); return true; }
+      case 'mm': { const s = m.s; if (!s || !Array.isArray(s.c) || s.c.length !== 16 || !Array.isArray(s.got)) return true; if (mm && s.a === mm.a && (s.n | 0) <= mm.n) return true; const fresh = !mm || s.a !== mm.a; mm = { a: String(s.a), c: s.c.map(String), got: s.got.map(x => x | 0), up: (s.up || []).slice(0, 2).map(x => x | 0), turn: s.turn ? 1 : 0, n: s.n | 0 }; if (fresh && tab !== 'play') toast('🃏 ' + who + ' ne Jode milao shuru kiya'); mmRender(); return true; }
+      case 'sl': { const s = m.s; if (!s || !Array.isArray(s.p)) return true; if (sl && s.a === sl.a && (s.n | 0) <= sl.n) return true; const fresh = !sl || s.a !== sl.a; sl = { a: String(s.a), p: s.p.slice(0, 2).map(x => Math.max(0, Math.min(100, x | 0))), turn: s.turn ? 1 : 0, d: s.d | 0, win: s.win === 0 || s.win === 1 ? s.win : -1, n: s.n | 0, msg: String(s.msg || '').slice(0, 30) }; if (fresh && tab !== 'play') toast('🐍 ' + who + ' ne Saanp seerhi shuru ki'); if (sl.win === slMine()) heartRain(); slRender(); return true; }
+      case 'sw': { if (m.reset) { jset('swThem', {}); swRender(); return true; } if (typeof m.k !== 'string' || m.k.length > 220) return true; const them = jget('swThem', {}); them[m.k] = !!m.y; jset('swThem', them); if (m.y && jget('swMine', {})[m.k]) { toast('💞 Match! Dono dekhna chahte hain'); heartRain(); } swRender(); return true; }
+      case 'rd': if (m.s === null) { rd = null; jset('rd', null); rdRender(); return true; } if (m.s && typeof m.s.tx === 'string') { rd = { rid: String(m.s.rid), ti: String(m.s.ti || '').slice(0, 60), tx: m.s.tx.slice(0, 15000), hl: Array.isArray(m.s.hl) ? m.s.hl.map(x => x | 0) : [], by: String(m.s.by) }; jset('rd', rd); rdRender(); toast('📖 ' + who + ' ne saath parhne ke liye kuch khola'); } return true;
+      case 'rdh': if (rd && m.rid === rd.rid && Array.isArray(m.hl)) { rd.hl = m.hl.map(x => x | 0).slice(0, 400); jset('rd', rd); rdRender(); } return true;
+      case 'rds': if (rd && m.rid === rd.rid && rdFollow && isFinite(m.p)) { const b = $('rdBox'); rdQuiet = Date.now() + 600; b.scrollTop = Math.max(0, Math.min(1, +m.p)) * (b.scrollHeight - b.clientHeight); } return true;
+    }
+    return false;
+  }
+  function f18Render() { try { f18HumRender(); } catch (e) { } }
+  setTimeout(() => { alRender(); alDefault('subah'); dgRender(); pzRender(); wdRender(); lrRender(); dbRender(); mmRender(); slRender(); swRender(); rdRender(); f18Render(); }, 0);
+  setInterval(() => { if (tab === 'play') { wdRender(); } }, 60000);
+
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
   let sorryFrom = '';
@@ -3965,7 +4409,7 @@
       case 'sticker':
         if (STICKERS.includes(m.s)) { stickerBubble(m.s, false, who); bumpUnread(); noteIncoming(m.id); $('typing').classList.add('hide'); if (tab !== 'chat') toast(m.s + ' ' + who); }
         return true;
-      case 'typing': showTyping(who); return true;
+      case 'typing': showTyping(who, m.k); return true;
       case 'wl':
         wlMerge(m.items, m.dels);
         if (m.full) send({ t: 'wl', items: wl, dels: wlDel, reply: true });
