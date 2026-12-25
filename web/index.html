@@ -935,6 +935,13 @@
   .spin-out { background:linear-gradient(135deg,#fff3d6,#ffe3ec); color:#5a3a46; border-radius:16px; padding:14px; text-align:center; font-weight:600; min-height:22px; }
   body.dark .spin-out { background:linear-gradient(135deg,#4a3a22,#4a2636); color:#ffe6ee; }
   .spin-out.rolling { animation:jarshake .3s linear infinite; }
+  /* connect four */
+  .c4 { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; background:#3d5afe; padding:8px; border-radius:16px; touch-action:manipulation; }
+  .c4 i { aspect-ratio:1; border-radius:50%; background:var(--card, #fff); box-shadow:inset 0 3px 6px #0003; cursor:pointer; }
+  body.dark .c4 i { background:#1b1b2b; }
+  .c4 i.p1 { background:radial-gradient(circle at 35% 30%,#ff8a8a,#e53935); } .c4 i.p2 { background:radial-gradient(circle at 35% 30%,#fff38a,#fbc02d); }
+  .c4 i.new { animation:c4drop .35s cubic-bezier(.3,1.4,.5,1); } @keyframes c4drop { from { transform:translateY(-260%); } }
+  .c4 i.win { box-shadow:0 0 0 3px #fff, 0 0 14px #fff; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1195,6 +1202,12 @@
   </section>
 
   <!-- Tab: Khel -->
+  <section class="card hide tabpane" id="c4Card" data-tab="play">
+    <span class="label">🔴🟡 Char ki line</span>
+    <p class="mute-s" id="c4Txt">Baari baari goti girayein. Jo pehle 4 ek line mein laaye, woh jeete.</p>
+    <div class="c4" id="c4"></div>
+    <div class="row tk-row"><button type="button" class="btn-soft" id="c4New">Naya khel</button><small class="mute-s" id="c4Score"></small></div>
+  </section>
   <section class="card hide tabpane" id="playCard" data-tab="play">
     <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.3" r=".9" fill="currentColor"/><circle cx="17.6" cy="13.7" r=".9" fill="currentColor"/></svg></span>Saath khelein</span>
     <div class="games">
@@ -1540,7 +1553,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who) || onC4(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2730,6 +2743,47 @@
   const dqDayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   stRender(); tbRender(); setTimeout(() => { dqRender(); plantRender(); }, 0);   // dayKey / streak are defined further down
   setInterval(() => { if (tab === 'us') { stRender(); plantRender(); dqRender(); } }, 60000);
+
+  // ---------- 🔴🟡 Connect four: whoever starts is red; moves carry their number so a double tap can't fork the board ----------
+  let c4 = { b: Array(42).fill(0), st: '', n: 0, win: null, last: -1, sc: { me: 0, them: 0 } };
+  const c4Mine = () => c4.st === me ? 1 : 2;
+  const c4Turn = () => (c4.n % 2 === 0) === (c4.st === me);
+  function c4Win(b) {
+    const L = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) { const p = b[r * 7 + c]; if (!p) continue;
+      for (const [dr, dc] of L) { const cells = [0, 1, 2, 3].map(k => [r + dr * k, c + dc * k]); if (cells.every(([y, x]) => y >= 0 && y < 6 && x >= 0 && x < 7 && b[y * 7 + x] === p)) return { p, cells: cells.map(([y, x]) => y * 7 + x) }; } }
+    return null;
+  }
+  function c4Render() {
+    const g = $('c4'); g.innerHTML = '';
+    c4.b.forEach((p, i) => { const d = document.createElement('i'); if (p) d.className = 'p' + p; if (i === c4.last) d.classList.add('new'); if (c4.win && c4.win.cells.includes(i)) d.classList.add('win'); d.onclick = () => c4Play(i % 7, true); g.appendChild(d); });
+    const col = c4Mine() === 1 ? '🔴' : '🟡';
+    $('c4Txt').textContent = !c4.st ? 'Baari baari goti girayein. Jo pehle 4 ek line mein laaye, woh jeete. "Naya khel" dabayein.'
+      : c4.win ? (c4.win.p === c4Mine() ? '🎉 Aap jeet gaye!' : '😅 ' + partnerName + ' jeet gaye!')
+      : c4.n >= 42 ? '🤝 Barabar!' : c4Turn() ? 'Aap ki baari ' + col : partnerName + ' ki baari…';
+    $('c4Score').textContent = 'Aap ' + c4.sc.me + ' : ' + c4.sc.them + ' ' + partnerName;
+  }
+  function c4Play(col, mine, n) {
+    if (!c4.st || c4.win || c4.n >= 42) return;
+    if (mine && !c4Turn()) { toast(partnerName + ' ki baari hai'); return; }
+    if (!mine && (n !== c4.n || c4Turn())) return;
+    let row = -1; for (let r = 5; r >= 0; r--) if (!c4.b[r * 7 + col]) { row = r; break; }
+    if (row < 0) return;
+    const who = (c4.n % 2 === 0) ? 1 : 2, p = c4.st === me ? who : who;   // player 1 always moves on even turns
+    c4.b[row * 7 + col] = p; c4.last = row * 7 + col; c4.n++;
+    if (mine) send({ t: 'c4', col, n: c4.n - 1 });
+    vib(20);
+    c4.win = c4Win(c4.b);
+    if (c4.win) { if (c4.win.p === c4Mine()) { c4.sc.me++; heartRain(); } else c4.sc.them++; }
+    c4Render();
+  }
+  $('c4New').onclick = () => { c4 = { b: Array(42).fill(0), st: me, n: 0, win: null, last: -1, sc: c4.sc }; send({ t: 'c4new' }); c4Render(); toast('🔴 Aap pehle chalenge'); };
+  function onC4(m, who) {
+    if (m.t === 'c4new') { c4 = { b: Array(42).fill(0), st: m.from, n: 0, win: null, last: -1, sc: c4.sc }; c4Render(); if (tab !== 'play') toast('🔴🟡 ' + who + ' ne Char ki line shuru ki — Khel tab'); return true; }
+    if (m.t === 'c4') { if (Number.isInteger(m.col) && m.col >= 0 && m.col < 7) c4Play(m.col, false, m.n); return true; }
+    return false;
+  }
+  c4Render();
 
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
