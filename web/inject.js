@@ -28,6 +28,20 @@
     return pick;
   }
 
+  // The site paused the show to play an ad (another video is playing, or ARY says so): that is not a pause to copy to the partner.
+  function adPlaying(x) {
+    try { if (window.__aryAdBlockedState && window.__aryAdBlockedState().isAdPlaying) return true; } catch (e) {}
+    var all = videos(document, []);
+    for (var i = 0; i < all.length; i++) if (all[i] !== x && !all[i].paused && !all[i].ended) return true;
+    return false;
+  }
+  var adWas = false;
+  setInterval(function () {
+    var on = !!(v && adPlaying(v));
+    if (on && !adWas) emit({ t: 'ad', on: true });
+    adWas = on;
+  }, 1000);
+
   function attach(x) {
     if (v === x) return;
     v = x;
@@ -35,7 +49,7 @@
     x.__sdHooked = true;
     x.addEventListener('play', function () { if (v === x && !quiet()) emit({ t: 'play', pos: x.currentTime }); });
     x.addEventListener('pause', function () {
-      if (v === x && !quiet() && !x.seeking && !x.ended) emit({ t: 'pause', pos: x.currentTime });
+      if (v === x && !quiet() && !x.seeking && !x.ended && !adPlaying(x)) emit({ t: 'pause', pos: x.currentTime });
     });
     x.addEventListener('seeked', function () {
       if (v === x && !quiet()) emit({ t: 'seek', pos: x.currentTime, playing: !x.paused });

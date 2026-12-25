@@ -1933,6 +1933,7 @@
         // The leader's clock: keep this phone within 2 seconds of it while both are playing.
         if (!player || !player.ready || !current || m.vk !== syncKey() || m.from !== leaderId) break;
         if (!m.playing || !player.playing() || Date.now() - lastFix < 6000) break;
+        if (m.pos < 3 && player.time() > 30) break;          // their video has not really started yet
         const want = m.pos + 0.35, diff = player.time() - want;
         if (Math.abs(diff) > 1.5) { lastFix = Date.now(); quiet(); player.seek(want); status('Partner ke saath barabar kiya (' + (diff > 0 ? 'aage' : 'peeche') + ' ' + Math.round(Math.abs(diff)) + 's)'); }
         break;
@@ -1940,6 +1941,9 @@
       case 'play': case 'pause': case 'seek':
         // Never move a different video: only follow when we are on the same one.
         if (!current || (typeof m.vk === 'string' && m.vk !== syncKey())) break;
+        // Partner's video is still stuck at the very start (loading, an ad, a site check) while ours is well into it:
+        // don't drag ours back to 0 or stop it — they will catch up once theirs really starts.
+        if (m.t !== 'seek' && (+m.pos || 0) < 3 && player && player.ready && player.time() > 30) { status(who + ' ki video abhi shuru ho rahi hai…'); break; }
         leaderId = m.from;
         if (m.t === 'pause') { log(who + ' ne pause kiya ⏸ ' + fmt(m.pos)); applyPos(m.pos, false); break; }
         if (m.t === 'seek') { log(who + ' ' + fmt(m.pos) + ' par le gaye ⏩'); applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); break; }
