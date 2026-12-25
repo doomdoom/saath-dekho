@@ -1318,9 +1318,11 @@
 
   // Which video a play/pause/seek belongs to (any phone file counts as "the file": names can differ between phones).
   const syncKey = () => !current ? '' : current.kind === 'file' ? 'file' : current.kind === 'live' ? 'live' : String(current.src || '');
+  let leaderId = '', lastFix = 0;
   function send(msg) {
     if (!room || !link) return;
     if ((msg.t === 'play' || msg.t === 'pause' || msg.t === 'seek') && msg.vk === undefined) msg.vk = syncKey();
+    if (msg.t === 'play' || msg.t === 'pause' || msg.t === 'seek' || (msg.t === 'state' && msg.src)) leaderId = me;
     msg.from = me; msg.name = myName();
     if (!link.send(msg)) status('Message nahi gaya — internet check karein');
   }
@@ -1391,9 +1393,18 @@
         log(who + ' ne nayi video lagayi 🎬');
         followState({ kind: m.kind, src: m.src, fileName: m.fileName, pos: 0, playing: false }, true);
         break;
+      case 'pos': {
+        // The leader's clock: keep this phone within 2 seconds of it while both are playing.
+        if (!player || !player.ready || !current || m.vk !== syncKey() || m.from !== leaderId) break;
+        if (!m.playing || !player.playing() || Date.now() - lastFix < 6000) break;
+        const want = m.pos + 0.35, diff = player.time() - want;
+        if (Math.abs(diff) > 1.5) { lastFix = Date.now(); quiet(); player.seek(want); status('Partner ke saath barabar kiya (' + (diff > 0 ? 'aage' : 'peeche') + ' ' + Math.round(Math.abs(diff)) + 's)'); }
+        break;
+      }
       case 'play': case 'pause': case 'seek':
         // Never move a different video: only follow when we are on the same one.
         if (!current || (typeof m.vk === 'string' && m.vk !== syncKey())) break;
+        leaderId = m.from;
         if (m.t === 'pause') { log(who + ' ne pause kiya ⏸ ' + fmt(m.pos)); applyPos(m.pos, false); break; }
         if (m.t === 'seek') { log(who + ' ' + fmt(m.pos) + ' par le gaye ⏩'); applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); break; }
         log(who + ' ne play kiya ▶ ' + fmt(m.pos));
@@ -1419,9 +1430,17 @@
     b.onclick = () => { d.remove(); followState(m, true); setTab('watch'); };
     d.appendChild(b); pushLog(d);
   }
+  // The leader sends its position every 4 s while playing (silent: no chat line, no notification).
+  setInterval(() => {
+    if (leaderId !== me || !player || !player.ready || !current || current.kind === 'live') return;
+    let pl = false; try { pl = player.playing(); } catch (e) {}
+    if (!pl) return;
+    send({ t: 'pos', vk: syncKey(), pos: player.time(), playing: true });
+  }, 4000);
   window.openLink = u => { if (!room || !/^https?:\/\//i.test(u)) return; $('url').value = u; $('load').click(); };
 
   function followState(m, isNewLoad) {
+    if (m.from && (isNewLoad || !leaderId)) leaderId = m.from;
     if (sameVideo(m) && !isNewLoad) { applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); return; }
     pending = { pos: m.pos || 0, playing: !!m.playing };
     if (m.kind === 'file') {
