@@ -864,6 +864,35 @@
   .nv-bar .nv-time { font-size:12px; color:var(--mute); white-space:nowrap; font-variant-numeric:tabular-nums; }
   body.dark .nv-bar { background:#262940; } body.dark .nv-bar .nv-full { background:#33375a; color:#c3c6ff; }
   .logo, body.dark .logo { background:#FFF1C1 !important; box-shadow:none !important; }
+  /* touch from afar */
+  .mute-s { margin:0; font-size:13px; color:var(--mute); }
+  .btn-soft { background:var(--pl); color:var(--p); border-radius:14px; padding:10px 14px; font-weight:600; border:0; }
+  .tk-pad { position:relative; height:220px; border-radius:20px; background:linear-gradient(135deg,#ffe3ec,#e8e0ff); overflow:hidden; touch-action:none; user-select:none; }
+  body.dark .tk-pad { background:linear-gradient(135deg,#3a2433,#2a2645); }
+  .tk-hint { position:absolute; inset:0; display:grid; place-items:center; color:#9a7fb0; font-size:14px; pointer-events:none; }
+  .tk-dot { position:absolute; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; pointer-events:none; transition:left .08s, top .08s; }
+  .tk-dot.me { background:radial-gradient(circle,#ff7aa2 0,#ff7aa255 60%,transparent 70%); }
+  .tk-dot.them { background:radial-gradient(circle,#7c8cff 0,#7c8cff55 60%,transparent 70%); }
+  .tk-pad.joined .tk-dot { animation:tkbeat .7s ease-in-out infinite; }
+  @keyframes tkbeat { 50% { transform:scale(1.35); } }
+  .tk-row { display:flex; gap:10px; } .tk-row button { flex:1; }
+  .beat-pulse { animation:tkbeat .5s ease-in-out 3; }
+  /* pet */
+  .pet-opts { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } .pet-opts button { background:var(--in); border-radius:14px; padding:10px 12px; border:2px solid transparent; }
+  .pet-opts button.on { border-color:var(--p); background:var(--pl); }
+  .pet-face { font-size:84px; text-align:center; line-height:1.1; transition:transform .3s; }
+  .pet-face.sad { filter:grayscale(.6); transform:rotate(-8deg); } .pet-face.hop { animation:pethop .6s ease 2; }
+  @keyframes pethop { 50% { transform:translateY(-18px) scale(1.08); } }
+  .pet-title { text-align:center; font-size:18px; } .pet-title span { font-size:13px; color:var(--mute); }
+  .pet-mood { text-align:center; color:var(--mute); font-size:14px; }
+  .pet-bars { display:grid; gap:8px; } .pet-bars div { display:grid; grid-template-columns:90px 1fr; align-items:center; gap:8px; font-size:13px; }
+  .pet-bars i { height:10px; border-radius:6px; background:var(--in); overflow:hidden; } .pet-bars em { display:block; height:100%; border-radius:6px; background:var(--ok); transition:width .4s; }
+  .pet-bars em.low { background:#ff6b6b; } .pet-bars em.mid { background:#ffb84d; }
+  .pet-acts { display:flex; gap:8px; } .pet-acts button { flex:1; padding:10px 6px; }
+  /* picture-in-picture: only the video */
+  body.pip header, body.pip #tabs, body.pip main > *:not(#stageWrap), body.pip #stageWrap > *:not(#stage), body.pip #toast { display:none !important; }
+  body.pip, body.pip main { padding:0 !important; margin:0 !important; background:#000 !important; overflow:hidden !important; }
+  body.pip #stage { position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important; max-height:none !important; aspect-ratio:auto !important; border-radius:0 !important; z-index:50; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1016,6 +1045,38 @@
     </div>
   </section>
 
+  <!-- Hum: touch from afar -->
+  <section class="card hide tabpane" id="touchCard" data-tab="us">
+    <span class="label">👆 Chhoo kar batao</span>
+    <p class="mute-s">Dono is dabbe mein ungli rakhein. Ungliyan ek jagah milein to dono phone dhadkenge.</p>
+    <div class="tk-pad" id="tkPad"><div class="tk-dot me hide" id="tkMe"></div><div class="tk-dot them hide" id="tkThem"></div><span class="tk-hint" id="tkHint">Yahan ungli rakhein</span></div>
+    <div class="row tk-row">
+      <button type="button" class="btn-soft" id="beatBtn">💓 Apni dhadkan bhejo (3 baar)</button>
+    </div>
+  </section>
+
+  <!-- Hum: shared pet -->
+  <section class="card hide tabpane" id="petCard" data-tab="us">
+    <span class="label">🐾 Hamara paltu</span>
+    <div id="petPick" class="pet-pick hide">
+      <p class="mute-s">Dono ka ek paltu. Roz khana, paani aur pyaar dein, warna udaas ho jayega.</p>
+      <div class="pet-opts"><button type="button" data-p="🐱">🐱 Billi</button><button type="button" data-p="🐰">🐰 Khargosh</button><button type="button" data-p="🐦">🐦 Chirya</button><button type="button" data-p="🐶">🐶 Kutta</button></div>
+      <div class="row"><input id="petName" maxlength="16" placeholder="Naam (jaise Mano)" autocomplete="off"><button type="button" class="btn-main" id="petGo">Paalein</button></div>
+    </div>
+    <div id="petBox" class="hide">
+      <div class="pet-face" id="petFace">🐱</div>
+      <div class="pet-title"><b id="petTitle">Mano</b> <span id="petLvl"></span></div>
+      <div class="pet-mood" id="petMood"></div>
+      <div class="pet-bars">
+        <div><span>🍗 Khana</span><i><em id="pbFood"></em></i></div>
+        <div><span>💧 Paani</span><i><em id="pbWater"></em></i></div>
+        <div><span>🧸 Khel</span><i><em id="pbPlay"></em></i></div>
+      </div>
+      <div class="row pet-acts"><button type="button" class="btn-soft" data-a="food">🍗 Khilao</button><button type="button" class="btn-soft" data-a="water">💧 Paani do</button><button type="button" class="btn-soft" data-a="play">🧸 Khelo</button></div>
+      <p class="mute-s" id="petLast"></p>
+    </div>
+  </section>
+
   <!-- Tab: Khel -->
   <section class="card hide tabpane" id="playCard" data-tab="play">
     <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.3" r=".9" fill="currentColor"/><circle cx="17.6" cy="13.7" r=".9" fill="currentColor"/></svg></span>Saath khelein</span>
@@ -1131,7 +1192,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">HumNawa · v10 · 25 Dec</p>
+    <p class="appver" id="appVer">HumNawa · v11 · 25 Dec</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1162,7 +1223,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1211,7 +1272,11 @@
     pushLog(d);
   }
   // Chat bubbles: mine on the right, partner's on the left
+  let lastChat = (() => { try { return JSON.parse(store.getItem('lastChat') || 'null'); } catch (e) { return null; } })();
   function chatBubble(text, mine, who) {
+    lastChat = { w: mine ? 'Aap' : (who || partnerName), t: String(text).slice(0, 80) };
+    try { store.setItem('lastChat', JSON.stringify(lastChat)); } catch (e) {}
+    if (typeof widgetSoon === 'function') widgetSoon();
     const d = document.createElement('div'); d.className = 'msg ' + (mine ? 'out' : 'in');
     const a = document.createElement('div'); a.className = 'av ' + (mine ? 'me' : 'them on'); a.textContent = initial(who);
     const b = document.createElement('div'); b.className = 'bub'; b.textContent = text;
@@ -1328,6 +1393,7 @@
   }
 
   function setPartner(on) {
+    if (typeof widgetSoon === 'function') widgetSoon();
     for (const [id, x] of members) if (Date.now() - x.seen > 150000) members.delete(id);
     if (!on) members.clear();
     const names = [...members.values()].map(x => x.name);
@@ -1357,7 +1423,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2335,6 +2401,119 @@
   wlRender();
 
   // Remote messages for the fun features. Returns true when handled.
+  // ---------- 👆 Thumb kiss + heartbeat ----------
+  const tk = { me: null, them: null, lastSend: 0, lastBuzz: 0, themAt: 0 };
+  function tkPaint() {
+    const pad = $('tkPad'); const W = pad.clientWidth, H = pad.clientHeight;
+    const put = (el, p) => { el.classList.toggle('hide', !p); if (p) { el.style.left = p.x * W + 'px'; el.style.top = p.y * H + 'px'; } };
+    if (tk.them && Date.now() - tk.themAt > 2500) tk.them = null;      // their finger message stopped
+    put($('tkMe'), tk.me); put($('tkThem'), tk.them);
+    $('tkHint').classList.toggle('hide', !!(tk.me || tk.them));
+    const joined = !!(tk.me && tk.them && Math.hypot((tk.me.x - tk.them.x) * W, (tk.me.y - tk.them.y) * H) < 70);
+    pad.classList.toggle('joined', joined);
+    if (joined && Date.now() - tk.lastBuzz > 650) { tk.lastBuzz = Date.now(); vib([90, 80, 90]); }
+  }
+  function tkPos(e) { const r = $('tkPad').getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: Math.min(1, Math.max(0, (t.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (t.clientY - r.top) / r.height)) }; }
+  function tkMove(e) { e.preventDefault(); tk.me = tkPos(e); tkPaint(); if (Date.now() - tk.lastSend > 110) { tk.lastSend = Date.now(); send({ t: 'tk', x: +tk.me.x.toFixed(3), y: +tk.me.y.toFixed(3) }); } }
+  function tkEnd() { if (!tk.me) return; tk.me = null; tkPaint(); send({ t: 'tk', end: 1 }); }
+  $('tkPad').addEventListener('touchstart', tkMove, { passive: false }); $('tkPad').addEventListener('touchmove', tkMove, { passive: false });
+  $('tkPad').addEventListener('touchend', tkEnd); $('tkPad').addEventListener('touchcancel', tkEnd);
+  let tkMouse = false;
+  $('tkPad').addEventListener('mousedown', e => { tkMouse = true; tkMove(e); }); $('tkPad').addEventListener('mousemove', e => { if (tkMouse) tkMove(e); });
+  addEventListener('mouseup', () => { if (tkMouse) { tkMouse = false; tkEnd(); } });
+  setInterval(() => { if (tk.me) send({ t: 'tk', x: +tk.me.x.toFixed(3), y: +tk.me.y.toFixed(3) }); if (tk.them) tkPaint(); }, 1000);
+  // "lub-dub" three times, through the existing heartbeat message (partner's phone throbs with each one)
+  $('beatBtn').onclick = () => {
+    [0, 260, 1000, 1260, 2000, 2260].forEach(ms => setTimeout(() => { send({ t: 'beat' }); vib(30); }, ms));
+    toast('💓 Dhadkan bheji'); $('beatBtn').classList.remove('beat-pulse'); void $('beatBtn').offsetWidth; $('beatBtn').classList.add('beat-pulse');
+  };
+  function onTouch(m, who) {
+    switch (m.t) {
+      case 'tk':
+        if (m.end) tk.them = null; else if (Number.isFinite(m.x) && Number.isFinite(m.y)) { tk.them = { x: Math.min(1, Math.max(0, m.x)), y: Math.min(1, Math.max(0, m.y)) }; tk.themAt = Date.now(); if (tab !== 'us' && !tk.toasted) { tk.toasted = 1; toast('👆 ' + who + ' aap ko chhoona chahte hain — Hum tab kholein'); setTimeout(() => tk.toasted = 0, 15000); } }
+        tkPaint(); return true;
+    }
+    return false;
+  }
+
+  // ---------- 🐾 Shared pet ----------
+  const PET_DECAY = 4;                     // points lost per hour
+  let pet = (() => { try { return JSON.parse(store.getItem('pet') || 'null'); } catch (e) { return null; } })();
+  const petVal = k => pet && pet[k] ? Math.max(0, Math.min(100, pet[k].v - (Date.now() - pet[k].at) / 3600000 * PET_DECAY)) : 0;
+  function petSave(share) { widgetSoon(); pet.ts = Date.now(); store.setItem('pet', JSON.stringify(pet)); if (share) send({ t: 'pet', s: pet }); petRender(); }
+  function petRender() {
+    $('petPick').classList.toggle('hide', !!pet); $('petBox').classList.toggle('hide', !pet);
+    if (!pet) return;
+    const f = petVal('food'), w = petVal('water'), p = petVal('play'), avg = (f + w + p) / 3;
+    const bar = (id, v) => { const e = $(id); e.style.width = Math.round(v) + '%'; e.className = v < 25 ? 'low' : v < 55 ? 'mid' : ''; };
+    bar('pbFood', f); bar('pbWater', w); bar('pbPlay', p);
+    $('petFace').textContent = pet.e; $('petFace').classList.toggle('sad', avg < 30);
+    $('petTitle').textContent = pet.n; $('petLvl').textContent = '· Level ' + (Math.floor((pet.xp || 0) / 100) + 1);
+    $('petMood').textContent = avg >= 70 ? 'Bohat khush hai 😻' : avg >= 40 ? 'Theek hai 🙂' : avg >= 15 ? 'Udaas hai… dhyan dein 🥺' : 'Bohat bhooka aur akela hai 😿';
+    $('petLast').textContent = pet.last ? pet.last.who + ' ne ' + pet.last.what + ' · ' + ago(pet.last.at) : '';
+  }
+  let petChoice = '🐱';
+  document.querySelectorAll('#petPick .pet-opts button').forEach(b => b.onclick = () => { petChoice = b.dataset.p; document.querySelectorAll('#petPick .pet-opts button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('petGo').onclick = () => {
+    const n = $('petName').value.trim().slice(0, 16) || 'Mano', now = Date.now();
+    pet = { e: petChoice, n, born: now, xp: 0, food: { v: 80, at: now }, water: { v: 80, at: now }, play: { v: 80, at: now } };
+    petSave(true); toast(pet.e + ' ' + n + ' aa gaya!');
+  };
+  const PET_WHAT = { food: 'khana diya 🍗', water: 'paani diya 💧', play: 'saath khela 🧸' };
+  document.querySelectorAll('#petBox .pet-acts button').forEach(b => b.onclick = () => {
+    const k = b.dataset.a, v = petVal(k);
+    if (v > 92) { toast(pet.n + ' abhi bhara hua hai 😄'); return; }
+    pet[k] = { v: Math.min(100, v + 35), at: Date.now() }; pet.xp = (pet.xp || 0) + 5;
+    pet.last = { who: myName(), what: PET_WHAT[k], at: Date.now() };
+    $('petFace').classList.remove('hop'); void $('petFace').offsetWidth; $('petFace').classList.add('hop'); vib(20);
+    petSave(true);
+  });
+  setInterval(() => { if (pet && tab === 'us') petRender(); }, 60000);
+  function onPet(m, who) {
+    switch (m.t) {
+      case 'hello': if (pet) send({ t: 'pet', s: pet }); return false;
+      case 'pet': {
+        const s = m.s;
+        if (!s || typeof s.n !== 'string' || typeof s.e !== 'string' || !Number.isFinite(s.ts)) return true;
+        if (pet && pet.ts >= s.ts) return true;
+        const okStat = x => x && Number.isFinite(x.v) && Number.isFinite(x.at);
+        if (!okStat(s.food) || !okStat(s.water) || !okStat(s.play)) return true;
+        const fresh = !pet;
+        pet = { e: s.e.slice(0, 4), n: s.n.slice(0, 16), born: s.born, xp: +s.xp || 0, food: s.food, water: s.water, play: s.play, ts: s.ts,
+          last: s.last && typeof s.last.who === 'string' ? { who: s.last.who.slice(0, 20), what: String(s.last.what || '').slice(0, 30), at: +s.last.at || s.ts } : null };
+        store.setItem('pet', JSON.stringify(pet)); petRender(); widgetSoon();
+        if (fresh) toast(pet.e + ' ' + who + ' ne ' + pet.n + ' ko paala!');
+        return true;
+      }
+    }
+    return false;
+  }
+  petRender();
+
+  // ---------- 📱 Home screen widget: the app sends it fresh text ----------
+  var widgetT = 0;
+  function widgetPush() {
+    if (!window.Android || !Android.widgetData || !room) return;
+    let meetTxt = '';
+    if (meet) { const ms = new Date(meet) - Date.now(); if (ms > 0) { const d = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24; meetTxt = '✈️ Mulaqat mein ' + (d ? d + ' din ' : '') + hh + ' ghante'; } else if (ms > -864e5) meetTxt = '🎉 Aaj milna hai!'; }
+    if (!meetTxt && /^\d{4}-\d{2}-\d{2}$/.test(since)) meetTxt = '💑 Saath ke ' + Math.round((Date.now() - new Date(since + 'T00:00:00')) / 864e5) + ' din';
+    let petTxt = '';
+    if (pet) { const avg = (petVal('food') + petVal('water') + petVal('play')) / 3; petTxt = pet.e + ' ' + pet.n + ' · ' + (avg >= 70 ? 'bohat khush 😻' : avg >= 40 ? 'theek hai 🙂' : 'udaas hai, khana do 🥺'); }
+    const names = [...members.values()].map(x => x.name);
+    const p = names.length ? names.join(', ') + ' online 🟢' : partnerName !== 'Partner' ? partnerName : '';
+    Android.widgetData(JSON.stringify({ p, pet: petTxt, meet: meetTxt, last: lastChat ? lastChat.w + ': ' + lastChat.t : '', me: myName() }));
+  }
+  function widgetSoon() { clearTimeout(widgetT); widgetT = setTimeout(widgetPush, 1500); }
+  setInterval(widgetPush, 5 * 60000);
+
+  // ---------- 🖼️ Picture-in-picture: leave the app while watching and the video keeps playing in a small window ----------
+  setInterval(() => {
+    if (!window.Android || !Android.pipReady) return;
+    let pl = false; try { pl = !!(player && player.ready && current && player.playing()); } catch (e) {}
+    Android.pipReady(pl);
+  }, 1500);
+  window.onPip = on => { document.body.classList.toggle('pip', !!on); if (on) setTab('watch'); setTimeout(() => { if (typeof nvDockNow === 'function') nvDockNow(); if (typeof dockNow === 'function' && docked) dockNow(); }, 120); };
+
   function onFun(m, who) {
     switch (m.t) {
       case 'nudge': gotNudge(who); return true;
@@ -3179,6 +3358,7 @@
   // ---------- ⏳ Milne ki ulti ginti ----------
   let meet = store.getItem('meet') || '';
   function meetRender() {
+    if (typeof widgetSoon === 'function') widgetSoon();
     const box = $('meetOut');
     if (!meet) { box.innerHTML = '<small>Agli mulaqat ki tareekh rakhein ✈️</small>'; return; }
     $('meetIn').value = meet;
