@@ -1061,6 +1061,26 @@
   .subnav button { display:flex; flex-direction:column; align-items:flex-start; line-height:1.25; padding:8px 14px; }
   .subnav small { display:block; font-size:10.5px; font-weight:500; opacity:.75; margin:0; }
   body.kb .subnav { display:none !important; }
+  /* UI polish */
+  select { appearance:none; -webkit-appearance:none; border:0; border-radius:14px; padding:12px 38px 12px 14px; font:inherit; font-weight:600; color:inherit; background:var(--in) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237357f6' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; box-shadow:inset 0 0 0 1px var(--hair, #0001); }
+  .quick { scrollbar-width:none; } .quick::-webkit-scrollbar { display:none; }
+  .row > input, .row > select { min-width:0; flex:1 1 0; }
+  .st-chips button { min-height:36px; padding:6px 12px; }
+  #tbZikr button { min-height:36px; }
+  #zikrBox .tb > b:first-child { display:none; }
+  #pyarGames { margin-top:4px; }
+  body.dark #codeOut span { background:#2c2a55 !important; color:#fff !important; box-shadow:inset 0 0 0 1px #ffffff22; }
+  .roza-city { display:flex; gap:8px; margin:6px 0 10px; } .roza-city input { flex:1; min-width:0; }
+  #sleepBox .rt, #zikrBox .tb { border:0 !important; padding-top:0 !important; margin-top:0 !important; }
+  #sleepBox .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; } #sleepBox .row button { grid-column:1 / -1; }
+  #sleepBox input[type=time] { width:100%; box-sizing:border-box; }
+  .hub-h { margin:14px 0 8px; font-weight:700; font-size:14px; opacity:.8; }
+  .hub-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .hub-tile { display:grid; justify-items:center; gap:6px; padding:14px 6px; border:0; border-radius:18px; background:var(--in); color:inherit; font:inherit; box-shadow:inset 0 0 0 1px var(--hair, #0001); }
+  .hub-tile span { font-size:30px; line-height:1; } .hub-tile b { font-size:12.5px; font-weight:600; text-align:center; line-height:1.2; }
+  .hub-tile:active { transform:scale(.96); }
+  .game-ti { align-self:center; font-weight:700; font-size:15px; white-space:nowrap; }
+  #playCard.single > .label, #playCard.single > .games { display:none !important; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1253,9 +1273,13 @@
   </section>
 
   <!-- Hum: touch from afar -->
+  <section class="card hide tabpane" id="pyarCard" data-tab="us">
+    <span class="label">💞 Pyaar bhejo</span>
+    <div class="games" id="pyarGames"></div>
+  </section>
   <section class="card hide tabpane" id="alarmCard" data-tab="us">
     <span class="label">⏰ Jagao — partner ke phone par alarm</span>
-    <p class="mute-s">Sehri, Tahajjud ya subah — aap waqt lagayein, ${partner} ka phone usi waqt alarm ki tarah bajega (app band ho tab bhi).</p>
+    <p class="mute-s">Sehri, Tahajjud ya subah — aap waqt lagayein, partner ka phone usi waqt alarm ki tarah bajega (app band ho tab bhi).</p>
     <div class="row qk-row"><button type="button" class="btn-soft" data-al="sehri">🌙 Sehri</button><button type="button" class="btn-soft" data-al="tahajjud">✨ Tahajjud</button><button type="button" class="btn-soft" data-al="fajr">🕌 Fajr</button><button type="button" class="btn-soft" data-al="subah">☀️ Subah 7</button></div>
     <div class="row"><input id="alAt" type="datetime-local"><input id="alMsg" maxlength="60" placeholder="Paigham (jaise: utho, sehri!)" autocomplete="off"></div>
     <button type="button" class="btn-main" id="alSet">⏰ Alarm lagao</button>
@@ -1560,6 +1584,7 @@
     <div class="chess" id="chess"></div>
     <div class="row tk-row"><button type="button" class="btn-soft" id="chNew">Naya khel</button><button type="button" class="btn-soft" id="chResign">Haar maano</button></div>
   </section>
+  <section class="card hide tabpane" id="gameHub" data-tab="play"></section>
   <section class="card hide tabpane" id="dgCard" data-tab="play">
     <span class="label">🎨 Bana kar pehchano</span>
     <p class="mute-s" id="dgTxt"></p>
@@ -1727,6 +1752,7 @@
     <div class="row"><input id="eidiIn" maxlength="200" placeholder="Eidi: pyaar bhara paigham ya waada (jaise: nayi chudiyan 💝)" autocomplete="off"><button type="button" class="btn-main" id="eidiAdd">Band karo</button></div>
     <div id="eidiList" class="mem-list"></div>
   </section>
+  <section class="card hide tabpane" id="zikrCard" data-tab="deen"><span class="label">📿 Saath tasbeeh</span><div id="zikrBox"></div></section>
   <section class="card hide tabpane" id="sunnahCard" data-tab="deen">
     <span class="label">💑 Aaj ki Sunnah</span>
     <div class="sher" id="snTxt"></div>
@@ -1747,10 +1773,11 @@
   </section>
   <section class="card hide tabpane" id="rozaCard" data-tab="deen">
     <span class="label">🌙 Sehri · Iftar · Namaz ke waqt</span>
+    <div class="roza-city"><input id="rzCity" maxlength="40" placeholder="Aap ka shehar (jaise Lahore)" autocomplete="off"><button type="button" class="btn-soft" id="rzCitySet">Save</button></div>
     <div id="ptOut" class="sky"></div>
     <div id="iftarCd" class="focus-t"></div>
     <div class="nz-row"><span>Roza</span><div class="row tk-row"><button type="button" class="btn-soft" id="rzMine">Aaj mera roza ✓</button><small class="mute-s" id="rzTxt"></small></div></div>
-    <small class="mute-s">Shehar Hum tab → "Dono shehron ka aasman" mein likhein. Waqt Karachi University hisaab (Hanafi Asr).</small>
+    <small class="mute-s">Waqt Karachi University hisaab (Hanafi Asr).</small>
   </section>
   <section class="card hide tabpane" id="namazCard" data-tab="deen">
     <span class="label">🕌 Aaj ki namaz</span>
@@ -1771,6 +1798,7 @@
     <div class="row"><input id="lockIn" type="password" inputmode="numeric" maxlength="8" placeholder="Naya PIN (4–8 number)" autocomplete="off"><button type="button" class="btn-main" id="lockSet">Lagao</button></div>
     <button type="button" class="btn-soft hide" id="lockOff">Lock hatao</button>
   </section>
+  <section class="card hide tabpane" id="sleepCard" data-tab="room"><span class="label">😴 Neend ke ghante</span><div id="sleepBox"></div></section>
   <section class="card hide tabpane" id="presCard" data-tab="room">
     <span class="label">🌅 Jag gaye / so gaye</span>
     <label class="sw-row"><input type="checkbox" id="presOn"> <span>Subah phone pehli dafa kholoon to partner ko "jaag gaye ☀️" — aur raat ko 40 min phone band rahe to "so gaye 🌙" khud bata do</span></label>
@@ -1787,7 +1815,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">HumNawa · v12 · 25 Dec</p>
+    <p class="appver" id="appVer">HumNawa Â· v15 Â· 25 Dec, 11:20 PM</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1899,27 +1927,62 @@
   $('toast').addEventListener('pointerup', () => toastArm());
   $('toast').addEventListener('pointercancel', () => toastArm());
   const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', fav: 'us:memCard:fav', dk: 'us:memCard:dk', qs: 'us:memCard:qs', qsb: 'us:memCard:qs', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { ptt: 'watch', vd: 'watch', seek: 'watch', wl: 'watch', 'sc-offer': 'watch', dgg: 'play:dgCard', count: 'play:playCard', 'ttt-new': 'play:playCard', 'tod-done': 'play:playCard', 'note-open': 'play:playCard', chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'us:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'us:focusCard', wo: 'us:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'deen:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'deen:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'us:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_T = { ptt: 'watch', vd: 'watch', seek: 'watch', wl: 'watch', 'sc-offer': 'watch', dgg: 'play:dgCard', count: 'play:playCard', 'ttt-new': 'play:playCard', 'tod-done': 'play:playCard', 'note-open': 'play:playCard', chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'us:pyarCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'us:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'us:focusCard', wo: 'us:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'deen:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'deen:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'us:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
   // ---------- Har tab ke hisse: ek waqt mein ek hissa, taake pata rahe kya kahan hai ----------
   const GROUPS = {
     deen: [['namaz', '🕌 Namaz', 'Waqt · roza · tareekh', ['namazCard', 'rozaCard', 'hijriCard']],
            ['quran', '📖 Quran', 'Parho · suno · seekho', ['quranCard', 'sunoCard', 'lrCard']],
-           ['dua', '🤲 Dua o Sunnah', '', ['duaCard', 'sunnahCard']],
+           ['dua', '🤲 Dua · Zikr', 'Tasbeeh, sunnah', ['zikrCard', 'duaCard', 'sunnahCard']],
            ['eid', '🧧 Eid', '', ['eidiCard']]],
-    play: [['quick', '⚡ Jaldi wale', 'Tic tac toe, sawal…', ['playCard', 'totCard']],
-           ['board', '🎲 Board', 'Ludo, shatranj…', ['ludoCard', 'chessCard', 'c4Card', 'slCard', 'dbCard']],
-           ['brain', '🧠 Dimagh', 'Paheli, lafz, tasveer', ['pzCard', 'wdCard', 'dgCard', 'mmCard', 'akCard']]],
     us: [['hum', '💞 Hum dono', 'Din, paltu, roz ka', ['usCard', 'dayCard', 'petCard', 'sherCard']],
          ['yaad', '📚 Yaadein', 'Diary, khat, goals…', ['memCard']],
-         ['touch', '📳 Chhoo lo', 'Touch, doodle, chiragh', ['touchCard', 'tapCard', 'doodleCard', 'lampCard']],
+         ['touch', '📳 Chhoo lo', 'Dhadkan, jhappi, doodle', ['pyarCard', 'touchCard', 'tapCard', 'doodleCard', 'lampCard']],
          ['saath', '⏰ Saath karo', 'Alarm, padhai, warzish', ['alarmCard', 'focusCard', 'woCard', 'llCard', 'nrCard']]],
     watch: [['video', '🎬 Video', '', ['videoCard', 'clipCard']],
             ['pick', '🍿 Kya dekhein', '', ['swCard']],
             ['read', '📖 Saath parho', '', ['rdCard']]]
   };
   const grpSel = (() => { try { return JSON.parse(LS.getItem('grpSel') || '{}'); } catch (e) { return {}; } })();
+  // ---------- 🎮 Khel: pehle sab games ki list, tap karo to sirf wohi game ----------
+  const HUB = [
+    ['🎲 Board games', [['ludoCard', '🎲', 'Ludo'], ['chessCard', '♟️', 'Shatranj'], ['c4Card', '🔴', 'Char ki line'], ['slCard', '🐍', 'Saanp seerhi'], ['dbCard', '🔲', 'Dabbe band karo']]],
+    ['⚡ Jaldi wale', [['gTtt', '❌', 'Tic Tac Toe'], ['gRace', '⚡', 'Kaun pehle?'], ['gRps', '✊', 'Pathar kaghaz'], ['gTod', '🎯', 'Sach ya Himmat'], ['gWheel', '🎡', 'Spin wheel'], ['gNum', '🔢', 'Number socho'], ['gCount', '⏱️', '3-2-1 Movie'], ['totCard', '🤔', 'Ye ya Woh?']]],
+    ['💬 Baatein', [['gQa', '💬', 'Sawal-Jawab'], ['gKq', '❓', 'Kitna jaante ho?'], ['gNote', '✉️', 'Khufiya khat'], ['akCard', '🎤', 'Antakshari']]],
+    ['🧠 Dimagh aur tasveer', [['pzCard', '🧩', 'Mil kar paheli'], ['wdCard', '🔤', 'Roz ka lafz'], ['dgCard', '🎨', 'Bana kar pehchano'], ['gDraw', '🖌️', 'Saath drawing'], ['mmCard', '🃏', 'Jode milao']]]
+  ];
+  let gameOpen = null;                      // null = list of games; 'cardId' or 'mini' (a small game inside playCard)
+  const gameName = k => { for (const [, L] of HUB) for (const [id, e, n] of L) if (id === k) return e + ' ' + n; return '🎮 Game'; };
+  function hubRender() {
+    const box = $('gameHub'); box.innerHTML = '<span class="label">🎮 Kya khelein?</span>';
+    HUB.forEach(([title, L]) => {
+      const h3 = document.createElement('p'); h3.className = 'hub-h'; h3.textContent = title; box.appendChild(h3);
+      const g = document.createElement('div'); g.className = 'hub-grid';
+      L.forEach(([id, e, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hub-tile'; b.innerHTML = '<span>' + e + '</span><b>' + n + '</b>'; b.onclick = () => gameStart(id); g.appendChild(b); });
+      box.appendChild(g);
+    });
+  }
+  function gameStart(id) {
+    if (id === 'gCount') { $('gCount').click(); return; }                 // just a countdown for both, no screen of its own
+    if (id.startsWith('g')) { document.querySelectorAll('#playCard .gbox').forEach(b => b.classList.add('hide')); gameOpen = 'mini'; gameLabel = gameName(id); grpApply('play'); $(id).click(); }
+    else { gameOpen = id; gameLabel = gameName(id); grpApply('play'); }
+    scrollTo({ top: 0 });
+  }
+  let gameLabel = '';
+  function gameClose() { gameOpen = null; grpApply('play'); scrollTo({ top: 0 }); }
+  function playApply() {
+    const nav = $('subNav');
+    if (!gameOpen) { nav.classList.add('hide'); document.querySelectorAll('.tabpane[data-tab="play"]').forEach(p => p.classList.toggle('hide', p.id !== 'gameHub')); return; }
+    nav.classList.remove('hide'); nav.innerHTML = '';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'on'; b.textContent = '← Sab games'; b.onclick = gameClose; nav.appendChild(b);
+    if (gameOpen === 'mini') { const vb = [...document.querySelectorAll('#playCard .gbox')].find(b => !b.classList.contains('hide')); const N = { tttBox: '❌ Tic Tac Toe', raceBox: '⚡ Kaun pehle?', qaBox: '💬 Sawal-Jawab', wheelBox: '🎡 Spin wheel', rpsBox: '✊ Pathar kaghaz', todBox: '🎯 Sach ya Himmat', noteBox: '✉️ Khufiya khat', numBox: '🔢 Number socho', kqBox: '❓ Kitna jaante ho?', drawBox: '🖌️ Saath drawing' }; if (vb && N[vb.id]) gameLabel = N[vb.id]; }
+    const t = document.createElement('span'); t.className = 'game-ti'; t.textContent = gameLabel; nav.appendChild(t);
+    const card = gameOpen === 'mini' ? 'playCard' : gameOpen;
+    document.querySelectorAll('.tabpane[data-tab="play"]').forEach(p => p.classList.toggle('hide', p.id !== card));
+    $('playCard').classList.toggle('single', gameOpen === 'mini');
+  }
   function grpApply(t) {
+    if (t === 'play') { if (room) playApply(); else $('subNav').classList.add('hide'); return; }
     const G = GROUPS[t], nav = $('subNav');
     const videoOn = t === 'watch' && !$('stageWrap').classList.contains('hide');   // video on: nothing between header and player
     if (!G || !room || videoOn) { nav.classList.add('hide'); if (G) document.querySelectorAll('.tabpane[data-tab="' + t + '"]').forEach(p => p.classList.remove('hide')); return; }
@@ -1933,12 +1996,24 @@
     if (t === 'watch' && show.has('rdCard') && isFinite(window.__rdP)) setTimeout(() => { const b = $('rdBox'); b.scrollTop = Math.max(0, Math.min(1, window.__rdP)) * (b.scrollHeight - b.clientHeight); }, 60);
   }
   try { const hd = document.querySelector('header'); const setH = () => document.documentElement.style.setProperty('--hdrH', hd.offsetHeight + 'px'); setH(); new ResizeObserver(setH).observe(hd); } catch (e) { }
+  // Put things where they belong (moving the elements keeps all their buttons working)
+  try {
+    $('videoCard').after($('clipCard'));                                   // the video box first, saved scenes under it
+    $('playCard').after($('totCard'));                                     // the games first
+    $('lockCard').before($('roomCard'));                                   // the room itself first in Room
+    ['gNudge', 'gHug', 'gBeat'].forEach(id => { $(id).classList.add('wide'); $('pyarGames').appendChild($(id)); });   // love taps belong to "Hum", not games
+    $('zikrBox').appendChild(document.querySelector('#dayCard .tb'));      // tasbeeh → Deen
+    const qhb = $('qhSet').closest('.rt'); qhb.querySelector('b') && (qhb.querySelector('b').style.display = 'none'); $('sleepBox').appendChild(qhb);   // sleep hours → Room
+  } catch (e) { }
+  // the city box in Deen uses the same city as "Dono shehron ka aasman"
+  try { setTimeout(() => { $('rzCity').value = store.getItem('city') || ''; }, 0); $('rzCitySet').onclick = () => { $('cityIn').value = $('rzCity').value; $('citySet').click(); }; $('cityIn').addEventListener('change', () => { $('rzCity').value = $('cityIn').value; }); } catch (e) { }
   function grpOf(t, card) { const g = (GROUPS[t] || []).find(x => x[3].includes(card)); return g && g[0]; }
   function goTo(where) {
     if (!where || typeof where !== 'string') return;
     let [t, card, pane] = where.split(':');
     { const el0 = card && document.getElementById(card); if (el0 && el0.dataset.tab) t = el0.dataset.tab; }   // cards moved between tabs: follow the card
     { const g = card && grpOf(t, card); if (g) { grpSel[t] = g; } }
+    if (t === 'play' && card) { gameOpen = card === 'playCard' ? 'mini' : card; gameLabel = card === 'playCard' ? '🎮 Saath khelein' : gameName(card); }
     if (!['watch', 'chat', 'play', 'us', 'deen', 'room'].includes(t)) return;
     if (pageOpen && pageOpen() && window.Android && Android.pageHide) try { Android.pageHide(); } catch (e) { }
     const btn = document.querySelector('#tabs button[data-tab=' + t + ']'); if (btn) btn.click(); else setTab(t);
@@ -2167,6 +2242,7 @@
   window.onBack = () => {
     const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) { a.blur(); return true; }
     const ov = document.querySelector('.aud-ov'); if (ov) { ov.click(); ov.click(); return true; }
+    if (tab === 'play' && gameOpen) { gameClose(); return true; }
     if (room && tab !== 'watch') { setTab('watch'); return true; }
     return false;
   };
@@ -3763,7 +3839,7 @@
   let ptMine = null;
   async function ptRender() {
     const list = [[city, 'Aap'], [cityThem && cityThem.c, cityThem && (cityThem.w || partnerName)]].filter(x => x[0]);
-    if (!list.length) { $('ptOut').innerHTML = '<div>Pehle Hum tab mein apna shehar likhein</div>'; return; }
+    if (!list.length) { $('ptOut').innerHTML = '<div>Oopar apna shehar likhein</div>'; return; }
     const cut = s => String(s || '').slice(0, 5);
     const parts = await Promise.all(list.map(([c, w], k) => ptOne(c).then(t => { if (k === 0) ptMine = t; return '<div><small>' + esc2(w) + ' · ' + esc2(c) + '</small><b>🌅 ' + cut(t.Imsak) + ' · 🌇 ' + cut(t.Maghrib) + '</b>Sehri · Iftar<br>Fajr ' + cut(t.Fajr) + ' · Zuhr ' + cut(t.Dhuhr) + '<br>Asr ' + cut(t.Asr) + ' · Isha ' + cut(t.Isha) + '</div>'; }).catch(() => '<div><small>' + esc2(w) + '</small>Waqt nahi mile</div>')));
     $('ptOut').innerHTML = parts.join(''); iftarTick();
@@ -4415,7 +4491,7 @@
     return false;
   }
   function f18Render() { try { f18HumRender(); } catch (e) { } }
-  setTimeout(() => { try { wdShowGot(); } catch (e) { } alRender(); alDefault('subah'); dgRender(); pzRender(); wdRender(); lrRender(); dbRender(); mmRender(); slRender(); swRender(); rdRender(); f18Render(); }, 0);
+  setTimeout(() => { try { hubRender(); } catch (e) { } try { wdShowGot(); } catch (e) { } alRender(); alDefault('subah'); dgRender(); pzRender(); wdRender(); lrRender(); dbRender(); mmRender(); slRender(); swRender(); rdRender(); f18Render(); }, 0);
   setInterval(() => { if (tab === 'play') { wdRender(); } }, 60000);
 
   // ---------- 🥺 Maafi ----------
@@ -4682,6 +4758,7 @@
   }
   function drawClear() { cx.clearRect(0, 0, cv.width, cv.height); }
   function drawOpen() {
+    try { gameOpen = 'mini'; gameLabel = '🖌️ Saath drawing'; setTimeout(() => { if (tab === 'play') grpApply('play'); }, 0); } catch (e) { }
     $('drawBox').classList.remove('hide'); setTimeout(() => $('drawBox').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
     ['tttBox', 'raceBox', 'qaBox', 'wheelBox', 'rpsBox', 'todBox', 'noteBox', 'numBox'].forEach(id => $(id).classList.add('hide'));
   }
@@ -4818,6 +4895,7 @@
   // ================= Party games =================
   const NEW_BOXES = ['wheelBox', 'rpsBox', 'todBox'];
   function showGame(id) {
+    try { setTimeout(() => { if (tab === 'play' && gameOpen === 'mini') grpApply('play'); }, 0); if (gameOpen !== 'mini') { gameOpen = 'mini'; gameLabel = { tttBox: '❌ Tic Tac Toe', raceBox: '⚡ Kaun pehle?', qaBox: '💬 Sawal-Jawab', wheelBox: '🎡 Spin wheel', rpsBox: '✊ Pathar kaghaz', todBox: '🎯 Sach ya Himmat', noteBox: '✉️ Khufiya khat', numBox: '🔢 Number socho', kqBox: '❓ Kitna jaante ho?' }[id] || '🎮 Game'; if (tab === 'play') grpApply('play'); } } catch (e) { }
     document.querySelectorAll('#playCard .gbox').forEach(b => b.classList.toggle('hide', b.id !== id));
     setTimeout(() => $(id).scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
   }
