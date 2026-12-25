@@ -1050,6 +1050,7 @@
   .wd-cols { display:flex; gap:6px; margin-right:auto; } .wd-cols i { width:24px; height:24px; border-radius:50%; cursor:pointer; box-shadow:0 0 0 2px #fff, 0 0 0 3px #0002; } .wd-cols i.on { box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--p); }
   .sw-row { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45; } .sw-row input { margin-top:3px; width:20px; height:20px; flex:none; }
   #callSleep { font-size:18px; }
+  .suno-now { display:grid; gap:4px; padding:12px; border-radius:14px; background:linear-gradient(135deg,#1e1b4b,#4a4fd8); color:#fff; text-align:center; } .suno-now .btn-soft { color:#fff; background:#ffffff22; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1143,6 +1144,16 @@
   </section>
 
   <!-- Tab: Dekho -->
+  <section class="card hide tabpane" id="sunoCard" data-tab="watch">
+    <span class="label">🎧 Saath suno</span>
+    <p class="mute-s">Tilawat ya gaana — dono phones par ek saath. Screen band ho ya app peeche, awaz chalti rahegi.</p>
+    <div class="row qk-row" id="snPre"></div>
+    <div class="row"><input id="snUrl" placeholder="Ya mp3 ka link paste karein (https://…)" autocomplete="off"><button type="button" class="btn-soft" id="snGo">▶</button></div>
+    <div class="suno-now hide" id="snNow">
+      <b id="snTi"></b><small id="snTm">0:00</small>
+      <div class="row tk-row"><button type="button" class="btn-soft" id="snBk">⏪ 10</button><button type="button" class="btn-main" id="snPP">⏸</button><button type="button" class="btn-soft" id="snFw">10 ⏩</button><button type="button" class="btn-soft" id="snStop">■</button></div>
+    </div>
+  </section>
   <section class="card hide tabpane" id="swCard" data-tab="watch">
     <span class="label">🍿 Kya dekhein? — swipe karo</span>
     <p class="mute-s">Dono alag alag haan/na karein. Jo dono ko pasand ho — match! 💞</p>
@@ -1870,7 +1881,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), toastGo ? 4500 : 2200);
   }
   const GO_MEM = { diary: 'us:memCard:diary', letters: 'us:memCard:letters', jar: 'us:memCard:jar', wish: 'us:memCard:wish', dates: 'us:memCard:dates', coupon: 'us:memCard:coupon', slow: 'us:memCard:slow', ghar: 'us:memCard:ghar', song: 'us:memCard:song', promise: 'us:memCard:promise', xd: 'us:memCard:xd', night: 'us:memCard:night', tl: 'us:memCard:tl', goal: 'us:memCard:goal', para: 'deen:quranCard', clip: 'watch:clipCard', fav: 'us:memCard:fav', dk: 'us:memCard:dk', qs: 'us:memCard:qs', qsb: 'us:memCard:qs', dua: 'deen:duaCard', eidi: 'deen:eidiCard', rt: 'us:dayCard' };
-  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'play:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
+  const GO_T = { chat: 'chat', voice: 'chat', sticker: 'chat', load: 'watch', nudge: 'us:touchCard', hug: 'play:playCard', beat: 'us:touchCard', tk: 'us:touchCard', pet: 'us:petCard', st: 'us:dayCard', dq: 'us:dayCard', tb: 'us:dayCard', idea: 'us:dayCard', wk: 'us:dayCard', nr: 'us:nrCard', nrend: 'us:nrCard', tc: 'us:tapCard', lamp: 'us:lampCard', amb: 'us:lampCard', ck: 'us:memCard:cook', ll: 'play:llCard', tot: 'play:totCard', totq: 'play:totCard', ak: 'play:akCard', aknew: 'play:akCard', focus: 'play:focusCard', wo: 'play:woCard', c4new: 'play:c4Card', c4: 'play:c4Card', ludo: 'play:ludoCard', chess: 'play:chessCard', alarm: 'us:alarmCard', suno: 'watch:sunoCard', pres: 'chat', wdoodle: 'us:doodleCard', dg: 'play:dgCard', dgw: 'play:dgCard', pz: 'play:pzCard', db: 'play:dbCard', mm: 'play:mmCard', sl: 'play:slCard', rd: 'watch:rdCard', sw: 'watch:swCard', wd: 'play:wdCard', lr: 'play:lrCard', nz: 'deen:namazCard', nzr: 'deen:namazCard', sher: 'deen:sherCard', eidc: 'deen:hijriCard', sn: 'deen:sunnahCard', rz: 'deen:rozaCard', meet: 'us:usCard', bk: 'us:usCard', since: 'us:usCard', mood: 'us:usCard', greet: 'chat', sorryR: 'us:touchCard', qa: 'play:playCard', 'qa-ans': 'play:playCard', 'ttt-new': 'play:playCard', 'ttt-move': 'play:playCard', race: 'play:playCard', rps: 'play:playCard', tod: 'play:playCard', 'num-set': 'play:playCard', 'num-guess': 'play:playCard', draw: 'play:playCard', note: 'play:playCard' };
   const goFor = m => m.t === 'mem' ? (Array.isArray(m.items) && m.items.length && m.items.length < 5 && GO_MEM[m.items[m.items.length - 1].k]) || null : GO_T[m.t] || null;
   function goTo(where) {
     if (!where || typeof where !== 'string') return;
@@ -2051,6 +2062,7 @@
       case 'state':
         if (!m.kind) break;
         if (sameVideo(m) || Date.now() < syncWanted) followState(m, false);   // same video, or I pressed Sync
+        else if (!current && wasWatching(m)) { log('🎬 Wohi video wapas laga di'); followState(m, true); }   // we were on it before the app restarted
         else offerVideo(m, who);                                               // never start a video by itself
         break;
       case 'chat':
@@ -2097,6 +2109,16 @@
     }
   }
 
+  // Android back: close the keyboard / overlays, go back to Dekho; only then let the app go behind (it never closes).
+  window.onBack = () => {
+    const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) { a.blur(); return true; }
+    const ov = document.querySelector('.aud-ov'); if (ov) { ov.click(); ov.click(); return true; }
+    if (room && tab !== 'watch') { setTab('watch'); return true; }
+    return false;
+  };
+  // The video we were just watching: if the app had to start again, the partner's same video comes back by itself.
+  setInterval(() => { try { if (current && player && player.ready && player.playing() && current.kind !== 'file' && current.kind !== 'live') store.setItem('lastVid', JSON.stringify({ src: current.src, at: Date.now() })); } catch (e) { } }, 15000);
+  function wasWatching(m) { try { const l = JSON.parse(store.getItem('lastVid') || 'null'); return !!(l && m.src && l.src === m.src && Date.now() - l.at < 10 * 60000); } catch (e) { return false; } }
   function sameVideo(m) {
     if (!current) return false;
     if (m.kind === 'file') return current.kind === 'file';
@@ -2322,7 +2344,7 @@
     const lost = setTimeout(() => { if (!p.ready && webPlayer === p) { info.querySelector('.wtxt').textContent = 'Video khud nahi mili'; btn.style.display = ''; } }, 15000);
     box.append(info, btn);
     $('stage').appendChild(box);
-    let pos = 0, playing = false, at = Date.now(), wasPlaying = false;
+    let pos = 0, playing = false, at = Date.now(), wasPlaying = false; const bornAt = Date.now();
     const cmd = o => window.Android && Android.pageCmd(JSON.stringify(o));
     const p = {
       ready: false,
@@ -2334,11 +2356,11 @@
       onEvent: e => {
         if (typeof e.pos === 'number') { pos = e.pos; at = Date.now(); }
         if (typeof e.playing === 'boolean') playing = e.playing;
-        if (e.t === 'tick' && e.playing && !p.ready && !LIST_PAGE.test(url)) e = Object.assign({}, e, { t: 'found' });   // the "found" note can get lost when the site reloads itself
+        if (e.t === 'tick' && (e.playing || Date.now() - bornAt > 8000) && !p.ready && !LIST_PAGE.test(url)) e = Object.assign({}, e, { t: 'found' });   // also a paused video, after a moment   // the "found" note can get lost when the site reloads itself
         switch (e.t) {
           case 'found':
             if (LIST_PAGE.test(url)) break;                 // a drama page's promo is not the video to watch
-            if (!p.ready) { p.ready = true; clearTimeout(lost); Android.pageStatus('Video mil gayi ✓ sync on'); onReady(); }
+            if (!p.ready) { p.ready = true; clearTimeout(lost); Android.pageStatus('Video mil gayi ✓ sync on'); info.querySelector('.wtxt').textContent = 'Video mil gayi ✓'; btn.style.display = 'none'; onReady(); }
             if (!docked) setTimeout(dockNow, 200);          // show just the video inside the player box
             break;
           case 'play': playing = true; if (!sharing) send({ t: 'play', pos: e.pos }); break;
@@ -4274,9 +4296,43 @@
   (() => { const ok = hasNative('bgPref'); $('presOn').disabled = !ok; $('presNote').textContent = ok ? '' : 'Iske liye app ka naya version (v13) chahiye.'; try { if (ok) $('presOn').checked = Android.bgPrefGet('autoPres'); } catch (e) { }
     $('presOn').onchange = () => { if (hasNative('bgPref')) Android.bgPref('autoPres', $('presOn').checked); toast($('presOn').checked ? '🌅 On — partner ko khud pata chalega' : 'Band kar diya'); }; })();
 
+  // ---------- 🎧 Saath suno ----------
+  const SN_PRE = [['Surah Yaseen', '036'], ['Surah Rahman', '055'], ['Surah Mulk', '067'], ['Surah Kahf', '018'], ['Surah Waqiah', '056']].map(([ti, n]) => ({ ti: ti + ' — Mishary Alafasy', u: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/' + n + '.mp3', sh: ti.replace('Surah ', '') }));
+  let suno = null, snEl = null, snLead = false;
+  const snNative = () => hasNative('audPlay');
+  function snApply(u, ti, pos, pl) {
+    suno = { u, ti, pos, pl, at: Date.now() };
+    if (snNative()) Android.audPlay(u, ti, pos, pl);
+    else { if (!snEl) snEl = new Audio(); if (snEl.src !== u) snEl.src = u; try { if (Math.abs(snEl.currentTime - pos) > 1.5) snEl.currentTime = pos; } catch (e) { } pl ? snEl.play().catch(() => toast('🎧 Suno par ek dafa ▶ dabayein')) : snEl.pause(); }
+    snUI();
+  }
+  function snNowPos() {
+    if (!suno) return 0;
+    if (snNative()) { try { const s = JSON.parse(Android.audState()); if (s.u === suno.u && s.ready) return { pos: s.pos, pl: s.playing, dur: s.dur }; } catch (e) { } return { pos: suno.pos + (suno.pl ? (Date.now() - suno.at) / 1000 : 0), pl: suno.pl, dur: 0 }; }
+    return snEl ? { pos: snEl.currentTime, pl: !snEl.paused, dur: snEl.duration || 0 } : { pos: 0, pl: false, dur: 0 };
+  }
+  function snUI() {
+    $('snNow').classList.toggle('hide', !suno); if (!suno) return;
+    const s = snNowPos(); $('snTi').textContent = '🎧 ' + suno.ti; $('snTm').textContent = fmt(s.pos) + (s.dur ? ' / ' + fmt(s.dur) : ''); $('snPP').textContent = s.pl ? '⏸' : '▶';
+  }
+  function snDo(u, ti, pos, pl) { snLead = true; snApply(u, ti, pos, pl); send({ t: 'suno', u, ti, pos, pl }); }
+  SN_PRE.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-soft'; b.textContent = '📖 ' + p.sh; b.onclick = () => { snDo(p.u, p.ti, 0, true); toast('🎧 ' + partnerName + ' ke saath: ' + p.sh); }; $('snPre').appendChild(b); });
+  $('snGo').onclick = () => { const u = $('snUrl').value.trim(); if (!/^https:\/\/\S{5,500}$/.test(u)) { toast('https:// wala link daalein'); return; } let ti = 'Gaana'; try { ti = decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/\.\w+$/, '').slice(0, 40) || ti; } catch (e) { } snDo(u, ti, 0, true); };
+  $('snPP').onclick = () => { if (!suno) return; const s = snNowPos(); snDo(suno.u, suno.ti, s.pos, !s.pl); };
+  $('snBk').onclick = () => { if (!suno) return; const s = snNowPos(); snDo(suno.u, suno.ti, Math.max(0, s.pos - 10), s.pl); };
+  $('snFw').onclick = () => { if (!suno) return; const s = snNowPos(); snDo(suno.u, suno.ti, s.pos + 10, s.pl); };
+  $('snStop').onclick = () => { if (snNative()) Android.audStop(); else if (snEl) snEl.pause(); suno = null; snUI(); send({ t: 'suno', stop: 1 }); };
+  setInterval(() => { if (!suno) return; snUI(); const s = snNowPos(); if (snLead && s.pl) send({ t: 'sunoPos', u: suno.u, pos: s.pos }); }, 8000);
+
   // ---------- incoming ----------
   function onF18(m, who) {
     switch (m.t) {
+      case 'suno':
+        if (m.stop) { if (snNative()) Android.audStop(); else if (snEl) snEl.pause(); suno = null; snUI(); toast('🎧 ' + who + ' ne suna band kiya'); return true; }
+        if (typeof m.u !== 'string' || !/^https:\/\/\S{5,500}$/.test(m.u)) return true;
+        snLead = false; if (!suno || suno.u !== m.u) { log('🎧 ' + who + ' ke saath sun rahe hain: ' + String(m.ti || '').slice(0, 50)); toast('🎧 ' + who + ' ke saath: ' + String(m.ti || '').slice(0, 40)); }
+        snApply(m.u, String(m.ti || 'Gaana').slice(0, 60), (+m.pos || 0) + (m.pl ? 0.4 : 0), !!m.pl); return true;
+      case 'sunoPos': { if (!suno || m.u !== suno.u || snLead) return true; const s = snNowPos(); if (s.pl && Math.abs(s.pos - (+m.pos + 0.3)) > 2) snApply(suno.u, suno.ti, +m.pos + 0.3, true); return true; }
       case 'alarm': if (m.off) { toast('⏰ ' + who + ' ne alarm hata diya'); return true; } if (m.at > Date.now()) { log('⏰ ' + who + ' ne aap ke liye alarm lagaya: ' + fmtAt(+m.at)); toast('⏰ ' + who + ' aap ko ' + fmtAt(+m.at) + ' par jagayenge' + (hasNative('bgPref') ? '' : ' — iske liye app update karein')); } return true;
       case 'pres': { const T2 = { awake: '☀️ ' + who + ' jaag gaye', sleep: '🌙 ' + who + ' so gaye', woke: '⏰✓ ' + who + ' alarm se uth gaye', snooze: '😴 ' + who + ' ne 5 minute aur maange', missed: '😅 ' + who + ' alarm par nahi uthe' }[m.k]; if (T2) { log(T2); toast(T2); if (m.rid) { const L = jget('alSet', []); const a = L.find(x => x.rid === m.rid); if (a) { a.st = T2; jset('alSet', L); alRender(); } } } return true; }
       case 'wdoodle': toast('✏️ ' + who + ' ne aap ki home screen par doodle bheja'); return true;
