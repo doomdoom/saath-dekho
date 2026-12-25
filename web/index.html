@@ -919,6 +919,22 @@
   .sorry-ov { position:fixed; inset:0; z-index:80; background:#0008; display:grid; place-items:center; padding:20px; }
   .sorry-box { background:var(--card, #fff); color:inherit; border-radius:24px; padding:24px; display:grid; gap:10px; text-align:center; max-width:320px; animation:rise .4s ease both; }
   .sorry-face { font-size:72px; animation:tkbeat 1s ease-in-out infinite; } .sorry-box b { font-size:18px; }
+  /* every day card */
+  .st-them { font-size:15px; font-weight:600; }
+  .st-chips button.on { background:var(--p); color:#fff; }
+  .dq, .tb, .spin { display:grid; gap:8px; border-top:1px solid #0001; padding-top:12px; }
+  .dq p { margin:0; font-size:15px; }
+  .dq-a { background:var(--in); border-radius:12px; padding:8px 10px; margin-top:4px; color:inherit; }
+  .plant { display:flex; gap:12px; align-items:center; border-top:1px solid #0001; padding-top:12px; }
+  .plant span { font-size:52px; } .plant small { display:block; }
+  .tb-btn { justify-self:center; width:150px; height:150px; border-radius:50%; border:0; background:radial-gradient(circle at 35% 30%,#fff,#e8f6ee 60%,#bfe6cf); box-shadow:0 10px 30px #2a8a5a33, inset 0 -6px 14px #0001; color:#1d5b3d; display:grid; place-content:center; touch-action:manipulation; }
+  body.dark .tb-btn { background:radial-gradient(circle at 35% 30%,#3c5a4b,#203a2e); color:#d7f5e5; }
+  .tb-btn:active { transform:scale(.96); } .tb-btn b { font-size:44px; line-height:1; } .tb-btn.done { box-shadow:0 0 0 6px var(--ok), 0 10px 30px #2a8a5a55; }
+  #tbZikr button.on { background:var(--p); color:#fff; }
+  .tb select { flex:1; }
+  .spin-out { background:linear-gradient(135deg,#fff3d6,#ffe3ec); color:#5a3a46; border-radius:16px; padding:14px; text-align:center; font-weight:600; min-height:22px; }
+  body.dark .spin-out { background:linear-gradient(135deg,#4a3a22,#4a2636); color:#ffe6ee; }
+  .spin-out.rolling { animation:jarshake .3s linear infinite; }
   .hide { display:none !important; }
 </style>
 </head>
@@ -1082,11 +1098,37 @@
     </div>
   </section>
 
+  <!-- Hum: every day -->
+  <section class="card hide tabpane" id="dayCard" data-tab="us">
+    <span class="label">🌤️ Roz ka</span>
+    <div class="st-them" id="stThem">Partner ka haal abhi maloom nahi</div>
+    <div class="mem-chips st-chips" id="stChips"></div>
+    <div class="dq">
+      <b>❓ Aaj ka sawal</b>
+      <p id="dqQ"></p>
+      <div class="row"><input id="dqIn" maxlength="200" placeholder="Aap ka jawab…" autocomplete="off"><button type="button" class="btn-main" id="dqGo">Bhejo</button></div>
+      <div id="dqOut" class="mute-s"></div>
+    </div>
+    <div class="plant"><span id="plantE">🌱</span><div><b id="plantT">Pyaar ka paudha</b><small id="plantS" class="mute-s"></small></div></div>
+    <div class="tb">
+      <b>📿 Saath tasbeeh</b>
+      <div class="mem-chips" id="tbZikr"><button type="button" class="on">SubhanAllah</button><button type="button">Alhamdulillah</button><button type="button">Allahu Akbar</button><button type="button">Astaghfirullah</button><button type="button">Durood</button></div>
+      <button type="button" class="tb-btn" id="tbTap"><b id="tbN">0</b><small id="tbOf">/ 33</small></button>
+      <small class="mute-s" id="tbWho"></small>
+      <div class="row"><select id="tbGoal"><option>33</option><option>99</option><option>100</option><option>1000</option></select><button type="button" class="btn-soft" id="tbReset">Naye sire se</button></div>
+    </div>
+    <div class="spin">
+      <b>🎰 Aaj kya karein?</b>
+      <div id="spinOut" class="spin-out">Ghumaayein aur date ka idea paayein</div>
+      <div class="row"><button type="button" class="btn-soft" id="spinGo">Ghumao</button><button type="button" class="btn-main" id="spinSend">Partner ko bhejo</button></div>
+    </div>
+  </section>
+
   <!-- Hum: shared memories -->
   <section class="card hide tabpane" id="memCard" data-tab="us">
     <span class="label">📚 Hamari yaadein</span>
     <div class="mem-tabs" id="memTabs">
-      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button>
+      <button type="button" data-m="diary" class="on">📖 Diary</button><button type="button" data-m="letters">💌 Khat</button><button type="button" data-m="jar">🫙 Shukriya</button><button type="button" data-m="wish">🎁 Wishlist</button><button type="button" data-m="dates">📅 Tareekhein</button><button type="button" data-m="coupon">🎟️ Coupon</button>
     </div>
     <div class="mem-pane" data-m="diary">
       <p class="mute-s">Aaj ka din kaisa tha? Dono ek hi diary mein likhte hain.</p>
@@ -1113,6 +1155,13 @@
       <div class="row"><input id="wsIn" maxlength="80" placeholder="Jaise: neeli chudiyan" autocomplete="off"><button type="button" class="btn-main" id="wsAdd">Jodo</button></div>
       <b class="mem-h">Partner ki khwahishein</b><div id="wsThem" class="mem-list"></div>
       <b class="mem-h">Meri khwahishein</b><div id="wsMine" class="mem-list"></div>
+    </div>
+    <div class="mem-pane hide" data-m="coupon">
+      <p class="mute-s">Partner ko pyaar ke coupon dein. Woh jab chahein "Use karo" daba kar aap se le sakte hain.</p>
+      <div class="mem-chips" id="cpChips"><button type="button">Aaj movie aap chunein 🎬</button><button type="button">Ek lambi call, koi jaldi nahi 📞</button><button type="button">Aap ki pasand ka khana 🍕</button><button type="button">Ek gaana sirf aap ke liye 🎤</button><button type="button">Bahas mein aap jeete 🏳️</button><button type="button">Ek surprise gift 🎁</button></div>
+      <div class="row"><input id="cpIn" maxlength="80" placeholder="Apna coupon likhein…" autocomplete="off"><button type="button" class="btn-main" id="cpAdd">Dein</button></div>
+      <b class="mem-h">Mujhe mile coupon</b><div id="cpThem" class="mem-list"></div>
+      <b class="mem-h">Main ne diye</b><div id="cpMine" class="mem-list"></div>
     </div>
     <div class="mem-pane hide" data-m="dates">
       <p class="mute-s">Saalgirah, birthday, pehli mulaqat… Har saal yaad dilaayenge.</p>
@@ -1291,7 +1340,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   // Things that belong to a room (watch-list, history, dates…) are stored per room, so rooms never mix.
-  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem'];
+  const ROOM_KEYS = ['bucket', 'meet', 'since', 'streakDays', 'wl', 'wlDel', 'recent', 'pet', 'lastChat', 'mem', 'stMine', 'stThem', 'dq', 'tb'];
   const LS = window.localStorage;
   const scoped = k => ROOM_KEYS.includes(k) ? k + '@' + (LS.getItem('room') || '') : k;
   if (!LS.getItem('scoped1')) {                 // one-time: the existing data belongs to the current room
@@ -1491,7 +1540,7 @@
     if (typeof m.from === 'string') members.set(m.from, { name: partnerName, seen: partnerSeen });
     setPartner(true);
     const who = partnerName;
-    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who)) return;
+    if (onShare(m, who) || onUs(m, who) || onLove(m, who) || onParty(m, who) || onExtra(m, who) || onMore(m, who) || onFun(m, who) || onTouch(m, who) || onPet(m, who) || onMem(m, who) || onSorry(m, who) || onDay(m, who)) return;
     switch (m.t) {
       case 'hello':
         log(who + ' room mein aa gaye 💕');
@@ -2506,7 +2555,7 @@
 
   // ---------- 📚 Shared memories: diary, letters, gratitude jar, wishlist, dates ----------
   // Every item: {id, k (kind), ts, by (member id), bn (name), del?, ...}. Newest ts wins, deletes stay as tombstones.
-  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates'];
+  const MEM_KINDS = ['diary', 'letters', 'jar', 'wish', 'dates', 'coupon'];
   let mem = (() => { try { const x = JSON.parse(store.getItem('mem') || '[]'); return Array.isArray(x) ? x : []; } catch (e) { return []; } })();
   const memId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const memOf = k => mem.filter(x => x.k === k && !x.del);
@@ -2523,6 +2572,7 @@
     if (x.k === 'letters') { o.ti = S(x.ti, 40); o.tx = S(x.tx, 1000); o.op = +x.op || 0; }
     if (x.k === 'jar') o.tx = S(x.tx, 200);
     if (x.k === 'wish') { o.tx = S(x.tx, 80); o.res = S(x.res, 40); }
+    if (x.k === 'coupon') { o.tx = S(x.tx, 80); o.used = +x.used || 0; }
     if (x.k === 'dates') { o.ti = S(x.ti, 40); o.dt = /^\d{4}-\d{2}-\d{2}$/.test(x.dt) ? x.dt : ''; if (!o.dt) return null; }
     return o;
   }
@@ -2556,6 +2606,12 @@
     them.forEach(it => { const d = memEl(it, esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' · ' + ago(it.at) + '</small>'); const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn' + (it.res ? ' on' : ''); b.textContent = it.res ? (it.res === me ? '✅ Aap laayenge (raaz hai)' : '✅ Koi laa raha hai') : '🎁 Main laaunga'; b.onclick = () => memPut(Object.assign({}, it, { res: it.res === me ? '' : me })); d.appendChild(b); box.appendChild(d); });
     box = $('wsMine'); box.innerHTML = mine.length ? '' : empty('Apni khwahish likhein 🌟');
     mine.forEach(it => box.appendChild(memEl(it, esc2(it.tx), true)));   // never shows who reserved it
+    // coupons
+    const C = memOf('coupon').sort((a, b) => b.at - a.at);
+    box = $('cpThem'); const cT = C.filter(x => x.by !== me); box.innerHTML = cT.length ? '' : empty('Abhi koi coupon nahi mila');
+    cT.forEach(it => { const d = memEl(it, '🎟️ ' + esc2(it.tx) + '<small>' + esc2(memWho(it)) + ' ki taraf se' + (it.used ? ' · use kiya ' + ago(it.used) : '') + '</small>'); if (!it.used) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wish-btn'; b.textContent = 'Use karo'; b.onclick = () => { if (confirm('Yeh coupon abhi use karein?')) memPut(Object.assign({}, it, { used: Date.now() })); }; d.appendChild(b); } box.appendChild(d); });
+    box = $('cpMine'); const cM = C.filter(x => x.by === me); box.innerHTML = cM.length ? '' : empty('Partner ko pehla coupon dein 💝');
+    cM.forEach(it => box.appendChild(memEl(it, '🎟️ ' + esc2(it.tx) + '<small>' + (it.used ? '✅ Use ho gaya ' + ago(it.used) : 'Abhi use nahi hua') + '</small>', true)));
     // dates
     box = $('dtList'); L = memOf('dates').map(it => Object.assign({ n: dtNext(it.dt) }, it)).sort((a, b) => a.n.days - b.n.days); box.innerHTML = L.length ? '' : empty('Koi tareekh nahi. Saalgirah ya birthday jodein 🎂');
     L.forEach(it => box.appendChild(memEl(it, '<span class="dt-left">' + (it.n.days === 0 ? 'Aaj! 🎉' : it.n.days + ' din') + '</span><b>' + esc2(it.ti) + '</b><small>' + new Date(it.dt + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + (it.n.yrs > 0 ? ' · ' + it.n.yrs + ' saal' : '') + '</small>', true)));
@@ -2576,6 +2632,8 @@
     $('jarView').classList.remove('shake'); void $('jarView').offsetWidth; $('jarView').classList.add('shake');
     setTimeout(() => { const n = $('jrNote'); n.classList.remove('hide'); n.innerHTML = esc2(it.tx) + '<br><small>— ' + esc2(memWho(it)) + '</small>'; }, 600);
   };
+  document.querySelectorAll('#cpChips button').forEach(b => b.onclick = () => { $('cpIn').value = b.textContent; });
+  $('cpAdd').onclick = () => { const v = need('cpIn', 'Coupon likhein ya upar se chunein'); if (!v) return; memNew('coupon', { tx: v, used: 0 }); $('cpIn').value = ''; toast('🎟️ Coupon de diya'); };
   $('wsAdd').onclick = () => { const v = need('wsIn', 'Pehle kuch likhein'); if (!v) return; memNew('wish', { tx: v, res: '' }); $('wsIn').value = ''; };
   $('dtAdd').onclick = () => { const ti = need('dtTi', 'Tareekh ka naam likhein'); if (!ti) return; const dt = $('dtIn').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) { toast('Tareekh chunein'); return; } memNew('dates', { ti, dt }); $('dtTi').value = $('dtIn').value = ''; };
   function memToday() {
@@ -2583,7 +2641,7 @@
     const t = memOf('dates').filter(x => dtNext(x.dt).days === 0);
     if (t.length) { sessionStorage.setItem(k, 1); setTimeout(() => { toast('🎉 Aaj ' + t.map(x => x.ti).join(', ') + '!'); heartRain(); }, 2500); }
   }
-  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi' };
+  const MEM_NEWS = { diary: '📖 {w} ne diary mein likha', letters: '💌 {w} ne aap ke liye ek band khat likha', jar: '🫙 {w} ne shukriya jar mein parchi daali', wish: '🎁 {w} ki nayi khwahish', dates: '📅 {w} ne ek khaas tareekh jodi', coupon: '🎟️ {w} ne aap ko ek pyaar ka coupon diya' };
   function onMem(m, who) {
     if (m.t === 'hello') { const all = mem.slice(-300); if (all.length) send({ t: 'mem', items: all }); return false; }
     if (m.t !== 'mem' || !Array.isArray(m.items)) return false;
@@ -2596,12 +2654,82 @@
       if (isNew) mem.push(it); else mem[i] = it;
       changed = true;
       if (isNew && !it.del && it.by !== me && Date.now() - it.at < 864e5 && m.items.length < 5) toast(MEM_NEWS[it.k].replace('{w}', who));
+      if (!isNew && it.k === 'coupon' && it.used && it.by === me && Date.now() - it.used < 60000) { toast('🎟️ ' + who + ' ne coupon use kiya: ' + it.tx); vib([80, 60, 80]); }
       if (!isNew && it.k === 'letters' && it.op && it.by === me && Date.now() - it.op < 60000) toast('💌 ' + who + ' ne aap ka khat khol liya');
     });
     if (changed) memSave();
     return true;
   }
   memRender(); memToday();
+
+  // ---------- 🌤️ Roz ka: status, daily question, plant, tasbeeh, date spinner ----------
+  const ST = ['🟢 Free hoon', '💼 Kaam par', '🚗 Raaste mein', '🍳 Khana bana rahi/raha', '🕌 Namaz', '😴 So raha/rahi', '🤒 Tabiyat theek nahi', '📵 Busy, baad mein'];
+  let stMine = +store.getItem('stMine') || -1, stThem = (() => { try { return JSON.parse(store.getItem('stThem') || 'null'); } catch (e) { return null; } })();
+  function stRender() {
+    $('stChips').innerHTML = '';
+    ST.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.classList.toggle('on', i === stMine); b.onclick = () => { stMine = stMine === i ? -1 : i; store.setItem('stMine', stMine); send({ t: 'st', s: stMine }); stRender(); }; $('stChips').appendChild(b); });
+    $('stThem').textContent = stThem && ST[stThem.s] ? (stThem.w || partnerName) + ': ' + ST[stThem.s] + ' · ' + ago(stThem.at) : 'Partner ka haal abhi maloom nahi';
+  }
+  const DQ = ['Hamari pehli mulaqat mein aap ko mujh mein sab se pehle kya acha laga?', 'Agar kal chhutti ho to saath kya karna chahenge?', 'Meri kaunsi aadat aap ko sab se pyaari lagti hai?', 'Bachpan ki koi aisi yaad jo aap ne mujhe kabhi nahi batayi?', 'Hum dono saath kis shehar mein ghoomne jaayen?', 'Aap ka sab se pasandeeda khana jo main banaun?', 'Kis baat par aap ko mujh par sab se zyada fakhr hai?', 'Agle saal hum dono ko kya naya seekhna chahiye?', 'Aap ka mood kharab ho to main kya karun ke theek ho jaye?', 'Hamari shaadi / rishte ka sab se khoobsurat din kaunsa tha?', 'Agar ek din ke liye kuch bhi ban sakte to kya bante?', 'Kaunsa gaana sun kar aap ko meri yaad aati hai?', 'Paanch saal baad hum dono ko kahan dekhte hain?', 'Mujh se pehli baar baat karte waqt aap kya soch rahe the?', 'Aap ki zindagi ka sab se bara sapna kya hai?', 'Kaunsi cheez aap ko foran muskura deti hai?', 'Agar hum ek movie ke kirdar hote to kaunsi movie hoti?', 'Kaunsi choti si baat aap ko mujh se sun kar acha lagta hai?', 'Hamara ghar kaisa ho — sab se zaroori cheez kya ho?', 'Kis cheez se aap ko sab se zyada dar lagta hai?', 'Aaj ka din 1 se 10 mein kitna acha tha, aur kyun?', 'Aap ka pasandeeda mausam aur us mein kya karna pasand hai?', 'Koi aisi baat jis ke liye aap ne mujhe kabhi shukriya nahi kaha?', 'Agar humein ek hafta bina phone ke guzaarna ho to kahan guzaarein?', 'Meri kaunsi baat pehle ajeeb lagti thi, ab pyaari lagti hai?', 'Aap ke liye "ghar" ka matlab kya hai?', 'Kaunsi aadat aap chhorna chahte hain aur main kaise madad karun?', 'Hum dono ki jodi ko ek lafz mein kya kahenge?', 'Ramzan / Eid ki koi khaas yaad?', 'Agar main aaj aap ke paas hota/hoti to sab se pehle kya karte?'];
+  let dq = (() => { try { return JSON.parse(store.getItem('dq') || 'null'); } catch (e) { return null; } })();
+  const dqDay = () => dqDayKey(new Date());
+  function dqRender() {
+    const d = dqDay(); if (!dq || dq.d !== d) dq = { d, mine: '', theirs: '', tw: '' };
+    $('dqQ').textContent = DQ[Math.floor(Date.now() / 864e5 + 3) % DQ.length];
+    const o = $('dqOut'); o.innerHTML = '';
+    $('dqIn').parentElement.classList.toggle('hide', !!dq.mine);
+    if (dq.mine && dq.theirs) o.innerHTML = '<div class="dq-a"><b>Aap:</b> ' + esc2(dq.mine) + '</div><div class="dq-a"><b>' + esc2(dq.tw || partnerName) + ':</b> ' + esc2(dq.theirs) + '</div>';
+    else if (dq.mine) o.textContent = '✅ Aap ne jawab de diya. Partner ke jawab ka intezar… dono ke baad dikhega 🤫';
+    else if (dq.theirs) o.textContent = '💬 ' + (dq.tw || partnerName) + ' jawab de chuke hain. Aap bhi dein to dono dikhenge.';
+  }
+  $('dqGo').onclick = () => { const v = need('dqIn', 'Pehle jawab likhein'); if (!v) return; dqRender(); dq.mine = v; store.setItem('dq', JSON.stringify(dq)); send({ t: 'dq', d: dq.d, a: v }); $('dqIn').value = ''; dqRender(); };
+  function plantRender() {
+    const n = typeof streakCount === 'function' ? streakCount() : 0;
+    const [e, t] = n >= 30 ? ['🌳', 'Ghana darakht'] : n >= 15 ? ['🌷', 'Phool khil gaye'] : n >= 7 ? ['🪴', 'Paudha bara ho raha hai'] : n >= 3 ? ['🌿', 'Pattiyan nikal aayin'] : ['🌱', 'Nanha beej'];
+    $('plantE').textContent = e; $('plantT').textContent = t;
+    $('plantS').textContent = n + ' din lagataar saath · roz baat karein to bara hoga' + (n < 30 ? ' (agla roop ' + (n < 3 ? 3 : n < 7 ? 7 : n < 15 ? 15 : 30) + ' din par)' : '');
+  }
+  // tasbeeh: each person's count is kept separately and summed, so taps from both phones never clash
+  let tb = (() => { try { return JSON.parse(store.getItem('tb') || 'null'); } catch (e) { return null; } })() || { z: 0, goal: 33, c: {}, names: {}, ts: 0 };
+  const tbTotal = () => Object.values(tb.c).reduce((a, b) => a + (+b || 0), 0);
+  function tbRender() {
+    const n = tbTotal(); $('tbN').textContent = n; $('tbOf').textContent = '/ ' + tb.goal; $('tbGoal').value = String(tb.goal);
+    $('tbTap').classList.toggle('done', n >= tb.goal);
+    document.querySelectorAll('#tbZikr button').forEach((b, i) => b.classList.toggle('on', i === tb.z));
+    const parts = Object.entries(tb.c).filter(([, v]) => v > 0).map(([id, v]) => (id === me ? 'Aap' : tb.names[id] || partnerName) + ' ' + v);
+    $('tbWho').textContent = parts.join(' · ');
+  }
+  let tbSendT = 0;
+  function tbSave(share) { store.setItem('tb', JSON.stringify(tb)); tbRender(); if (share) { clearTimeout(tbSendT); tbSendT = setTimeout(() => send({ t: 'tb', s: { z: tb.z, goal: tb.goal, ts: tb.ts, n: tb.c[me] || 0 } }), 400); } }
+  $('tbTap').onclick = () => { const before = tbTotal(); tb.c[me] = (tb.c[me] || 0) + 1; vib(15); if (before < tb.goal && tbTotal() >= tb.goal) { vib([120, 80, 120]); heartRain(); toast('📿 ' + tb.goal + ' poore! MashaAllah'); } tbSave(true); };
+  document.querySelectorAll('#tbZikr button').forEach((b, i) => b.onclick = () => { if (tb.z === i) return; tb = { z: i, goal: tb.goal, c: {}, names: {}, ts: Date.now() }; tbSave(true); });
+  $('tbGoal').onchange = () => { tb.goal = +$('tbGoal').value || 33; tb.ts = Date.now(); tbSave(true); };
+  $('tbReset').onclick = () => { tb = { z: tb.z, goal: tb.goal, c: {}, names: {}, ts: Date.now() }; tbSave(true); };
+  const IDEAS = ['Ek hi movie saath dekho aur beech mein chat karo 🎬', 'Ek hi recipe dono apne apne ghar banao, phir video call par khao 🍝', 'Ek doosre ke liye 5 gaanon ki playlist banao 🎶', 'Bachpan ki tasveerein ek doosre ko dikhao aur kahaniyan sunao 👶', 'Ek ghante ki "koi phone nahi, sirf baatein" call 📞', 'Saath Ludo / Tic Tac Toe khelo, haarne wala gaana gaaye 🎲', 'Apni pehli mulaqat ki kahani ek doosre ki zubaani suno 💭', 'Agli chhutti ki trip plan karo — budget ke saath ✈️', 'Ek doosre ko khat likho aur "Khat" mein band karke bhejo 💌', 'Aasmaan ki taraf dekh kar call karo — chaand ek hi hai 🌙', 'Ek hi kitaab ka ek chapter saath parho 📚', 'Quiz khelo: kaun mujhe zyada jaanta hai? 🧠', 'Saath Quran ki ek surah parho aur tasbeeh karo 📿', '20 sawal: ek cheez socho, doosra pehchaane 🤔', 'Apne sapnon ke ghar ka naqsha milkar banao 🏡', 'Purani chat parho aur pehli baatein yaad karo 💬', 'Dono apni pasandeeda chai/coffee bana kar "chai date" karo ☕', 'Ek doosre ko 3 cheezein batao jo aaj achi lagi 🌟'];
+  let spinIdx = -1;
+  $('spinGo').onclick = () => {
+    const o = $('spinOut'); o.classList.add('rolling'); let k = 0;
+    const t = setInterval(() => { o.textContent = IDEAS[Math.floor(Math.random() * IDEAS.length)]; if (++k > 12) { clearInterval(t); o.classList.remove('rolling'); spinIdx = Math.floor(Math.random() * IDEAS.length); o.textContent = IDEAS[spinIdx]; vib(30); } }, 90);
+  };
+  $('spinSend').onclick = () => { if (spinIdx < 0) { toast('Pehle ghumaayein'); return; } send({ t: 'idea', i: spinIdx }); toast('🎰 Partner ko bhej diya'); };
+  function onDay(m, who) {
+    switch (m.t) {
+      case 'hello': if (stMine >= 0) send({ t: 'st', s: stMine }); if (dq && dq.mine && dq.d === dqDay()) send({ t: 'dq', d: dq.d, a: dq.mine }); if (tb.ts || tb.c[me]) send({ t: 'tb', s: { z: tb.z, goal: tb.goal, ts: tb.ts, n: tb.c[me] || 0 } }); return false;
+      case 'st': { const s = +m.s; const changed = !stThem || stThem.s !== s; stThem = { s, w: who, at: Date.now() }; store.setItem('stThem', JSON.stringify(stThem)); stRender(); if (changed && ST[s]) toast(who + ': ' + ST[s]); if (typeof widgetSoon === 'function') widgetSoon(); return true; }
+      case 'dq': if (typeof m.a === 'string' && m.d === dqDay()) { dqRender(); const fresh = !dq.theirs; dq.theirs = m.a.slice(0, 200); dq.tw = who; store.setItem('dq', JSON.stringify(dq)); dqRender(); if (fresh) toast('❓ ' + who + ' ne aaj ke sawal ka jawab diya'); } return true;
+      case 'tb': {
+        const s = m.s; if (!s || !Number.isFinite(s.ts) || !Number.isFinite(s.n)) return true;
+        if (s.ts > tb.ts) tb = { z: +s.z || 0, goal: +s.goal || 33, c: {}, names: {}, ts: s.ts };   // they started a new round
+        if (s.ts >= tb.ts) { tb.c[m.from] = Math.max(0, Math.min(100000, s.n)); tb.names[m.from] = who; }
+        store.setItem('tb', JSON.stringify(tb)); tbRender(); return true;
+      }
+      case 'idea': if (IDEAS[m.i]) { $('spinOut').textContent = IDEAS[m.i]; spinIdx = m.i; toast('🎰 ' + who + ': ' + IDEAS[m.i]); } return true;
+    }
+    return false;
+  }
+  const dqDayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  stRender(); tbRender(); setTimeout(() => { dqRender(); plantRender(); }, 0);   // dayKey / streak are defined further down
+  setInterval(() => { if (tab === 'us') { stRender(); plantRender(); dqRender(); } }, 60000);
 
   // ---------- 🥺 Maafi ----------
   $('sorryBtn').onclick = () => { send({ t: 'sorry' }); toast('🥺 Sorry bhej diya… intezar karein'); };
@@ -2678,7 +2806,8 @@
     let petTxt = '';
     if (pet) { const avg = (petVal('food') + petVal('water') + petVal('play')) / 3; petTxt = pet.e + ' ' + pet.n + ' · ' + (avg >= 70 ? 'bohat khush 😻' : avg >= 40 ? 'theek hai 🙂' : 'udaas hai, khana do 🥺'); }
     const names = [...members.values()].map(x => x.name);
-    const p = names.length ? names.join(', ') + ' online 🟢' : partnerName !== 'Partner' ? partnerName : '';
+    let p = names.length ? names.join(', ') + ' online 🟢' : partnerName !== 'Partner' ? partnerName : '';
+    if (typeof stThem !== 'undefined' && stThem && ST[stThem.s]) p = (stThem.w || partnerName) + ': ' + ST[stThem.s];
     Android.widgetData(JSON.stringify({ p, pet: petTxt, meet: meetTxt, last: lastChat ? lastChat.w + ': ' + lastChat.t : '', me: myName() }));
   }
   function widgetSoon() { clearTimeout(widgetT); widgetT = setTimeout(widgetPush, 1500); }
