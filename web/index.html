@@ -2159,6 +2159,7 @@
   // Any other website (Facebook, Instagram, Dailymotion, movie sites…): opened in the in-app browser,
   // where inject.js finds the page's video and reports to onPageEvent below.
   let webPlayer = null;
+  const LIST_PAGE = /\/(series|sharer|season|seasons|show|shows|playlist|category|view-all)(\/|$)/i;
   function makeWeb(url) {
     const box = document.createElement('div');
     box.style.cssText = 'display:grid;place-items:center;gap:12px;padding:16px;text-align:center;background:linear-gradient(135deg,#8f6bff,#7357f6);color:#fff';
@@ -2187,6 +2188,7 @@
         if (typeof e.playing === 'boolean') playing = e.playing;
         switch (e.t) {
           case 'found':
+            if (LIST_PAGE.test(url)) break;                 // a drama page's promo is not the video to watch
             if (!p.ready) { p.ready = true; clearTimeout(lost); Android.pageStatus('Video mil gayi ✓ sync on'); onReady(); }
             if (!docked) setTimeout(dockNow, 200);          // show just the video inside the player box
             break;
@@ -2195,6 +2197,16 @@
           case 'seek': if (!sharing) send({ t: 'seek', pos: e.pos, playing: e.playing }); break;
           case 'novideo': Android.pageStatus('Video nahi mili — page par video chalayein'); info.querySelector('.wtxt').textContent = 'Video khud nahi mili'; btn.style.display = ''; break;
           case 'blocked': toast('Video par ek dafa play dabayein'); break;
+          case 'url': {
+            // While this phone shows the full website, opening another video page there (an episode) puts it on both phones.
+            const u = String(e.url || '');
+            if (!/^https?:\/\//i.test(u) || u === url || u.length > 600) break;
+            if (pageIsFull && current && current.kind === 'web' && current.src !== u && !LIST_PAGE.test(u)) {
+              pageIsFull = false; toast('🎬 Yeh episode dono ke liye laga rahe hain…');
+              setTimeout(() => openVideo('web', u, null, true), 300);
+            }
+            break;
+          }
         }
         if (playing && !wasPlaying && pageIsFull) setTimeout(dockNow, 400);   // video started: shrink the site into the player box
         wasPlaying = playing;
@@ -2204,6 +2216,12 @@
     $('webBar').classList.remove('hide');
     if (window.Android) {
       Android.openPage(url); pageIsFull = false; docked = false;    // loads hidden; docks when its video is found
+      if (LIST_PAGE.test(url)) {
+        // A drama/series or share link has no single video: show the site so an episode can be picked.
+        clearTimeout(lost); info.querySelector('.wtxt').textContent = 'Yeh poore drame ka link hai — episode chunein';
+        btn.textContent = 'Episode chunein'; btn.style.display = '';
+        setTimeout(() => { if (webPlayer === p && !p.ready) { pageFull(); Android.pageStatus('Episode par tap karein — dono ke liye lag jayega'); } }, 1200);
+      }
     }
     else { status('Website wale links sirf phone app mein chalte hain'); }
     return p;

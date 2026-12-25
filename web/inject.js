@@ -47,7 +47,9 @@
     var x = best();
     if (x && (x !== v) && (!v || !v.isConnected || (v.paused && !x.paused))) attach(x);
     if (v) emit({ t: 'tick', pos: v.currentTime || 0, playing: !v.paused && !v.ended });
+    if (location.href !== lastUrl) { lastUrl = location.href; emit({ t: 'url', url: lastUrl }); }   // the site moved to another page (e.g. an episode was tapped)
   }, 1000);
+  var lastUrl = '';
 
   // ---- Live share: send this page's video to the partner over WebRTC (for sites only one phone can open) ----
   var sc = null, scFrom = null, scTx = null, scIce = null;
