@@ -134,7 +134,9 @@
     voStyle = d.createElement('style');
     // Hide the whole site (headers, menus, logos that sit above the player); only the video stays visible.
     voStyle.textContent = 'html,body{overflow:hidden!important;background:#000!important}' +
-      'body{visibility:hidden!important}video[data-sdvo]{visibility:visible!important}';
+      'body{visibility:hidden!important}video[data-sdvo]{visibility:visible!important}' +
+      // sites test for ad blockers with an off-screen "ad" box: keep it visible or they refuse to play (ARY)
+      '.adsbox,.ad-banner,.pub_300x250,.pub_300x250m,.pub_728x90,.text-ad,.textAd,.text_ad,.text_ads,.text-ads,.text-ad-links{visibility:visible!important}';
     d.documentElement.appendChild(voStyle);
   }
   setInterval(function () { if (voWant) voApply(); }, 1000);
