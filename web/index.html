@@ -2186,6 +2186,7 @@
       onEvent: e => {
         if (typeof e.pos === 'number') { pos = e.pos; at = Date.now(); }
         if (typeof e.playing === 'boolean') playing = e.playing;
+        if (e.t === 'tick' && e.playing && !p.ready && !LIST_PAGE.test(url)) e = Object.assign({}, e, { t: 'found' });   // the "found" note can get lost when the site reloads itself
         switch (e.t) {
           case 'found':
             if (LIST_PAGE.test(url)) break;                 // a drama page's promo is not the video to watch
