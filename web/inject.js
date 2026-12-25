@@ -115,7 +115,7 @@
     'width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;' +
     'transform:none!important;object-fit:contain!important;background:#000!important;z-index:2147483647!important;';
   function voOff() {
-    if (voVid) { if (voOld === null) voVid.removeAttribute('style'); else voVid.setAttribute('style', voOld); voVid.controls = voCtl; }
+    if (voVid) { if (voOld === null) voVid.removeAttribute('style'); else voVid.setAttribute('style', voOld); voVid.controls = voCtl; voVid.removeAttribute('data-sdvo'); }
     if (voStyle && voStyle.parentNode) voStyle.parentNode.removeChild(voStyle);
     voVid = null; voStyle = null;
   }
@@ -127,9 +127,12 @@
     voVid = x; voOld = x.getAttribute('style'); voCtl = x.controls;
     x.setAttribute('style', (voOld || '') + VO_CSS);
     x.controls = true;
+    x.setAttribute('data-sdvo', '1');
     var d = x.ownerDocument;
     voStyle = d.createElement('style');
-    voStyle.textContent = 'html,body{overflow:hidden!important;background:#000!important}';
+    // Hide the whole site (headers, menus, logos that sit above the player); only the video stays visible.
+    voStyle.textContent = 'html,body{overflow:hidden!important;background:#000!important}' +
+      'body{visibility:hidden!important}video[data-sdvo]{visibility:visible!important}';
     d.documentElement.appendChild(voStyle);
   }
   setInterval(function () { if (voWant) voApply(); }, 1000);
