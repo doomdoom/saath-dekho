@@ -1315,8 +1315,11 @@
     });
   }
 
+  // Which video a play/pause/seek belongs to (any phone file counts as "the file": names can differ between phones).
+  const syncKey = () => !current ? '' : current.kind === 'file' ? 'file' : current.kind === 'live' ? 'live' : String(current.src || '');
   function send(msg) {
     if (!room || !link) return;
+    if ((msg.t === 'play' || msg.t === 'pause' || msg.t === 'seek') && msg.vk === undefined) msg.vk = syncKey();
     msg.from = me; msg.name = myName();
     if (!link.send(msg)) status('Message nahi gaya — internet check karein');
   }
@@ -1387,17 +1390,13 @@
         log(who + ' ne nayi video lagayi 🎬');
         followState({ kind: m.kind, src: m.src, fileName: m.fileName, pos: 0, playing: false }, true);
         break;
-      case 'play':
+      case 'play': case 'pause': case 'seek':
+        // Never move a different video: only follow when we are on the same one.
+        if (!current || (typeof m.vk === 'string' && m.vk !== syncKey())) break;
+        if (m.t === 'pause') { log(who + ' ne pause kiya ⏸ ' + fmt(m.pos)); applyPos(m.pos, false); break; }
+        if (m.t === 'seek') { log(who + ' ' + fmt(m.pos) + ' par le gaye ⏩'); applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); break; }
         log(who + ' ne play kiya ▶ ' + fmt(m.pos));
         applyPos(m.pos + 0.4, true);
-        break;
-      case 'pause':
-        log(who + ' ne pause kiya ⏸ ' + fmt(m.pos));
-        applyPos(m.pos, false);
-        break;
-      case 'seek':
-        log(who + ' ' + fmt(m.pos) + ' par le gaye ⏩');
-        applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing);
         break;
     }
   }
@@ -1425,6 +1424,10 @@
     if (sameVideo(m) && !isNewLoad) { applyPos(m.pos + (m.playing ? 0.4 : 0), m.playing); return; }
     pending = { pos: m.pos || 0, playing: !!m.playing };
     if (m.kind === 'file') {
+      if (current && current.kind !== 'file') {        // close the old video so it can't start by itself
+        if (player) player.destroy(); player = null; current = null;
+        $('stage').innerHTML = ''; $('stageWrap').classList.add('hide'); $('reactCard').classList.add('hide'); setTab(tab);
+      }
       $('fileHint').textContent = '🎞️ ' + partnerName + ' ne phone se "' + (m.fileName || 'video') + '" chalayi hai. Aap bhi apne phone se wohi file choose karein.';
       $('fileHint').classList.remove('hide');
       toast('Wohi video file choose karein');
