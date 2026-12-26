@@ -1923,6 +1923,27 @@
   .wheel-wrap::before { border-top-color:#e9558f !important; filter:drop-shadow(0 2px 0 #6d5a86) !important; transform-origin:50% 0; }
   .wheel-wrap.tk::before { transform:translateX(-50%) rotate(-14deg); }
   .wheel-wrap svg { filter:drop-shadow(0 6px 0 rgba(109,90,134,.35)) !important; }
+
+  /* word games: storybook look */
+  #kqScore { display:none; }
+  #kqBox .kq-opts button { border:2px solid #6d5a86; box-shadow:0 3px 0 #6d5a86; color:#4a3a63; font-weight:600; transition:transform .08s, box-shadow .08s; }
+  #kqBox .kq-opts button:not(:disabled):active { transform:translateY(2px); box-shadow:0 1px 0 #6d5a86; }
+  #kqBox .kq-opts button.on { background:#d9cffd; } #kqBox .kq-opts button.right { background:#bfe0b4; border-color:#6d5a86; animation:pop .4s ease; } #kqBox .kq-opts button.wrong { background:#ffc9dc; border-color:#6d5a86; }
+  #qaMine, #qaTheirs { border:2px solid #6d5a86; box-shadow:0 3px 0 #6d5a86; color:#4a3a63; font-weight:600; }
+  #qaMine { background:#ffc9dc; margin-right:18%; } #qaTheirs { background:#f6d48f; margin-left:18%; }
+  .ak-need { display:flex; align-items:center; gap:12px; text-align:left; background:#fff7e6; color:#4a3a63; border:2px solid #6d5a86; box-shadow:0 3px 0 #6d5a86; transition:background .2s; }
+  .ak-need.mine { background:#ffe3ee; }
+  .ak-letter { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:24px; font-weight:800; background:#f6d48f; border:2.5px solid #6d5a86; color:#4a3a63; }
+  .ak-letter.bump { animation:pop .45s ease; }
+  #akLog .mem-it { border:2px solid #6d5a86; background:#fff; color:#4a3a63; margin-left:14%; animation:bubble .3s ease both; }
+  #akLog .mem-it.mine { background:#ffc9dc; margin-left:0; margin-right:14%; }
+  #pzClue { border:2px solid #6d5a86; box-shadow:0 3px 0 #6d5a86; background:#fff7e6; color:#4a3a63; }
+  #wdCard .wd-grid i { border:2px solid #6d5a86 !important; border-radius:8px; color:#4a3a63 !important; background:#fff; }
+  #wdCard .wd-grid i.g { background:#9be3a6 !important; } #wdCard .wd-grid i.y { background:#f6d48f !important; } #wdCard .wd-grid i.b { background:#ddd6e8 !important; }
+  #wdCard .wd-grid > div.flip i { animation:wdFlip .5s ease both; }
+  #wdCard .wd-grid > div.flip i:nth-child(2) { animation-delay:.1s; } #wdCard .wd-grid > div.flip i:nth-child(3) { animation-delay:.2s; } #wdCard .wd-grid > div.flip i:nth-child(4) { animation-delay:.3s; } #wdCard .wd-grid > div.flip i:nth-child(5) { animation-delay:.4s; }
+  @keyframes wdFlip { 0% { transform:rotateX(90deg); } 60% { transform:rotateX(-12deg); } 100% { transform:none; } }
+  #dgCanvas { border:2.5px solid #6d5a86 !important; box-shadow:0 4px 0 #6d5a86; border-radius:18px; background:#fffdf7; }
   /* one family everywhere: the old serif headings (Playfair / Georgia) become Poppins */
   .hero h2, .hm-qh, .hm-qh b, .qs-book, .qs-ti, .qa-q, .wl-empty, .v3-banner + h2, .card h2, .card h3 { font-family:Poppins, system-ui, sans-serif !important; }
   .hm-qh b, .qs-ti, .card h2, .card h3 { font-weight:700; letter-spacing:-.01em; }
@@ -2593,7 +2614,7 @@
   <section class="card hide tabpane" id="akCard" data-tab="play">
     <span class="label">🎤 Antakshari / Baitbazi</span>
     <div class="mem-tabs" id="akMode"><button type="button" data-k="ak" class="on">🎵 Antakshari (gaane)</button><button type="button" data-k="bb">✍️ Baitbazi (sher)</button></div>
-    <div class="ak-need" id="akNeed">Koi bhi gaana likh kar shuru karein</div>
+    <div class="lpl" id="akPl"></div><div class="ak-need"><b class="ak-letter" id="akLetter">🎵</b><span id="akNeed">Koi bhi gaana likh kar shuru karein</span></div>
     <div class="row"><input id="akIn" maxlength="150" placeholder="Gaane ki line…" autocomplete="off"><button type="button" class="btn-main" id="akGo">Bhejo</button></div>
     <div id="akLog" class="mem-list ak-log"></div>
     <button type="button" class="btn-soft" id="akNew">Naya khel</button>
@@ -2799,7 +2820,7 @@
       <button id="wheelGo" class="btn-main" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5"/></svg> Ghumao</button>
     </div>
     <div id="kqBox" class="gbox hide">
-      <div class="ghead"><span id="kqRound">Sawal 1</span><small id="kqScore"></small></div>
+      <div class="ghead"><span id="kqRound">Sawal 1</span><small id="kqScore"></small></div><div class="lpl" id="kqPl"></div>
       <div class="qa-q" id="kqQ"></div>
       <details class="kq-own" id="kqOwnBox"><summary>✏️ Apna sawal likhein</summary>
         <input id="kqOwnQ" placeholder="Sawal… (jaise: Meri pasandida jagah?)" maxlength="120" autocomplete="off">
@@ -2928,7 +2949,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">HumNawa · v16 · 26 Dec, 2:14 PM</p>
+    <p class="appver" id="appVer">HumNawa · v16 · 26 Dec, 2:23 PM</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
 <p class="lang-h">Zabaan · Language</p><div class="themes" id="langSw" data-notr><button id="lgUr" type="button">Roman Urdu</button><button id="lgEn" type="button">English</button></div>
     <div class="tips">
@@ -7934,6 +7955,63 @@
       if (both && key !== seen) { seen = key; if (tot.mine === tot.them) { gTone('match'); gParty('totCard'); } else gTone('miss'); } };
   }
 
+
+  // ================= word games: storybook upgrade =================
+  let wgVal = '';
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#pzGo, #dgGo'); if (b) wgVal = (b.id === 'pzGo' ? $('pzIn') : $('dgIn')).value.trim(); }, true);
+
+  // ❓ Kitna jaante ho: score strip, pop on pick, chime or confetti on the reveal
+  { const base = kqUi;
+    kqUi = function () {
+      const before = kq.shown; base(); gPl('kqPl', ['Aap', partnerName], -1, [kq.me, kq.them]);
+      if (kq.shown !== before && kq.shown === kq.round) { const r = kq.round, th = kq.theirs[r], iGot = kq.guess[r] === th.mine, theyGot = th.guess === kq.mine[r];
+        gTone(iGot && theyGot ? 'match' : iGot || theyGot ? 'win' : 'miss'); if (iGot) gParty('kqBox'); }
+    };
+    const bp = kqPick; kqPick = function (kind, k) { if (kq[kind][kq.round] == null) gTone('pop'); bp(kind, k); };
+  }
+
+  // 💬 Sawal-Jawab: both answers open with a chime
+  { const base = qaReveal; qaReveal = function () { base(); if ($('qaMine').textContent && $('qaTheirs').textContent) gTone('match'); }; }
+
+  // ✉️ Khufiya khat: a soft pop when a letter arrives
+  { const base = noteReceive; noteReceive = function (text, who) { base(text, who); gTone('pop'); }; }
+
+  // 🎤 Antakshari: the next letter in a big round badge, lines counted for each
+  { const base = akRender; let n0 = -1;
+    akRender = function () {
+      base(); const last = ak.log[ak.log.length - 1], need = last ? lastLetter(last.tx) : '', L = $('akLetter');
+      L.textContent = need ? need.toUpperCase() : (ak.k === 'ak' ? '🎵' : '✍️'); L.parentNode.classList.toggle('mine', !!last && last.by !== me);
+      const cnt = mine => ak.log.filter(x => (x.by === me) === mine).length;
+      gPl('akPl', ['Aap', partnerName], last ? (last.by === me ? 1 : 0) : -1, [cnt(true), cnt(false)]);
+      if (n0 >= 0 && ak.log.length > n0) { gTone(last.by === me ? 'pop' : 'line'); L.classList.remove('bump'); void L.offsetWidth; L.classList.add('bump'); }
+      n0 = ak.log.length;
+    };
+    akRender();
+  }
+
+  // 🧩 Mil kar paheli: confetti when solved, a shake on a wrong answer
+  { const base = pzRender; let won = '';
+    pzRender = function () { base(); if (pz && pz.win) { const k = pz.i + ':' + pz.win; if (won !== k) { won = k; gTone('match'); gParty('pzCard'); } } else won = ''; };
+    $('pzGo').addEventListener('click', () => { if (wgVal && pz && !pz.win) { gTone('miss'); gShake($('pzClue')); } wgVal = ''; });
+  }
+
+  // 🔤 Roz ka lafz: the newest row flips tile by tile
+  { const base = wdRender; let n = -1;
+    wdRender = function () {
+      base(); const s = wdState('wdMe'), rows = $('wdMine').querySelectorAll('.wd-grid > div');
+      if (n >= 0 && s.rows.length > n && rows[s.rows.length - 1]) { rows[s.rows.length - 1].classList.add('flip'); gTone('flip');
+        setTimeout(() => { if (s.ok) { gTone('match'); gParty('wdCard'); } else if (s.done) gTone('miss'); }, 900); }
+      n = s.rows.length;
+    };
+    wdRender();
+  }
+
+  // 🎨 Bana kar pehchano: confetti for a right guess, a shake for a wrong one
+  { const base = dgRender; let won = '';
+    dgRender = function () { base(); if (dg && dg.win) { const k = dg.rid + ':' + dg.win; if (won !== k) { won = k; gTone('match'); gParty('dgCard'); } } else won = ''; };
+    $('dgGo').addEventListener('click', () => { if (wgVal && dg && !dg.win) { gTone('miss'); gShake($('dgCanvas')); } wgVal = ''; });
+  }
+
   const saved = LS.getItem('room');
   if (saved) enterRoom(saved);
 })();
@@ -7947,8 +8025,8 @@
   function $id(i) { return document.getElementById(i); }
   if (ur && en) {
     ur.classList.toggle('on', lang === 'ur'); en.classList.toggle('on', lang === 'en');
-    ur.onclick = () => { if (lang !== 'ur') { localStorage.setItem(KEY, 'ur'); location.reload(); } };
-    en.onclick = () => { if (lang !== 'en') { localStorage.setItem(KEY, 'en'); location.reload(); } };
+    ur.onclick = () => { if (lang !== 'ur') { localStorage.setItem(KEY, 'ur'); (window.Android && Android.reloadApp ? Android.reloadApp() : location.reload()); } };
+    en.onclick = () => { if (lang !== 'en') { localStorage.setItem(KEY, 'en'); (window.Android && Android.reloadApp ? Android.reloadApp() : location.reload()); } };
   }
   if (lang !== 'en') return;
   document.documentElement.lang = 'en';
