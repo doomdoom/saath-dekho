@@ -1082,9 +1082,468 @@
   .game-ti { align-self:center; font-weight:700; font-size:15px; white-space:nowrap; }
   #playCard.single > .label, #playCard.single > .games { display:none !important; }
   .hide { display:none !important; }
+
+  /* ===================== Cozy theme: warm paper, soft pastels, gentle serif headings =====================
+     Original palette & illustrations for HumNawa (chai-cup pair, steam heart, sparkles). Light = cream paper, Raat = warm cocoa. */
+  :root {
+    --bg:#faf4ea; --card:#fffcf7; --surface:#fffcf7; --in:#f5ecdf; --line:#ecdfcf; --hair:#e8d9c6;
+    --text:#3b2f2a; --mute:#75655b; --p:#a94e3b; --p2:#c9705a; --pl:#fbe9df; --pm:#f6dccf; --ok:#3f7a45; --pink:#c2456a;
+    --grad:#a94e3b; --toast:#3b2f2a; --hintbg:#fbf1d6; --hintfg:#6e4f10; --glass:#faf4ea;
+    --shadow:0 1px 0 #fff inset, 0 6px 18px -8px rgba(110,80,50,.18), 0 1px 2px rgba(110,80,50,.06);
+    --ink:#8a6f5c;                                   /* thin warm-brown outline, like pencil on paper */
+    --peach:#fbe9df; --sage:#e7efe0; --butter:#fbf1d6; --rose:#f9e1e6; --sky:#e3eef3;
+    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* mapped from the flat layer */
+  body { background:#faf4ea; }
+  header { background:#faf4ea; }
+  .logo { background:#a94e3b; }
+  .av { border-color:#faf4ea; }
+  .av.them { background:#fbe9df; }
+  .av.them.on { background:#a94e3b; }
+  .label .em { background:#fbe9df; }
+  input, textarea.note-in { background:#f5ecdf; }
+  input:focus { border-color:#a94e3b; }
+  input::placeholder { color:#9c8b80; }
+  button { background:#f8ece2; }
+  .btn-main, .composer button[type=submit] { background:#a94e3b; }
+  .quick span, .wheel-tabs button { background:#f8ece2; }
+  .sync-btn { background:#f8ece2; }
+  .chips span { background:#fbe9df; }
+  .btn-wa { background:#3f7a45; }
+  .orbit .ring { border-color:#efd9c9; }
+  .orbit .ring.r2 { background:#f5ecdf; }
+  .orbit .center { background:#a94e3b; }
+  .orbit .o:nth-child(3) { color:#3f7a45; }
+  .orbit .o:nth-child(5) { color:#c2456a; }
+  .orbit .o:nth-child(6) { background:#fbe9df; color:#a94e3b; }
+  #stage { background:#231c18; }
+  .reacts button { background:#f5ecdf; }
+  .msg.out .bub { background:#a94e3b; }
+  .composer .mic, .composer .stk-btn, .chat-head .gbtns button { background:#f8ece2; }
+  .tick.seen { color:#f6d3c6; }
+  #log .empty b { color:#d9b8a6; }
+  nav.tabs { background:#fffaf3; border-top:1px solid #ede1d1; }
+  nav.tabs button, nav.tabs button.on { color:#6b5a50; }
+  nav.tabs button.on b { background:#f6dccf; color:#3b2f2a; }
+  nav.tabs button.on { color:#3b2f2a; }
+  .game, .game.hot, .game.party { background:#f8f0e6; }
+  .game b.gi { background:#fbe9df; color:#a94e3b; }
+  .game.hot b.gi { background:#fbe9df; color:#a94e3b; }
+  #gNudge b.gi, #gHug b.gi, #gBeat b.gi { color:#c2456a; }
+  #gCount b.gi, #gNote b.gi, #gDraw b.gi { color:#3f7a45; }
+  .gbox { background:#f8f0e6; }
+  .ttt button.win, .rps-pick button.on { background:#a94e3b; }
+  .qa-q { background:#fbe9df; }
+  .tod-card.truth, #todTruth { background:#a94e3b; }
+  .tod-card.dare, #todDare { background:#c2456a; }
+  .days { border:1px solid #ede1d1; }
+  .stat, .meet, .bk-item, .wl-item, .tips div, label.file { background:#f8f0e6; }
+  .bk-item input { accent-color:#a94e3b; }
+  .themes { background:#f5ecdf; }
+  .themes button.on { background:#a94e3b; }
+  .wl-item .go { background:#a94e3b; }
+  .tips b { background:#fbe9df; }
+  label.file .ic { background:#fbe9df; }
+  .callbar { background:#a94e3b; }
+  .badge { background:#c2456a; }
+  body.dark { background:#1e1916; }
+  body.dark header { background:#1e1916; }
+  body.dark .card, body.dark .hero, body.dark .days { background:#2a2320; border-color:#3e342d; }
+  body.dark input, body.dark textarea.note-in { background:#332b26; }
+  body.dark button, body.dark .quick span, body.dark .wheel-tabs button, body.dark .sync-btn, body.dark .composer .mic,
+  body.dark .composer .stk-btn, body.dark .chat-head .gbtns button, body.dark .hdr-call, body.dark .label .em { background:#3a302a; color:#f3c2b0; }
+  body.dark .btn-main, body.dark .composer button[type=submit], body.dark .themes button.on { background:#f2a48f; }
+  body.dark nav.tabs { background:#241e1b; border-top-color:#3e342d; }
+  body.dark nav.tabs button, body.dark nav.tabs button.on { color:#e6d8cb; }
+  body.dark nav.tabs button.on b { background:#4a3a32; }
+  body.dark .game, body.dark .gbox, body.dark .stat, body.dark .meet, body.dark .bk-item, body.dark .wl-item, body.dark .tips div,
+  body.dark label.file, body.dark .msg.in .bub, body.dark .ttt button, body.dark .rps-pick button, body.dark .num-log div,
+  body.dark .qa-ans, body.dark .ghead small, body.dark .meet-out .cd span, body.dark .themes, body.dark .reacts button { background:#332b26; }
+  body.dark .qa-q { background:#3a302a; }
+  .webbar button.on { background:#c2456a; }
+  .sleepbar { background:#f8f0e6; }
+  .sleepbar button#sleepOff { color:#c2456a; }
+  body.dark .sleepbar { background:#2e2622; }
+  body.dark .sleepbar button { background:#3a302a; color:#f3c2b0; }
+  .kq-opts button.on { background:#fbe9df; }
+  .kq-opts button.right { border-color:#3f7a45; }
+  .kq-opts button.wrong { border-color:#c2456a; }
+  body.dark .kq-opts button { background:#3a302a; color:#f5ede3; }
+  body.dark .kq-own { background:#332b26; }
+  .room-chip { background:#f6dccf; }
+  .rs-item { background:#f8f0e6; }
+  .rs-item.on { background:#fbe9df; }
+  body.dark .room-chip { background:#3a302a; color:#f3c2b0; }
+  body.dark .room-sheet { background:#2a2320; }
+  body.dark .rs-item { background:#332b26; }
+  body.dark .rs-item.on { background:#3a302a; }
+  .nv-bar { background:#f8f0e6; }
+  body.dark .nv-bar { background:#2e2622; }
+  body.dark .nv-bar .nv-full { background:#3a302a; color:#f3c2b0; }
+  .dk-card { background:linear-gradient(135deg,#ffe3ec,#f3e6f7); color:#5a3a30; }
+  body.dark .dk-card { background:linear-gradient(135deg,#4a2740,#3a302a); }
+  .mm-c { background:linear-gradient(135deg,#a94e3b,#c9705a); }
+  body.dark .sl-board i { background:#2e2622; }
+  .sw-card { background:linear-gradient(135deg,#5a3a30,#a94e3b); }
+  body.dark .rd-box { background:#241e1b; }
+  .suno-now { background:linear-gradient(135deg,#5a3a30,#a94e3b); }
+  .subnav button.on { background:linear-gradient(135deg,#c9705a,#a94e3b); }
+  body.dark #codeOut span { background:#3a302a !important; }
+  /* paper everywhere */
+  body { background:var(--paper), #faf4ea; color:var(--text); font-size:14.5px; line-height:1.5; }
+  header { background:var(--paper), #faf4ea; }
+  nav.tabs { background:var(--paper), #fffaf3; border-top:1px solid var(--line); }
+  /* cards: soft paper sheets with a faint pencil edge, roomier */
+  main { gap:16px; }
+  .card { background:#fffcf7; border:1px solid #ecdfcf; border-radius:24px; padding:20px 18px; box-shadow:var(--shadow); }
+  .hero, .days { background:#fffcf7; border:1px solid #ecdfcf; border-radius:24px; }
+  /* gentle serif headings */
+  .label, .hero h2, .brand h1, .qa-q, .tod-card div, .days b, .hub-h, .game-ti { font-family:Playfair, Georgia, serif; letter-spacing:0; }
+  .label { font-weight:600; font-size:17px; color:#3b2f2a; }
+  .brand h1 { font-weight:600; font-size:21px; color:#3b2f2a; }
+  .brand p { color:var(--mute); }   /* scoped: coloured boxes (swipe card, Quran player…) keep their own light text */
+  .label .em { background:var(--peach); color:#a94e3b; border-radius:12px; box-shadow:inset 0 0 0 1px #edd3c4; }
+  .logo { background:#fbe9df; box-shadow:inset 0 0 0 1.5px var(--ink); border-radius:14px; }
+  .hdr-call { background:#fffcf7; box-shadow:inset 0 0 0 1px #ecdfcf; color:#a94e3b; }
+  .av.me { background:var(--butter); color:#6e4f10; }
+  .av.them { background:var(--peach); color:#a94e3b; }
+  .av.them.on { background:#a94e3b; color:#fff; box-shadow:0 0 0 2.5px #7fb487; }
+  /* controls */
+  input, textarea.note-in, select { background:#f5ecdf; color:var(--text); border:1px solid #ecdfcf; border-radius:14px; }
+  input:focus, textarea.note-in:focus, select:focus { background:#fffcf7; border-color:#a94e3b; box-shadow:0 0 0 3px rgba(169,78,59,.14); outline:none; }
+  input::placeholder, textarea::placeholder { color:#8f7d72; }
+  button { background:#f8ece2; color:#8f3f2e; border-radius:14px; }
+  .btn-main, .composer button[type=submit] { background:#a94e3b; color:#fff; border-radius:14px; box-shadow:0 4px 12px -6px rgba(169,78,59,.55); }
+  .quick span, .wheel-tabs button, .chips span { background:#f8ece2; color:#8f3f2e; }
+  :focus-visible { outline:2px solid #a94e3b; outline-offset:2px; }
+  /* pastel family for game & feature icons */
+  .game, .game.hot, .game.party, .gbox, .stat, .meet, .bk-item, .wl-item, .tips div, label.file { background:#f8f0e6; border:1px solid #f0e4d4; }
+  .game b.gi, .game.hot b.gi { background:var(--peach); color:#a94e3b; }
+  #gRace b.gi, #gNum b.gi, #gTod b.gi { background:var(--butter); color:#8a5d0c; }
+  #gNudge b.gi, #gHug b.gi, #gBeat b.gi { background:var(--rose); color:#b23a5e; }
+  #gCount b.gi, #gNote b.gi, #gDraw b.gi { background:var(--sage); color:#3f7a45; }
+  #gQa b.gi, #gWheel b.gi { background:var(--sky); color:#2f6a86; }
+  /* sub-sections & game list */
+  .subnav button { background:#fffcf7; color:#5a4a40; box-shadow:inset 0 0 0 1px #ecdfcf; }
+  .subnav button small { color:#75655b; }
+  .subnav button.on { background:#a94e3b; color:#fff; box-shadow:0 6px 14px -8px rgba(169,78,59,.7); }
+  .subnav button.on small { color:#fde9e1; }
+  .hub-h { font-weight:600; font-size:15px; color:#5a4a40; opacity:1; }
+  .hub-tile { background:#fffaf3; box-shadow:inset 0 0 0 1px #ecdfcf; border-radius:20px; }
+  .hub-grid > .hub-tile:nth-child(5n+1) { background:#fdf1ea; } .hub-grid > .hub-tile:nth-child(5n+2) { background:#f3f6ee; }
+  .hub-grid > .hub-tile:nth-child(5n+3) { background:#fdf7e6; } .hub-grid > .hub-tile:nth-child(5n+4) { background:#fbeef1; }
+  .hub-grid > .hub-tile:nth-child(5n) { background:#eef4f6; }
+  .hub-tile b { color:#3b2f2a; }
+  /* chat */
+  .msg.in .bub { background:#f6ede2; color:#3b2f2a; border:1px solid #ecdfcf; }
+  .msg.out .bub { background:#a94e3b; color:#fff; }
+  .tick.seen { color:#ffd9cc; }
+  /* nav */
+  nav.tabs button, nav.tabs button.on { color:#6b5a50; }
+  nav.tabs button.on { color:#3b2f2a; font-weight:600; }
+  nav.tabs button.on b { background:#f6dccf; color:#8f3f2e; }
+  /* misc */
+  .hint { background:var(--butter); color:#6e4f10; border:1px solid #f1e2b8; }
+  #toast { background:#3b2f2a; color:#fffaf3; border-radius:18px; }
+  .days b { font-weight:600; color:#a94e3b; }
+  #codeOut span { background:#fbe9df !important; color:#7a3424 !important; box-shadow:inset 0 0 0 1px #edd3c4; }
+  .room-chip { background:#f6dccf; color:#7a3424; }
+  /* original illustration: two chai cups, steam forming a heart */
+  .cozy-art { display:block; margin:2px auto 8px; width:132px; height:auto; }
+  .cozy-art .c { fill:#fffcf7; stroke:#8a6f5c; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+  .cozy-art .t1 { fill:#f6c9b5; } .cozy-art .t2 { fill:#cfe0c6; }
+  .cozy-art .s { fill:none; stroke:#d9a593; stroke-width:2.2; stroke-linecap:round; }
+  .cozy-art .h { fill:#f0a3a3; } .cozy-art .f { fill:#8a6f5c; } .cozy-art .bl { fill:#f4b9b0; opacity:.7; } .cozy-art .sp { fill:#e9c46a; }
+  .cozy-sm { width:96px; }
+  .hub-art { display:flex; align-items:center; gap:12px; margin:-4px 0 4px; }
+  .hub-art .cozy-art { margin:0; width:84px; }
+  .hub-art p { margin:0; font-size:13px; color:var(--mute); }
+
+  /* ---- Raat: warm cocoa, never pure black ---- */
+  body.dark {
+    --bg:#1e1916; --card:#2a2320; --surface:#2a2320; --in:#332b26; --line:#3e342d; --hair:#3e342d;
+    --text:#f5ede3; --mute:#c4b3a3; --p:#f2a48f; --p2:#e8957f; --pl:#3a302a; --pm:#4a3a32; --ok:#8cc796; --pink:#f0a0b6;
+    --toast:#3a302a; --hintbg:#3a3020; --hintfg:#f1d79a; --glass:#1e1916; --ink:#c4a58f;
+    --peach:#4a3229; --sage:#2f3a2b; --butter:#3d3420; --rose:#46303a; --sky:#2a3a42;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 26px -12px rgba(0,0,0,.6);
+    --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background:var(--paper), #1e1916; color:var(--text);
+  }
+  body.dark header { background:var(--paper), #1e1916; }
+  body.dark nav.tabs { background:var(--paper), #241e1b; border-top-color:#3e342d; }
+  body.dark .card, body.dark .hero, body.dark .days { background:#2a2320; border-color:#3e342d; }
+  body.dark .label, body.dark .brand h1, body.dark .hub-tile b { color:#f5ede3; }
+  body.dark .hub-h, body.dark .subnav button { color:#e6d8cb; }
+  body.dark .subnav button small { color:#c4b3a3; }
+  body.dark .subnav button { background:#2a2320; box-shadow:inset 0 0 0 1px #3e342d; }
+  body.dark .subnav button.on, body.dark .btn-main, body.dark .composer button[type=submit], body.dark .themes button.on,
+  body.dark .ttt button.win, body.dark .rps-pick button.on { background:#f2a48f; color:#2a1a15; }
+  body.dark .msg.out .bub { background:#a94e3b; color:#fff; }
+  .msg.out time { color:rgba(255,255,255,.92); }   /* sent bubbles stay dark with light text: their time/ticks are drawn light */
+  body.dark .subnav button.on small { color:#4a2a20; }
+  body.dark button, body.dark .quick span, body.dark .wheel-tabs button, body.dark .chips span, body.dark .hdr-call, body.dark .label .em { background:#3a302a; color:#f3c2b0; box-shadow:none; }
+  body.dark input, body.dark textarea.note-in, body.dark select { background:#332b26; color:#f5ede3; border-color:#3e342d; }
+  body.dark input::placeholder, body.dark textarea::placeholder { color:#a8978a; }
+  body.dark .game, body.dark .gbox, body.dark .stat, body.dark .meet, body.dark .bk-item, body.dark .wl-item, body.dark .tips div,
+  body.dark label.file, body.dark .msg.in .bub { background:#332b26; border-color:#3e342d; color:#f5ede3; }
+  body.dark .hub-tile, body.dark .hub-grid > .hub-tile:nth-child(n) { background:#2f2723; box-shadow:inset 0 0 0 1px #3e342d; }
+  body.dark .game b.gi, body.dark .game.hot b.gi { background:var(--peach); color:#f3c2b0; }
+  body.dark #gRace b.gi, body.dark #gNum b.gi, body.dark #gTod b.gi { background:var(--butter); color:#f1d79a; }
+  body.dark #gNudge b.gi, body.dark #gHug b.gi, body.dark #gBeat b.gi { background:var(--rose); color:#f0a0b6; }
+  body.dark #gCount b.gi, body.dark #gNote b.gi, body.dark #gDraw b.gi { background:var(--sage); color:#a9d3b0; }
+  body.dark #gQa b.gi, body.dark #gWheel b.gi { background:var(--sky); color:#a8cfe0; }
+  body.dark nav.tabs button, body.dark nav.tabs button.on { color:#e6d8cb; }
+  body.dark nav.tabs button.on b { background:#4a3a32; color:#ffd9cc; }
+  body.dark .hint { background:#3a3020; color:#f1d79a; border-color:#4a3e28; }
+  body.dark #toast { background:#3a302a; color:#f5ede3; }
+  body.dark .days b { color:#f2a48f; }
+  body.dark #codeOut span { background:#3a302a !important; color:#ffe3d8 !important; box-shadow:inset 0 0 0 1px #4a3e36; }
+  body.dark .room-chip { background:#3a302a; color:#f3c2b0; }
+  body.dark .av.me { background:#3d3420; color:#f1d79a; } body.dark .av.them { background:#4a3229; color:#f3c2b0; }
+  body.dark .logo { background:#3a302a; }
+  body.dark .cozy-art .c { fill:#3a302a; stroke:#c4a58f; } body.dark .cozy-art .t1 { fill:#a8674f; } body.dark .cozy-art .t2 { fill:#6f8a62; }
+  body.dark .cozy-art .f { fill:#e6d8cb; } body.dark .cozy-art .s { stroke:#b98676; }
+  @media (prefers-reduced-motion: no-preference) { .cozy-art .s { stroke-dasharray:3 4; animation:cozySteam 3.5s linear infinite; } }
+  @keyframes cozySteam { to { stroke-dashoffset:-28; } }
+  .hero .orbit, .hero .blob, #log .empty > b { display:none; }
+  #log .empty { display:grid; justify-items:center; gap:4px; color:var(--mute); }
+  /* HumSaaz */
+  .saaz-note { margin:4px 0 10px; font-size:12.5px; color:var(--mute); background:var(--in); border-radius:12px; padding:8px 10px; }
+  .saaz-who { align-items:center; } .saaz-who button { flex:0 0 auto; white-space:nowrap; }
+  .saaz-step { margin:12px 0 10px; font-weight:600; min-height:1.5em; }
+  .saaz-pads { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .saaz-pads button { aspect-ratio:1; font-size:26px; border-radius:20px; border:1px solid var(--line); transition:transform .12s, box-shadow .12s, opacity .2s; }
+  .saaz-pads .sp0 { background:#fbe0d6; } .saaz-pads .sp1 { background:#dfeccf; } .saaz-pads .sp2 { background:#d8e9f1; } .saaz-pads .sp3 { background:#f9ecc4; }
+  body.dark .saaz-pads .sp0 { background:#5a3a30; } body.dark .saaz-pads .sp1 { background:#3b4a35; } body.dark .saaz-pads .sp2 { background:#2f4651; } body.dark .saaz-pads .sp3 { background:#4d4226; }
+  .saaz-beat { width:100%; margin-top:10px; padding:16px; font-size:17px; font-weight:600; border-radius:20px; }
+  .saaz-pads.off button, .saaz-beat.off { opacity:.45; }
+  #saazCard .hit { transform:scale(.92); box-shadow:0 0 0 4px var(--p); }
+  .saaz-dots { display:grid; grid-template-columns:auto 1fr auto 1fr; gap:6px 8px; align-items:center; margin:12px 0 6px; font-size:13px; color:var(--mute); }
+  .saaz-dots i { font-style:normal; letter-spacing:4px; color:var(--p); }
+  .saaz-ctl { flex-wrap:wrap; } .saaz-ctl button { flex:1 1 40%; } .saaz-ctl button:disabled { opacity:.5; }
+  .saaz-sub { margin:14px 0 6px; font-weight:600; font-size:13px; }
+  .saaz-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:14px; background:var(--in); margin-bottom:6px; }
+  .saaz-item span { flex:1; font-size:13px; } .saaz-item button { padding:6px 12px; }
+  @media (prefers-reduced-motion: reduce) { .saaz-pads button { transition:none; } #saazCard .hit { transform:none; } }
+  /* Dashboard: clear page heading, finder, Do Nazariye */
+  .tab-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding:6px 18px 2px; }
+  .tab-head h2 { margin:0; font-family:Playfair, Georgia, serif; font-weight:600; font-size:24px; line-height:1.15; color:var(--text); }
+  .tab-head p { margin:2px 0 0; font-size:13px; color:var(--mute); }
+  .tab-head button { flex:none; padding:8px 12px; font-size:13px; font-weight:600; border-radius:999px; }
+  body.watchchat .tab-head, body.kb .tab-head { display:none; }
+  nav.tabs button { font-size:12px; }
+  .subnav button { font-size:13.5px; }
+  .finder { position:fixed; inset:0; z-index:60; background:rgba(40,28,22,.42); display:flex; align-items:flex-end; }
+  .finder-in { width:100%; max-height:82vh; overflow:auto; background:var(--card); border-radius:24px 24px 0 0; padding:14px 16px 24px; box-shadow:0 -10px 30px rgba(0,0,0,.2); }
+  .finder-top { display:flex; gap:8px; position:sticky; top:-14px; background:var(--card); padding:4px 0 10px; }
+  .finder-top input { flex:1; min-width:0; }
+  .fd-h { margin:12px 0 6px; font-family:Playfair, Georgia, serif; font-weight:600; font-size:16px; }
+  .fd-item { display:block; width:100%; text-align:left; margin:0 0 6px; padding:11px 14px; font-size:14px; font-weight:500; color:var(--text); background:var(--in); border-radius:14px; white-space:pre; overflow:hidden; text-overflow:ellipsis; }
+  body.dark .fd-item { color:#f5ede3; background:#332b26; }
+  .dn-consent { display:grid; gap:8px; margin:10px 0; } .dn-consent label { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .dn-consent input { width:20px; height:20px; flex:none; accent-color:var(--p); }
+  #dnCard textarea, #dnCard .dn-done { width:100%; margin-top:8px; } #dnMoment { width:100%; margin-bottom:8px; }
+  .dn-pair { margin:12px 0; padding:14px; border-radius:20px; background:var(--in); border:1px solid var(--line); }
+  .dn-m { margin:0 0 10px; text-align:center; font-family:Playfair, Georgia, serif; font-weight:600; font-size:17px; }
+  .dn-two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .dn-two > div { background:var(--card); border-radius:16px; padding:10px 12px; } .dn-two > div:last-child { background:var(--pl); }
+  .dn-two b { display:block; font-size:13px; color:var(--p); margin-bottom:4px; } .dn-two p { margin:0; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media (max-width:340px) { .dn-two { grid-template-columns:1fr; } }
+  #tzQ { width:100%; margin-bottom:8px; } .tz-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; } .tz-opts input { width:100%; min-width:0; }
+  .tz-go { width:100%; margin-top:8px; } .tz-rate { display:grid; gap:10px; margin-top:8px; }
+  .tz-row { padding:10px 12px; border-radius:16px; background:var(--in); border:1px solid var(--line); } .tz-o { display:block; font-weight:600; font-size:14px; margin-bottom:8px; overflow-wrap:anywhere; }
+  .tz-pick { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; } .tz-pick button { min-height:44px; padding:0; border-radius:12px; font-size:15px; }
+  .tz-pick button.on { background:var(--p); color:#fff; } body.dark .tz-pick button.on { background:#f2a48f; color:#2a1a15; }
+  .tz-win { margin:0 0 4px; text-align:center; font-size:19px; font-weight:700; overflow-wrap:anywhere; } .tz-why { margin:0 0 10px; text-align:center; font-size:13px; color:var(--mute); }
+  .tz-res { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 10px; border-radius:12px; margin-top:6px; background:var(--card); }
+  .tz-res span { flex:1 1 100%; font-weight:600; font-size:14px; overflow-wrap:anywhere; } .tz-res small { font-size:12.5px; color:var(--mute); }
+  .tz-res.win { box-shadow:inset 0 0 0 2px var(--p); } body.dark .tz-res.win { box-shadow:inset 0 0 0 2px #f2a48f; }
+  @media (max-width:340px) { .tz-opts { grid-template-columns:1fr; } }
+  .qs-view { display:flex; gap:6px; margin:4px 0 8px; } .qs-view button { flex:1; padding:9px 8px; font-size:13.5px; } .qs-view button.on { box-shadow:inset 0 0 0 1.5px var(--p); }
+  .qs-sym { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .qs-sym button { width:44px; height:44px; padding:0; font-size:20px; border-radius:14px; }
+  .qs-prev { margin:8px 0 0; font-size:13.5px; color:var(--mute); font-style:italic; overflow-wrap:anywhere; }
+  .qs-book.qs-pan { display:grid; gap:10px; padding:10px; background:transparent; }
+  .qs-panel { position:relative; padding:12px 14px 12px; border-radius:18px; background:#fffaf0; box-shadow:inset 0 0 0 1px var(--line); }
+  .qs-panel.sc0 { background:linear-gradient(180deg,#fbefdc,#fffaf0 55%); } .qs-panel.sc1 { background:linear-gradient(180deg,#e6e9f3,#fffaf0 55%); }
+  .qs-panel.sc2 { background:linear-gradient(180deg,#e1ebee,#fffaf0 55%); } .qs-panel.sc3 { background:linear-gradient(180deg,#f6e4da,#fffaf0 55%); }
+  .qs-scene { width:64px; height:40px; fill:none; stroke:#8a6f5c; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  .qs-pn { position:absolute; top:12px; right:14px; font-size:11.5px; color:#6f5e54; letter-spacing:.04em; }
+  .qs-panel .qs-line { margin:6px 0 0; font-size:15px; line-height:1.55; color:#3b2f1a; overflow-wrap:anywhere; } .qs-panel .qs-line.mine { color:#7a3a8c; }
+  body.dark .qs-panel { background:#2a221d; } body.dark .qs-panel.sc0 { background:linear-gradient(180deg,#3a2f22,#2a221d 55%); } body.dark .qs-panel.sc1 { background:linear-gradient(180deg,#252838,#2a221d 55%); }
+  body.dark .qs-panel.sc2 { background:linear-gradient(180deg,#1f2d33,#2a221d 55%); } body.dark .qs-panel.sc3 { background:linear-gradient(180deg,#3a2a22,#2a221d 55%); }
+  body.dark .qs-scene { stroke:#cdb19b; } body.dark .qs-pn { color:#b9a797; } body.dark .qs-panel .qs-line { color:#f3e8d6; } body.dark .qs-panel .qs-line.mine { color:#e0a8f0; }
+  .rs-ideas { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; } .rs-ideas button { padding:9px 12px; font-size:13.5px; border-radius:999px; min-height:40px; }
+  .rs-ideas button:disabled { opacity:.5; }
+  .rs-list { display:grid; gap:8px; margin-top:10px; }
+  .rs-item { display:flex; align-items:center; gap:8px; padding:10px 10px 10px 14px; border-radius:16px; background:var(--in); border:1px solid var(--line); }
+  .rs-t { flex:1; min-width:0; font-size:14.5px; overflow-wrap:anywhere; } .rs-item.done .rs-t { color:var(--mute); }
+  .rs-mark { flex:none; padding:9px 12px; font-size:13px; min-height:44px; } .rs-item.done .rs-mark { background:#e6ecdf; color:#3f6b3c; }
+  .rs-del { flex:none; width:44px; height:44px; padding:0; }
+  body.dark .rs-item.done .rs-mark { background:#26301f; color:#b6d3a8; }
+  @media (max-width:340px) { .rs-item { flex-wrap:wrap; } .rs-t { flex-basis:100%; } }
+  /* v3 home hierarchy (reversible: remove .hm-* markup + this block) */
+  #usCard .hm-art { margin:2px auto 10px; }
+  .hm-eb { margin:0 0 2px; text-align:center; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#86402e; }
+  body.dark .hm-eb { color:#f6bda3; }
+  .hm-quick { margin:12px 0 4px; } .hm-qh { margin:0 0 8px; font-family:Playfair, Georgia, serif; font-weight:600; font-size:16px; } .hm-qh small { display:block; font-family:inherit; font-weight:400; font-size:12.5px; color:var(--mute); }
+  .hm-qg { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .hm-qg button { display:grid; justify-items:center; gap:6px; padding:12px 4px 10px; min-height:88px; border-radius:18px; font-size:12.5px; font-weight:600; line-height:1.25; text-align:center; background:var(--in); color:var(--text); box-shadow:inset 0 0 0 1px var(--line); }
+  .hm-go { font-size:11.5px; font-weight:500; color:var(--mute); }
+  .hm-qg i { width:40px; height:40px; border-radius:14px; display:grid; place-items:center; }
+  .hm-qg .c-rose { background:#f6e1dd; color:#a8445a; } .hm-qg .c-honey { background:#f7ead0; color:#7d5612; } .hm-qg .c-acc { background:#f6e4da; color:#86402e; }
+  body.dark .hm-qg button { color:#f4ece2; } body.dark .hm-qg .c-rose { background:#3a262b; color:#f2a8b8; } body.dark .hm-qg .c-honey { background:#372d1b; color:#f1d39a; } body.dark .hm-qg .c-acc { background:#3a2a22; color:#f6bda3; }
+  .hm-flash { box-shadow:0 0 0 3px var(--card), 0 0 0 6px var(--p) !important; transition:box-shadow .2s; }
+  @media (prefers-reduced-motion: reduce) { .hm-flash { transition:none; } }
+  /* Tarazu: comfortable 0-5 targets on narrow phones (3 x 2 instead of 6 in a row) */
+  .tz-pick button { min-width:0; }
+  @media (max-width:400px) { .tz-pick { grid-template-columns:repeat(3,1fr); gap:8px; } .tz-pick button { min-height:46px; } }
+  /* HumNawa line icons (local sprite) */
+  .hn { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle; }
+  nav.tabs button b svg.hn { width:22px; height:22px; }
+  .tab-head { align-items:center; } .tab-head > div { flex:1; min-width:0; }
+  .th-ic { width:40px; height:40px; border-radius:13px; display:grid; place-items:center; background:var(--pl); color:var(--p); flex:none; }
+  #thAll { display:inline-flex; align-items:center; gap:6px; } #thAll .hn { width:16px; height:16px; }
+  .hub-tile { gap:8px; min-height:96px; }
+  .hub-ic { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; }
+  .hn-badge { width:34px; height:34px; border-radius:12px; display:inline-grid; place-items:center; margin-right:10px; vertical-align:middle; }
+  .hn-badge .hn { width:20px; height:20px; }
+  .g-board .hub-ic { background:#fdf1ea; color:#a94e3b; } .g-quick .hub-ic { background:#fdf7e6; color:#8a5d0c; } .g-talk .hub-ic { background:#f1f6ec; color:#3f7a45; }
+  .g-brain .hub-ic, .hn-badge.g-brain { background:#eef4f6; color:#2f6a86; } .g-music .hub-ic, .hn-badge.g-music { background:#fbeef1; color:#b23a5e; }
+  .hub-grid > .hub-tile:nth-child(n) { background:var(--card); }
+  body.dark .g-board .hub-ic { background:#3a2a24; color:#f3b9a5; } body.dark .g-quick .hub-ic { background:#3a3224; color:#f1d79a; } body.dark .g-talk .hub-ic { background:#2c3529; color:#a9d3b0; }
+  body.dark .g-brain .hub-ic, body.dark .hn-badge.g-brain { background:#26343a; color:#a8cfe0; } body.dark .g-music .hub-ic, body.dark .hn-badge.g-music { background:#3c2a31; color:#f0a0b6; }
+  body.dark .hub-grid > .hub-tile:nth-child(n) { background:#2a2320; }
+  .saaz-pads button .hn { width:30px; height:30px; }
+  .saaz-pads .sp0 { color:#8f3f2e; } .saaz-pads .sp1 { color:#3f6b3a; } .saaz-pads .sp2 { color:#2b5f78; } .saaz-pads .sp3 { color:#7a5410; }
+  body.dark .saaz-pads .sp0 { color:#ffd3c4; } body.dark .saaz-pads .sp1 { color:#cfe8c4; } body.dark .saaz-pads .sp2 { color:#c6e3f0; } body.dark .saaz-pads .sp3 { color:#f6e2a8; }
+  .saaz-beat { display:flex; align-items:center; justify-content:center; gap:8px; }
+  /* ===================== v3 · quiet luxury: warm paper, ivory cards, refined type (local fonts only) =====================
+     A layer on top of the cozy theme; delete this block to go back. Colours checked for WCAG AA (text ≥4.5, icons ≥3). */
+  :root {
+    --bg:#f7f0e5; --card:#fffdf9; --surface:#fffdf9; --in:#faf4ec; --line:#eadfd1; --hair:#e4d7c6; --glass:#f7f0e5;
+    --text:#2f2622; --mute:#6f5e54; --p:#9c4a35; --p2:#b5634c; --pl:#f6e4da; --pm:#f0d6c8; --grad:#9c4a35; --toast:#2f2622;
+    --peach:#f6e4da; --sage:#e6ecdf; --butter:#f7ead0; --rose:#f6e1dd; --sky:#e1ebee; --ink:#6b5446;
+    --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(70,45,25,.05), 0 12px 30px -16px rgba(70,45,25,.26);
+  }
+  body { background:radial-gradient(900px 420px at 15% -8%, #fcf8f1 0%, transparent 60%), var(--paper), #f7f0e5; color:var(--text); line-height:1.55; }
+  header { background:var(--paper), #f7f0e5; }
+  .card, .hero, .days { background:#fffdf9; border:1px solid rgba(92,64,44,.07); border-radius:26px; box-shadow:var(--shadow); }
+  .card { padding:20px; }
+  main { gap:14px; }
+  .label { font-family:Playfair, Georgia, serif; font-weight:600; font-size:18px; letter-spacing:-.005em; color:#2f2622; }
+  .brand h1 { color:#2f2622; letter-spacing:-.01em; }
+  .tab-head { padding:10px 20px 4px; }
+  .tab-head h2 { font-weight:500; font-size:28px; letter-spacing:-.012em; color:#2f2622; }
+  .tab-head p { font-size:14px; color:#5c4d44; margin-top:4px; }
+  .th-ic { background:#f6e4da; color:#86402e; border-radius:14px; }
+  #thAll { background:#fffdf9; color:#2f2622; box-shadow:0 1px 2px rgba(70,45,25,.08), inset 0 0 0 1px rgba(92,64,44,.14); }
+  /* controls */
+  input, textarea.note-in, select { background:#faf4ec; color:#2f2622; border:1px solid rgba(92,64,44,.16); border-radius:15px; }
+  input:focus, textarea.note-in:focus, select:focus { background:#fffdf9; border-color:#9c4a35; box-shadow:0 0 0 3px rgba(156,74,53,.14); }
+  input::placeholder, textarea::placeholder { color:#857166; }
+  button { background:#f5ebe1; color:#86402e; border-radius:15px; }
+  .btn-main, .composer button[type=submit] { background:#9c4a35; color:#fff; border-radius:16px; box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 8px 18px -10px rgba(120,50,30,.7); }
+  .quick span, .wheel-tabs button, .chips span { background:#f5ebe1; color:#86402e; }
+  :focus-visible { outline:2px solid #9c4a35; outline-offset:2px; }
+  .game, .game.hot, .game.party, .gbox, .stat, .meet, .bk-item, .wl-item, .tips div, label.file { background:#faf4ec; border:1px solid rgba(92,64,44,.1); }
+  .saaz-note { background:#faf4ec; border-radius:14px; }
+  /* sub-sections: quiet pills, selected = raised ivory with an accent ring */
+  .subnav button { background:rgba(255,253,249,.6); color:#5c4d44; box-shadow:inset 0 0 0 1px rgba(92,64,44,.14); border-radius:14px; }
+  .subnav button small { color:#6f5e54; }
+  .subnav button.on { background:#fffdf9; color:#2f2622; box-shadow:inset 0 0 0 1.5px #9c4a35, 0 6px 14px -10px rgba(70,45,25,.5); }
+  .subnav button.on small { color:#86402e; }
+  /* game list */
+  .hub-h { font-family:Playfair, Georgia, serif; font-weight:500; font-size:17px; color:#2f2622; }
+  .hub-tile, .hub-grid > .hub-tile:nth-child(n) { background:#fffdf9; border-radius:22px; box-shadow:var(--shadow); }
+  .hub-tile b { color:#2f2622; }
+  .g-board .hub-ic { background:#f6e4da; color:#86402e; } .g-quick .hub-ic { background:#f7ead0; color:#7d5612; } .g-talk .hub-ic, .hn-badge.g-talk { background:#e6ecdf; color:#3f6b3c; }
+  .g-brain .hub-ic, .hn-badge.g-brain { background:#e1ebee; color:#2d6278; } .g-music .hub-ic, .hn-badge.g-music { background:#f6e1dd; color:#a8445a; }
+  .hub-art { display:grid; gap:8px; margin:0 0 6px; } .hub-art p { font-size:13.5px; color:#5c4d44; }
+  /* chat */
+  .msg.in .bub { background:#fffdf9; color:#2f2622; border:1px solid rgba(92,64,44,.1); box-shadow:0 6px 16px -12px rgba(70,45,25,.35); }
+  .msg.out .bub { background:#9c4a35; color:#fff; box-shadow:0 10px 22px -14px rgba(120,50,30,.8); }
+  .tick.seen { color:#ffe1d6; }
+  /* bottom nav */
+  nav.tabs { background:#fffcf7; border-top:0; box-shadow:0 -1px 0 rgba(92,64,44,.12); }
+  nav.tabs button, nav.tabs button.on { color:#6f5e54; }
+  nav.tabs button.on { color:#2f2622; font-weight:600; }
+  nav.tabs button.on b { background:#f6e4da; color:#86402e; }
+  /* misc */
+  .hint { background:#f7ead0; color:#6b4a10; border:1px solid #eedcb4; }
+  #toast { background:#2f2622; color:#fffaf3; }
+  .days b { color:#9c4a35; }
+  #codeOut span { background:#f6e4da !important; color:#7a3424 !important; }
+  .room-chip { background:#f6e4da; color:#7a3424; }
+  /* original illustrations */
+  .v3-ill { display:block; width:100%; height:auto; }
+  .v3-banner { max-width:360px; margin:-6px auto 12px; border-radius:20px; overflow:hidden; }
+  .v3-wide { max-width:320px; margin:0 auto 10px; }
+  .v3-ill .v3-ink { stroke:#6b5446; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; } .v3-ill .v3-nofill { fill:none; }
+  .v3-ill .v3-ln { fill:none; stroke:#b79a84; stroke-width:1.6; stroke-linecap:round; } .v3-ill .v3-frame { fill:none; }
+  .v3-ill .v3-wall { fill:#f3e7d8; } .v3-ill .v3-sky { fill:#e4ebee; } .v3-ill .v3-moon { fill:#f6d48f; } .v3-ill .v3-star { fill:#e9b964; }
+  .v3-ill .v3-bulb { fill:#f6d48f; } .v3-ill .v3-bulb2 { fill:#f2b8ad; } .v3-ill .v3-wood { fill:#d9b48f; } .v3-ill .v3-heart { fill:#e98f8f; }
+  .v3-ill .v3-steam { fill:none; stroke:#d6a493; stroke-width:2; stroke-linecap:round; } .v3-ill .v3-mug1 { fill:#f1c2ae; } .v3-ill .v3-mug2 { fill:#cddfc3; } .v3-ill .v3-eye { fill:#6b5446; }
+  .v3-ill .v3-pot { fill:#d98f73; } .v3-ill .v3-leaf { fill:#a9c79d; }
+  .v3-ill .v3-paper { fill:#fffdf9; } .v3-ill .v3-photoA { fill:#f8e3c6; } .v3-ill .v3-photoB { fill:#dde7ec; } .v3-ill .v3-sun { fill:#f0b75f; } .v3-ill .v3-hill { fill:#bcd3ad; } .v3-ill .v3-tape { fill:#f2d9c9; opacity:.9; }
+  .v3-ill .v3-cloud { fill:#fffdf9; } .v3-ill .v3-rain { fill:none; stroke:#8fb3c4; stroke-width:2; stroke-linecap:round; }
+  .v3-ill .v3-note1 { fill:#f1c2ae; } .v3-ill .v3-note2 { fill:#cddfc3; } .v3-ill .v3-drum { fill:#e8b98f; } .v3-ill .v3-drumtop { fill:#fbefe0; }
+  .v3-ill .v3-rug { fill:#efdcc8; } .v3-ill .v3-card1 { fill:#fbe3dd; } .v3-ill .v3-card2 { fill:#e4ecdd; } .v3-ill .v3-die { fill:#fffdf9; } .v3-ill .v3-pawn { fill:#e2c7ef; }
+  body.dark .v3-ill .v3-ink { stroke:#cdb19b; } body.dark .v3-ill .v3-eye { fill:#2a1f1a; } body.dark .v3-ill .v3-ln { stroke:#6f5a4c; }
+  body.dark .v3-ill .v3-wall { fill:#231b16; } body.dark .v3-ill .v3-sky { fill:#1b2631; } body.dark .v3-ill .v3-wood { fill:#7a5a42; } body.dark .v3-ill .v3-mug1 { fill:#c98a72; } body.dark .v3-ill .v3-mug2 { fill:#8fae84; }
+  body.dark .v3-ill .v3-pot { fill:#a8644c; } body.dark .v3-ill .v3-leaf { fill:#7f9f73; } body.dark .v3-ill .v3-paper, body.dark .v3-ill .v3-die, body.dark .v3-ill .v3-cloud { fill:#f1e6d8; } body.dark .v3-ill .v3-rug { fill:#2f251f; }
+  body.dark .v3-ill .v3-photoA { fill:#e9d2b2; } body.dark .v3-ill .v3-photoB { fill:#c9d8df; } body.dark .v3-ill .v3-card1 { fill:#e9c9c1; } body.dark .v3-ill .v3-card2 { fill:#cfdcc5; } body.dark .v3-ill .v3-drumtop { fill:#eadbc7; } body.dark .v3-ill .v3-drum { fill:#b9845d; }
+
+  /* ---- v3 Raat: espresso, never pure black ---- */
+  body.dark {
+    --bg:#16110e; --card:#211a16; --surface:#211a16; --in:#2a221d; --line:#3a2f28; --hair:#3a2f28; --glass:#16110e;
+    --text:#f4ece2; --mute:#b9a797; --p:#f0a989; --p2:#e8957f; --pl:#3a2a22; --pm:#4a3529; --toast:#2a221d; --ink:#cdb19b;
+    --peach:#3a2a22; --sage:#26301f; --butter:#372d1b; --rose:#3a262b; --sky:#1f2d33;
+    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 14px 34px -18px rgba(0,0,0,.8);
+    background:var(--paper), #16110e; color:var(--text);
+  }
+  body.dark header { background:var(--paper), #16110e; }
+  body.dark .card, body.dark .hero, body.dark .days { background:#211a16; border-color:rgba(255,235,215,.07); }
+  body.dark .label, body.dark .brand h1, body.dark .hub-tile b, body.dark .hub-h, body.dark .tab-head h2 { color:#f4ece2; }
+  body.dark .tab-head p { color:#d8c9ba; }
+  body.dark .th-ic { background:#3a2a22; color:#f6bda3; }
+  body.dark #thAll { background:#2a221d; color:#f4ece2; box-shadow:inset 0 0 0 1px rgba(255,235,215,.14); }
+  body.dark input, body.dark textarea.note-in, body.dark select { background:#2a221d; color:#f4ece2; border-color:rgba(255,235,215,.12); }
+  body.dark input:focus, body.dark textarea.note-in:focus, body.dark select:focus { background:#211a16; border-color:#f0a989; }
+  body.dark input::placeholder, body.dark textarea::placeholder { color:#a8968a; }
+  body.dark button, body.dark .quick span, body.dark .wheel-tabs button, body.dark .chips span, body.dark .hdr-call, body.dark .label .em { background:#2e251f; color:#f6bda3; }
+  body.dark .btn-main, body.dark .composer button[type=submit], body.dark .themes button.on,
+  body.dark .ttt button.win, body.dark .rps-pick button.on, body.dark .tz-pick button.on { background:#f0a989; color:#2a1610; }
+  body.dark .game, body.dark .gbox, body.dark .stat, body.dark .meet, body.dark .bk-item, body.dark .wl-item, body.dark .tips div, body.dark label.file, body.dark .saaz-note { background:#2a221d; border-color:rgba(255,235,215,.09); color:#f4ece2; }
+  body.dark .subnav button { background:rgba(33,26,22,.7); color:#d8c9ba; box-shadow:inset 0 0 0 1px rgba(255,235,215,.12); }
+  body.dark .subnav button small { color:#b9a797; }
+  body.dark .subnav button.on { background:#2e251f; color:#f4ece2; box-shadow:inset 0 0 0 1.5px #f0a989; }
+  body.dark .subnav button.on small { color:#f6bda3; }
+  body.dark .hub-tile, body.dark .hub-grid > .hub-tile:nth-child(n) { background:#211a16; box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,235,215,.06); }
+  body.dark .g-board .hub-ic { background:#3a2a22; color:#f6bda3; } body.dark .g-quick .hub-ic { background:#372d1b; color:#f1d39a; }
+  body.dark .g-talk .hub-ic, body.dark .hn-badge.g-talk { background:#26301f; color:#b6d3a8; } body.dark .g-brain .hub-ic, body.dark .hn-badge.g-brain { background:#1f2d33; color:#a9d0e0; }
+  body.dark .g-music .hub-ic, body.dark .hn-badge.g-music { background:#3a262b; color:#f2a8b8; }
+  body.dark .hub-art p { color:#d8c9ba; }
+  body.dark .msg.in .bub { background:#2a221d; color:#f4ece2; border-color:rgba(255,235,215,.09); box-shadow:none; }
+  body.dark .msg.out .bub { background:#a5503a; color:#fff; }
+  body.dark nav.tabs { background:#1a1411; box-shadow:0 -1px 0 rgba(255,235,215,.09); }
+  body.dark nav.tabs button, body.dark nav.tabs button.on { color:#c9b8a8; }
+  body.dark nav.tabs button.on { color:#f4ece2; }
+  body.dark nav.tabs button.on b { background:#3a2a22; color:#f6bda3; }
+  body.dark .hint { background:#372d1b; color:#f1d39a; border-color:#4a3e28; }
+  body.dark #toast { background:#2a221d; color:#f4ece2; }
+  body.dark .days b { color:#f0a989; }
+  body.dark #codeOut span { background:#2e251f !important; color:#ffe3d8 !important; }
+  body.dark .room-chip { background:#2e251f; color:#f6bda3; }
+  /* small screens: keep it airy but fit */
+  @media (max-width:360px) {
+    .card { padding:16px; border-radius:22px; } .tab-head { padding:8px 14px 2px; } .tab-head h2 { font-size:23px; }
+    .label { font-size:16.5px; } .hub-tile { min-height:88px; } .v3-banner { margin-bottom:8px; }
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="hn-watch" viewBox="0 0 24 24"><path d="M3.5 8.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3z"/><path d="M10.6 9.3v4.4l3.7-2.2z"/><path d="M9 20.5h6"/></symbol><symbol id="hn-chat" viewBox="0 0 24 24"><path d="M4.5 7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 7v6.5A2.5 2.5 0 0 1 17 16h-5.5l-4 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 9h7M8.5 12h4"/></symbol><symbol id="hn-play" viewBox="0 0 24 24"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.5 4.5v1.8a2.7 2.7 0 0 1-4.8 1.7L15 14.5H9L7.8 16a2.7 2.7 0 0 1-4.8-1.7v-1.8A4.5 4.5 0 0 1 7.5 8z"/><path d="M7.5 10.6v3M6 12.1h3"/><circle fill="currentColor" stroke="none" cx="15.6" cy="11.2" r="1"/><circle fill="currentColor" stroke="none" cx="17.6" cy="13.2" r="1"/></symbol><symbol id="hn-us" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.2-7-9.5a3.8 3.8 0 0 1 7-2.1A3.8 3.8 0 0 1 19 10c0 5.3-7 9.5-7 9.5z"/><path d="M9.5 10.5c.3-.9 1-1.4 1.9-1.4"/></symbol><symbol id="hn-deen" viewBox="0 0 24 24"><path d="M14.5 4.2a7.9 7.9 0 1 0 5.3 12.3 6.4 6.4 0 0 1-5.3-12.3z"/><path d="M17.6 6.2l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></symbol><symbol id="hn-room" viewBox="0 0 24 24"><path d="M6.5 20.5V5A1.5 1.5 0 0 1 8 3.5h8A1.5 1.5 0 0 1 17.5 5v15.5"/><path d="M4 20.5h16"/><circle fill="currentColor" stroke="none" cx="14.3" cy="12.3" r="1"/></symbol><symbol id="hn-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="M15.2 15.2l4.3 4.3"/></symbol><symbol id="hn-dnCard" viewBox="0 0 24 24"><path d="M4 8a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 1 14 8v9a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 4 17z"/><path d="M14 7.5h3.5A2.5 2.5 0 0 1 20 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-6"/><path d="M7 10h4M7 13h2.8"/></symbol><symbol id="hn-tzCard" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/><path d="M2 13a3 3 0 0 0 6 0M16 13a3 3 0 0 0 6 0"/><circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none"/></symbol><symbol id="hn-rsCard" viewBox="0 0 24 24"><path d="M12 3c2 3 2 5 0 7-2-2-2-4 0-7z"/><path d="M8 12h8v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M6 21h12"/></symbol><symbol id="hn-sc0" viewBox="0 0 64 40"><circle cx="46" cy="12" r="6"/><path d="M2 36c10-12 20-14 30-6s18 2 30-6"/></symbol><symbol id="hn-sc1" viewBox="0 0 64 40"><path d="M44 6a10 10 0 1 0 10 14 8 8 0 0 1-10-14z"/><path d="M14 10v4M12 12h4M26 22v3M24.5 23.5h3"/></symbol><symbol id="hn-sc2" viewBox="0 0 64 40"><path d="M18 22a7 7 0 0 1 8-7 9 9 0 0 1 17 2 6 6 0 0 1 1 12H20a6 6 0 0 1-2-7z"/><path d="M24 33l-2 4M32 33l-2 4M40 33l-2 4"/></symbol><symbol id="hn-sc3" viewBox="0 0 64 40"><path d="M20 36V20l12-10 12 10v16z"/><path d="M28 36v-8h8v8M10 36h44"/></symbol><symbol id="hn-saazCard" viewBox="0 0 24 24"><path d="M9.5 17.2V6.8l8.5-2.3v10.2"/><path d="M9.5 9.6l8.5-2.3"/><circle cx="7.2" cy="17.2" r="2.3"/><circle cx="15.7" cy="14.7" r="2.3"/></symbol><symbol id="hn-ludoCard" viewBox="0 0 24 24"><path d="M4.5 8a3.5 3.5 0 0 1 3.5-3.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16z"/><circle fill="currentColor" stroke="none" cx="9" cy="9" r="1.15"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="1.15"/><circle fill="currentColor" stroke="none" cx="15" cy="15" r="1.15"/></symbol><symbol id="hn-chessCard" viewBox="0 0 24 24"><circle cx="12" cy="6.8" r="2.4"/><path d="M10 9.6h4l.9 6.6H9.1z"/><path d="M7.5 19.8h9M8.6 16.8h6.8"/></symbol><symbol id="hn-c4Card" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="8.5" cy="9.6" r="1.5"/><circle cx="12" cy="9.6" r="1.5"/><circle cx="15.5" cy="9.6" r="1.5"/><circle cx="8.5" cy="14.2" r="1.5"/><circle fill="currentColor" stroke="none" cx="12" cy="14.2" r="1.5"/><circle fill="currentColor" stroke="none" cx="15.5" cy="14.2" r="1.5"/></symbol><symbol id="hn-slCard" viewBox="0 0 24 24"><path d="M5.5 4v16M10.5 4v16M5.5 8h5M5.5 12h5M5.5 16h5"/><path d="M14.2 20c-1.6-1.9 3.5-3.3 1.8-5.6-1.5-2.1 3.1-3.4 1.6-5.6-.8-1.2.2-2.6 1.6-2.6"/></symbol><symbol id="hn-dbCard" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="6" cy="6" r="1.15"/><circle fill="currentColor" stroke="none" cx="12" cy="6" r="1.15"/><circle fill="currentColor" stroke="none" cx="18" cy="6" r="1.15"/><circle fill="currentColor" stroke="none" cx="6" cy="12" r="1.15"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="1.15"/><circle fill="currentColor" stroke="none" cx="18" cy="12" r="1.15"/><circle fill="currentColor" stroke="none" cx="6" cy="18" r="1.15"/><circle fill="currentColor" stroke="none" cx="12" cy="18" r="1.15"/><circle fill="currentColor" stroke="none" cx="18" cy="18" r="1.15"/><path d="M6 6h6v6H6z"/></symbol><symbol id="hn-gTtt" viewBox="0 0 24 24"><path d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/></symbol><symbol id="hn-gRace" viewBox="0 0 24 24"><path d="M13.2 3.5L6.2 13h5l-1 7.5 7.6-9.6h-5z"/></symbol><symbol id="hn-gRps" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.3"/><circle cx="7" cy="17" r="2.3"/><path d="M8.9 8.5L19.5 17M8.9 15.5L19.5 7"/></symbol><symbol id="hn-gTod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.3"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="1.2"/></symbol><symbol id="hn-gWheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/><circle cx="12" cy="12" r="1.8"/></symbol><symbol id="hn-gNum" viewBox="0 0 24 24"><path d="M9.6 4.5L8 19.5M16 4.5l-1.6 15M5 9h14.5M4.5 15h14.5"/></symbol><symbol id="hn-gCount" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.6"/><path d="M12 13.5V10.3M10 3.5h4M17.6 7.6l1.1-1.1"/></symbol><symbol id="hn-totCard" viewBox="0 0 24 24"><path d="M12 20.5v-6.5M12 14L7.2 8.6M12 14l4.8-5.4"/><path d="M5 4.8v4.2h4.2M19 4.8v4.2h-4.2"/></symbol><symbol id="hn-gQa" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h6A2.5 2.5 0 0 1 15 6.5v3A2.5 2.5 0 0 1 12.5 12H9.2l-3 2.5V12A2.2 2.2 0 0 1 4 9.8z"/><path d="M15 9.5h2.5A2.5 2.5 0 0 1 20 12v3a2.4 2.4 0 0 1-2 2.4V20l-3-2.5h-3A2.5 2.5 0 0 1 9.5 15v-.5"/></symbol><symbol id="hn-gKq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.4"/><circle fill="currentColor" stroke="none" cx="12" cy="16.4" r="1"/></symbol><symbol id="hn-gNote" viewBox="0 0 24 24"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h12a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M4.4 7.4l7.6 5.6 7.6-5.6"/></symbol><symbol id="hn-akCard" viewBox="0 0 24 24"><path d="M9 6.5a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0z"/><path d="M6 10.8a6 6 0 0 0 12 0M12 16.8v3.7M9 20.5h6"/></symbol><symbol id="hn-pzCard" viewBox="0 0 24 24"><path d="M5 8.5h3.2a2 2 0 1 1 3.6 0H15v3.3a2 2 0 1 1 0 3.6V19H5v-3.6a2 2 0 1 0 0-3.6z"/></symbol><symbol id="hn-wdCard" viewBox="0 0 24 24"><path d="M4.5 8A3.5 3.5 0 0 1 8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16z"/><path d="M9 16l3-8 3 8M10.1 13.2h3.8"/></symbol><symbol id="hn-dgCard" viewBox="0 0 24 24"><path d="M5 19.2l.9-3.9 9.4-9.4a2.1 2.1 0 0 1 3 3l-9.4 9.4z"/><path d="M13.8 7.4l2.9 2.9"/></symbol><symbol id="hn-gDraw" viewBox="0 0 24 24"><path d="M19.5 4.5c-3 1.1-6.8 4.4-8.8 7.4l2 2c3-2 6.3-5.8 6.8-9.4z"/><path d="M10.4 12.2c-2 0-3.5 1.5-3.5 3.4 0 1.2-.8 2.1-2 2.5 3.5 1.1 7.1-.4 7.5-3.9"/></symbol><symbol id="hn-mmCard" viewBox="0 0 24 24"><path d="M4 7.5A2 2 0 0 1 6 5.5h5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 5.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/><path d="M8.5 15s-2-1.2-2-2.7a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.5-2 2.7-2 2.7z"/></symbol><symbol id="hn-pad0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></symbol><symbol id="hn-pad1" viewBox="0 0 24 24"><path d="M5 19c0-8 5.5-13.5 14-14 .2 8.6-5.6 14-14 14z"/><path d="M5 19l7.5-7.5"/></symbol><symbol id="hn-pad2" viewBox="0 0 24 24"><path d="M12 3.8s-6 6.6-6 10.6a6 6 0 0 0 12 0c0-4-6-10.6-6-10.6z"/><path d="M9.6 15.2a2.6 2.6 0 0 0 2 2.2"/></symbol><symbol id="hn-pad3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8c-1.6-4.3 1.6-6.6 0-6.6s1.6 2.3 0 6.6M14.2 12c4.3-1.6 6.6 1.6 6.6 0s-2.3 1.6-6.6 0M12 14.2c1.6 4.3-1.6 6.6 0 6.6s-1.6-2.3 0-6.6M9.8 12c-4.3 1.6-6.6-1.6-6.6 0s2.3-1.6 6.6 0"/></symbol><symbol id="hn-beat" viewBox="0 0 24 24"><path d="M5 10c0-1.7 3.1-3 7-3s7 1.3 7 3v5.5c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/><path d="M5 10c0 1.7 3.1 3 7 3s7-1.3 7-3"/><path d="M8.5 3.5l3 5M15.5 3.5l-3 5"/></symbol></svg>
 <header>
   <div class="bar">
     <div class="logo">
@@ -1122,6 +1581,7 @@
 <audio id="remoteAudio" autoplay playsinline></audio>
 
 <main>
+  <div id="tabHead" class="tab-head hide"><span class="th-ic"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use id="thUse" href="#hn-watch"/></svg></span><div><h2 id="thTitle"></h2><p id="thSub"></p></div><button type="button" id="thAll" aria-haspopup="dialog" aria-controls="finder"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-search"/></svg>Sab features</button></div>
   <nav id="subNav" class="subnav hide" aria-label="Hisse"></nav>
   <!-- ===== Welcome ===== -->
   <section class="hero" id="joinHero">
@@ -1135,6 +1595,7 @@
       <div class="o" style="right:30px;bottom:10px;animation-delay:1.8s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.6 1.6 1.6.6-1.6.6L19 20.4l-.6-1.6-1.6-.6 1.6-.6z"/></svg></div>
       <div class="o" style="left:89px;top:-10px;animation-delay:.9s"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></div>
     </div>
+<svg class="v3-ill v3-banner" viewBox="0 0 360 196" aria-hidden="true"> <rect class="v3-wall" width="360" height="196"/> <path class="v3-ln" d="M8 26c60 18 112 22 172 10s116-10 172 8"/> <line class="v3-ln" x1="30" y1="28" x2="30" y2="34"/><circle class="v3-bulb" cx="30" cy="39" r="5"/><line class="v3-ln" x1="66" y1="37" x2="66" y2="43"/><circle class="v3-bulb2" cx="66" cy="48" r="5"/><line class="v3-ln" x1="102" y1="41" x2="102" y2="47"/><circle class="v3-bulb" cx="102" cy="52" r="5"/><line class="v3-ln" x1="138" y1="39" x2="138" y2="45"/><circle class="v3-bulb2" cx="138" cy="50" r="5"/><line class="v3-ln" x1="174" y1="34" x2="174" y2="40"/><circle class="v3-bulb" cx="174" cy="45" r="5"/><line class="v3-ln" x1="210" y1="30" x2="210" y2="36"/><circle class="v3-bulb2" cx="210" cy="41" r="5"/><line class="v3-ln" x1="246" y1="29" x2="246" y2="35"/><circle class="v3-bulb" cx="246" cy="40" r="5"/><line class="v3-ln" x1="282" y1="32" x2="282" y2="38"/><circle class="v3-bulb2" cx="282" cy="43" r="5"/><line class="v3-ln" x1="318" y1="37" x2="318" y2="43"/><circle class="v3-bulb" cx="318" cy="48" r="5"/> <path class="v3-sky v3-ink" d="M112 162V82a68 68 0 0 1 136 0v80z"/> <circle class="v3-moon" cx="214" cy="70" r="15"/><circle class="v3-sky" cx="221" cy="64" r="13"/> <path class="v3-star" d="M146 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="v3-star" d="M168 102l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path class="v3-star" d="M232 112l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/> <path class="v3-ink v3-frame" d="M180 18v144M112 112h136"/> <rect class="v3-wood v3-ink" x="86" y="160" width="188" height="14" rx="6"/> <path class="v3-steam" d="M150 128c-6-8 5-12 0-20s6-12 14-10"/><path class="v3-steam" d="M206 128c6-8-5-12 0-20s-6-12-14-10"/> <path class="v3-heart" d="M180 106c-5-7-15-2-9 6l9 8 9-8c6-8-4-13-9-6z"/> <path class="v3-mug1 v3-ink" d="M134 130h34v18c0 8-6 12-17 12s-17-4-17-12z"/><path class="v3-ink v3-nofill" d="M168 136c8 0 8 12 0 12"/> <path class="v3-mug2 v3-ink" d="M192 130h34v18c0 8-6 12-17 12s-17-4-17-12z"/><path class="v3-ink v3-nofill" d="M192 136c-8 0-8 12 0 12"/> <circle class="v3-eye" cx="145" cy="141" r="1.6"/><circle class="v3-eye" cx="157" cy="141" r="1.6"/><path class="v3-ink v3-nofill" d="M148.5 146q2.5 2 5 0"/> <path class="v3-ink v3-nofill" d="M202 141q2-2 4 0M214 141q2-2 4 0"/><path class="v3-ink v3-nofill" d="M207.5 146q2.5 2 5 0"/> <path class="v3-pot v3-ink" d="M246 140h22l-3 20h-16z"/> <path class="v3-leaf v3-ink" d="M257 140c-10-6-14-16-10-24 8 2 12 12 10 24z"/><path class="v3-leaf v3-ink" d="M257 140c8-8 18-10 22-4-4 7-13 9-22 4z"/><path class="v3-leaf v3-ink" d="M257 140c-2-10 2-20 8-22 3 8 0 17-8 22z"/> <path class="v3-ln" d="M40 176h280"/> </svg>
     <h2>Saath mein dekhein</h2>
     <p>Door ho kar bhi ek hi video, ek hi pal</p>
   </section>
@@ -1241,7 +1702,7 @@
       <button id="syncBtn" class="sync-btn" title="Sync"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></svg></button>
     </div>
     <div id="status"></div>
-    <div id="log"><div class="empty"><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></b>Kuch pyara sa likhein…</div></div>
+    <div id="log"><div class="empty"><svg class="cozy-art cozy-sm" viewBox="0 0 140 92" aria-hidden="true"><path class="s" d="M46 40c-4-7 4-10 0-17s6-9 12-6"/><path class="s" d="M94 40c4-7-4-10 0-17s-6-9-12-6"/><path class="h" d="M70 25c-5-7-15-2-9 6l9 8 9-8c6-8-4-13-9-6z"/><path class="sp" d="M22 18l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="sp" d="M120 12l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><ellipse class="c" cx="46" cy="80" rx="27" ry="5"/><ellipse class="c" cx="96" cy="80" rx="27" ry="5"/><path class="c" d="M24 46h44v12c0 12-10 19-22 19s-22-7-22-19z"/><path class="c" d="M67 50c9-1 10 11 0 11"/><ellipse class="t1" cx="46" cy="46.5" rx="20" ry="3"/><path class="c" d="M74 46h44v12c0 12-10 19-22 19s-22-7-22-19z"/><path class="c" d="M75 50c-9-1-10 11 0 11"/><ellipse class="t2" cx="96" cy="46.5" rx="20" ry="3"/><circle class="f" cx="39" cy="58" r="1.8"/><circle class="f" cx="53" cy="58" r="1.8"/><path class="c" style="fill:none" d="M43 63q3 2.5 6 0"/><circle class="bl" cx="35" cy="63" r="3"/><circle class="bl" cx="57" cy="63" r="3"/><path class="c" style="fill:none" d="M87 58q2-2 4 0M101 58q2-2 4 0"/><path class="c" style="fill:none" d="M93 63q3 2.5 6 0"/><circle class="bl" cx="85" cy="63" r="3"/><circle class="bl" cx="107" cy="63" r="3"/></svg><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></b>Kuch pyara sa likhein…</div></div>
     <div id="typing" class="typing hide"><i></i><i></i><i></i><span id="typingTxt"></span></div>
     <div id="stickers" class="stickers hide"></div>
     <form class="composer" id="chatForm">
@@ -1255,7 +1716,17 @@
   <!-- Tab: Hum -->
   <section class="card hide tabpane" id="usCard" data-tab="us">
     <span class="label"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></span>Hum dono</span>
+    <svg class="v3-ill v3-banner hm-art" viewBox="0 0 360 196" aria-hidden="true"> <rect class="v3-wall" width="360" height="196"/> <path class="v3-ln" d="M8 26c60 18 112 22 172 10s116-10 172 8"/> <line class="v3-ln" x1="30" y1="28" x2="30" y2="34"/><circle class="v3-bulb" cx="30" cy="39" r="5"/><line class="v3-ln" x1="66" y1="37" x2="66" y2="43"/><circle class="v3-bulb2" cx="66" cy="48" r="5"/><line class="v3-ln" x1="102" y1="41" x2="102" y2="47"/><circle class="v3-bulb" cx="102" cy="52" r="5"/><line class="v3-ln" x1="138" y1="39" x2="138" y2="45"/><circle class="v3-bulb2" cx="138" cy="50" r="5"/><line class="v3-ln" x1="174" y1="34" x2="174" y2="40"/><circle class="v3-bulb" cx="174" cy="45" r="5"/><line class="v3-ln" x1="210" y1="30" x2="210" y2="36"/><circle class="v3-bulb2" cx="210" cy="41" r="5"/><line class="v3-ln" x1="246" y1="29" x2="246" y2="35"/><circle class="v3-bulb" cx="246" cy="40" r="5"/><line class="v3-ln" x1="282" y1="32" x2="282" y2="38"/><circle class="v3-bulb2" cx="282" cy="43" r="5"/><line class="v3-ln" x1="318" y1="37" x2="318" y2="43"/><circle class="v3-bulb" cx="318" cy="48" r="5"/> <path class="v3-sky v3-ink" d="M112 162V82a68 68 0 0 1 136 0v80z"/> <circle class="v3-moon" cx="214" cy="70" r="15"/><circle class="v3-sky" cx="221" cy="64" r="13"/> <path class="v3-star" d="M146 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="v3-star" d="M168 102l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path class="v3-star" d="M232 112l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/> <path class="v3-ink v3-frame" d="M180 18v144M112 112h136"/> <rect class="v3-wood v3-ink" x="86" y="160" width="188" height="14" rx="6"/> <path class="v3-steam" d="M150 128c-6-8 5-12 0-20s6-12 14-10"/><path class="v3-steam" d="M206 128c6-8-5-12 0-20s-6-12-14-10"/> <path class="v3-heart" d="M180 106c-5-7-15-2-9 6l9 8 9-8c6-8-4-13-9-6z"/> <path class="v3-mug1 v3-ink" d="M134 130h34v18c0 8-6 12-17 12s-17-4-17-12z"/><path class="v3-ink v3-nofill" d="M168 136c8 0 8 12 0 12"/> <path class="v3-mug2 v3-ink" d="M192 130h34v18c0 8-6 12-17 12s-17-4-17-12z"/><path class="v3-ink v3-nofill" d="M192 136c-8 0-8 12 0 12"/> <circle class="v3-eye" cx="145" cy="141" r="1.6"/><circle class="v3-eye" cx="157" cy="141" r="1.6"/><path class="v3-ink v3-nofill" d="M148.5 146q2.5 2 5 0"/> <path class="v3-ink v3-nofill" d="M202 141q2-2 4 0M214 141q2-2 4 0"/><path class="v3-ink v3-nofill" d="M207.5 146q2.5 2 5 0"/> <path class="v3-pot v3-ink" d="M246 140h22l-3 20h-16z"/> <path class="v3-leaf v3-ink" d="M257 140c-10-6-14-16-10-24 8 2 12 12 10 24z"/><path class="v3-leaf v3-ink" d="M257 140c8-8 18-10 22-4-4 7-13 9-22 4z"/><path class="v3-leaf v3-ink" d="M257 140c-2-10 2-20 8-22 3 8 0 17-8 22z"/> <path class="v3-ln" d="M40 176h280"/> </svg>
+    <p class="hm-eb">Saath saath</p>
     <div class="days" id="daysOut"></div>
+    <div class="hm-quick">
+      <p class="hm-qh" id="hmQh">Chhoo lo kholein<small>Ye shortcut sirf Hum → Chhoo lo kholte hain. Yahan tap karne se kuch nahi bheja jaata — bhejna wahin hota hai.</small></p>
+      <div class="hm-qg" role="group" aria-labelledby="hmQh">
+        <button type="button" data-go="gNudge" aria-label="Yaad aa rahi — Chhoo lo mein kholein"><i class="c-rose"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-us"/></svg></i>Yaad aa rahi<small class="hm-go">Kholein ›</small></button>
+        <button type="button" data-go="gHug" aria-label="Jhappi — Chhoo lo mein kholein"><i class="c-honey"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-mmCard"/></svg></i>Jhappi<small class="hm-go">Kholein ›</small></button>
+        <button type="button" data-go="gBeat" aria-label="Dil ki dhadkan — Chhoo lo mein kholein"><i class="c-acc"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-beat"/></svg></i>Dil ki dhadkan<small class="hm-go">Kholein ›</small></button>
+      </div>
+    </div>
     <label class="since-row"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M9.5 4.5h5l1.5 2.5-4 2.5-4-2.5z"/></svg> Kab se saath? <input type="date" id="sinceIn"></label>
     <div class="stats">
       <div class="stat"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 3-5.6 3.5-9.3 2.7 1.5 4.3 3.9 4.6 6 .8-.6 1.4-1.6 1.6-2.7 2 1.6 3.3 3.8 3.3 6 0 3.6-2.6 6.2-6.5 6.2z"/></svg></i><b id="stStreak">—</b><small>Streak</small><em id="stStreakSub"></em></div>
@@ -1495,8 +1966,11 @@
     </div>
     <div class="mem-pane hide" data-m="qs">
       <p class="mute-s">Baari baari ek ek line — mil kar kahani likhein 📚</p>
+      <div class="qs-view" role="group" aria-label="Kahani kaise dikhe"><button type="button" id="qsVBook" aria-pressed="true">📖 Kitaab</button><button type="button" id="qsVPan" aria-pressed="false">🖼️ Panels</button></div>
       <div id="qsList" class="qs-book"></div>
       <div class="row"><input id="qsIn" maxlength="200" placeholder="Agli line likhein…" autocomplete="off"><button type="button" class="btn-main" id="qsAdd">Likho</button></div>
+      <div class="qs-sym" id="qsSym" aria-label="Nishaan jodein"></div>
+      <p class="qs-prev hide" id="qsPrev" aria-live="polite"></p>
       <button type="button" class="btn-soft" id="qsNew" style="margin-top:6px">📕 Nayi kahani</button>
     </div>
     <div class="mem-pane hide" data-m="stats">
@@ -1516,6 +1990,48 @@
   <div id="sorryOv" class="sorry-ov hide"><div class="sorry-box"><div class="sorry-face">🥺</div><b id="sorryTxt"></b><small>Maaf kar dein?</small><div class="row"><button type="button" class="btn-main" id="sorryYes">🤗 Maaf kiya</button><button type="button" class="btn-soft" id="sorryNo">😤 Abhi naraz</button></div></div></div>
 
   <!-- Hum: shared pet -->
+  <section class="card hide tabpane" id="dnCard" data-tab="us">
+    <span class="label"><span class="hn-badge g-brain"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-dnCard"/></svg></span>Do Nazariye · ek lamha, do yaadein</span>
+    <svg class="v3-ill v3-wide" viewBox="0 0 300 150" aria-hidden="true"> <g transform="rotate(-7 105 78)"><rect class="v3-paper v3-ink" x="52" y="22" width="108" height="116" rx="6"/><rect class="v3-photoA" x="62" y="32" width="88" height="74" rx="3"/> <circle class="v3-sun" cx="126" cy="52" r="9"/><path class="v3-hill v3-ink" d="M62 106c14-22 30-30 44-18s24 4 44-6v24H62z"/><path class="v3-tape" d="M90 16h34v14H90z"/></g> <g transform="rotate(6 196 76)"><rect class="v3-paper v3-ink" x="142" y="18" width="108" height="116" rx="6"/><rect class="v3-photoB" x="152" y="28" width="88" height="74" rx="3"/> <path class="v3-cloud v3-ink" d="M170 62a10 10 0 0 1 12-10 13 13 0 0 1 25 2 9 9 0 0 1 3 18h-36a8 8 0 0 1-4-10z"/><path class="v3-rain" d="M178 80l-3 7M190 80l-3 7M202 80l-3 7M214 80l-3 7"/><path class="v3-tape" d="M178 12h34v14h-34z"/></g> <path class="v3-heart" d="M150 128c-4-6-12-2-7 5l7 6 7-6c5-7-3-11-7-5z"/> </svg>
+    <p class="saaz-note">📱 Ek hi phone par, baari baari. Kuch bheja nahi jaata, aur kuch save nahi hota jab tak aap khud "Save" na dabayein. Ye pakka raaz nahi — likha hua isi phone par hai.</p>
+    <input id="dnMoment" maxlength="60" placeholder="Kaunsa lamha? (jaise: pehli mulaqat)" autocomplete="off">
+    <div class="row saaz-who"><input id="dnN1" maxlength="16" placeholder="Saathi 1" autocomplete="off"><input id="dnN2" maxlength="16" placeholder="Saathi 2" autocomplete="off"></div>
+    <p class="saaz-step" id="dnStep" aria-live="polite"></p>
+    <textarea id="dnIn" class="note-in" maxlength="500" rows="4" placeholder="Apni yaad likhein…"></textarea>
+    <button type="button" class="btn-main dn-done" id="dnDone">✓ Likh liya — chhupao</button>
+    <div id="dnConsent" class="dn-consent hide">
+      <label><input type="checkbox" id="dnOk1"> <span id="dnOk1T"></span></label>
+      <label><input type="checkbox" id="dnOk2"> <span id="dnOk2T"></span></label>
+      <button type="button" class="btn-main" id="dnShow" disabled>🪞 Dono nazariye dikhao</button>
+    </div>
+    <div id="dnOut" class="dn-pair hide"></div>
+    <div class="row saaz-ctl"><button type="button" id="dnReset">↺ Dobara (sab mitao)</button><button type="button" id="dnSave" disabled>💾 Save (sirf is phone par)</button></div>
+    <div id="dnList" class="saaz-list"></div>
+  </section>
+  <section class="card hide tabpane" id="tzCard" data-tab="us">
+    <span class="label"><span class="hn-badge g-talk"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-tzCard"/></svg></span>Tarazu · mil kar faisla</span>
+    <p class="saaz-note">📱 Ek hi phone par, baari baari. Har saathi chhupa kar har option ko 0–5 deta hai; 0 ka matlab "bilkul nahi". Tarazu wo option chunta hai jis par <b>dono</b> sab se zyada khush hon — kisi ek ki marzi nahi. Kuch bheja nahi jaata, aur "Save" ke bina kuch mehfooz nahi hota.</p>
+    <input id="tzQ" maxlength="60" placeholder="Kis baat ka faisla? (jaise: Itwaar ko kya karein)" autocomplete="off">
+    <div id="tzOpts" class="tz-opts">
+      <input id="tzO1" maxlength="40" placeholder="Option 1" autocomplete="off"><input id="tzO2" maxlength="40" placeholder="Option 2" autocomplete="off">
+      <input id="tzO3" maxlength="40" placeholder="Option 3 (zaroori nahi)" autocomplete="off"><input id="tzO4" maxlength="40" placeholder="Option 4 (zaroori nahi)" autocomplete="off">
+    </div>
+    <div class="row saaz-who"><input id="tzN1" maxlength="16" placeholder="Saathi 1" autocomplete="off"><input id="tzN2" maxlength="16" placeholder="Saathi 2" autocomplete="off"></div>
+    <p class="saaz-step" id="tzStep" aria-live="polite"></p>
+    <div id="tzRate" class="tz-rate hide"></div>
+    <button type="button" class="btn-main tz-go" id="tzGo">⚖️ Shuru karein</button>
+    <div id="tzOut" class="dn-pair hide" aria-live="polite"></div>
+    <div class="row saaz-ctl"><button type="button" id="tzReset">↺ Dobara (sab mitao)</button><button type="button" id="tzSave" disabled>💾 Save (sirf is phone par)</button></div>
+    <div id="tzList" class="saaz-list"></div>
+  </section>
+  <section class="card hide tabpane" id="rsCard" data-tab="us">
+    <span class="label"><span class="hn-badge g-quick"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-rsCard"/></svg></span>Chhoti rasmein · is hafte ke liye</span>
+    <p class="saaz-note">🕯️ Chhoti, aasaan cheezein jo aap dono saath karna chahein. Koi score, streak, ginti ya yaad-dihani nahi — jab ho jaye, bas nishaan laga dein. Naye hafte par nishaan khud hat jaate hain. Sirf is phone par; kuch bheja nahi jaata.</p>
+    <p class="saaz-sub">Kuch chunein (5 tak)</p>
+    <div class="rs-ideas" id="rsIdeas"></div>
+    <div class="row"><input id="rsIn" maxlength="60" placeholder="Apni rasm likhein (jaise: Itwaar ki chai)" autocomplete="off"><button type="button" class="btn-main" id="rsAdd">Jodo</button></div>
+    <div id="rsList" class="rs-list" aria-live="polite"></div>
+  </section>
   <section class="card hide tabpane" id="petCard" data-tab="us">
     <span class="label">🐾 Hamara paltu</span>
     <div id="petPick" class="pet-pick hide">
@@ -1550,6 +2066,18 @@
     <div class="tot"><button type="button" id="totA"></button><span>ya</span><button type="button" id="totB"></button></div>
     <div id="totOut" class="mute-s"></div>
     <div class="row tk-row"><button type="button" class="btn-soft" id="totNext">Agla sawal</button><small class="mute-s" id="totScore"></small></div>
+  </section>
+  <section class="card hide tabpane" id="saazCard" data-tab="play">
+    <span class="label"><span class="hn-badge g-music"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-saazCard"/></svg></span>HumSaaz · Saath dhun</span>
+    <svg class="v3-ill v3-wide" viewBox="0 0 300 120" aria-hidden="true"> <path class="v3-ln" d="M14 70c40-30 70 30 110 0s70-34 110-6 40 10 52 2"/> <path class="v3-ink v3-nofill" d="M96 72V34l26-7v34"/><ellipse class="v3-note1 v3-ink" cx="90" cy="74" rx="8" ry="6"/><ellipse class="v3-note1 v3-ink" cx="116" cy="63" rx="8" ry="6"/> <path class="v3-ink v3-nofill" d="M196 58V24"/><ellipse class="v3-note2 v3-ink" cx="190" cy="60" rx="8" ry="6"/><path class="v3-ink v3-nofill" d="M196 24c8 4 12 8 8 16"/> <path class="v3-drum v3-ink" d="M230 74h44v22c0 6-10 10-22 10s-22-4-22-10z"/><ellipse class="v3-drumtop v3-ink" cx="252" cy="74" rx="22" ry="7"/><path class="v3-ink v3-nofill" d="M236 84l32 14M268 84l-32 14"/> <path class="v3-star" d="M44 34l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path class="v3-star" d="M150 92l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/> </svg>
+    <p class="saaz-note">📱 Ek hi phone par, baari baari (pass-and-play). Kuch bheja nahi jaata, mic istemal nahi hota.</p>
+    <div class="row saaz-who"><input id="saazN1" maxlength="16" placeholder="Saathi 1" autocomplete="off"><button type="button" id="saazSwap" title="Kaun sur, kaun taal — badlein">⇄ Baari badlo</button><input id="saazN2" maxlength="16" placeholder="Saathi 2" autocomplete="off"></div>
+    <p class="saaz-step" id="saazStep" aria-live="polite"></p>
+    <div class="saaz-pads" id="saazPads"><button type="button" class="sp0" data-n="0" aria-label="Sur 1"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-pad0"/></svg></button><button type="button" class="sp1" data-n="1" aria-label="Sur 2"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-pad1"/></svg></button><button type="button" class="sp2" data-n="2" aria-label="Sur 3"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-pad2"/></svg></button><button type="button" class="sp3" data-n="3" aria-label="Sur 4"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-pad3"/></svg></button></div>
+    <button type="button" class="saaz-beat" id="saazBeat" aria-label="Taal thapkein"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-beat"/></svg>Thapki</button>
+    <div class="saaz-dots"><span>Sur</span><i id="saazDN"></i><span>Taal</span><i id="saazDB"></i></div>
+    <div class="row saaz-ctl"><button type="button" class="btn-main" id="saazPlay">▶ Bajao</button><button type="button" id="saazMute" aria-pressed="false">🔊 Awaz on</button><button type="button" id="saazReset">↺ Dobara</button><button type="button" id="saazSave">💾 Save</button></div>
+    <div id="saazList" class="saaz-list"></div>
   </section>
   <section class="card hide tabpane" id="akCard" data-tab="play">
     <span class="label">🎤 Antakshari / Baitbazi</span>
@@ -1815,7 +2343,7 @@
       <button id="copyCode" class="icon-btn" title="Copy"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
       <button id="leave" class="icon-btn" title="Leave"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button>
     </div>
-    <p class="appver" id="appVer">HumNawa · v15 · 25 Dec, 11:26 PM</p>
+    <p class="appver" id="appVer">HumNawa · v15 · 26 Dec, 11:47 AM</p>
     <div class="themes"><button id="thLight" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 1.5-1 2.5-1.5"/></svg> Din</button><button id="thDark" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Raat</button></div>
     <div class="tips">
       <div><b><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 5.7 5.7L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b>Upar call button se film dekhte hue baat karein (earphones behtar)</div>
@@ -1827,14 +2355,20 @@
 </main>
 
 <nav class="tabs hide" id="tabs">
-  <button data-tab="watch" class="on"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></b>Dekho</button>
-  <button data-tab="chat"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 19.8l1.1-4A8 8 0 1 1 20 11.5z"/></svg></b>Chat<span class="badge hide" id="chatBadge">0</span></button>
-  <button data-tab="play"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.3" r=".9" fill="currentColor"/><circle cx="17.6" cy="13.7" r=".9" fill="currentColor"/></svg></b>Khel</button>
-  <button data-tab="us"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></b>Hum</button>
-  <button data-tab="deen"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 1 1 10 4.6a6 6 0 0 0 9 9.9z"/><path d="M17 4l.7 1.6 1.6.7-1.6.7L17 8.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg></b>Deen</button>
-  <button data-tab="room"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3"/></svg></b>Room</button>
+  <button data-tab="watch" class="on"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-watch"/></svg></b>Dekho</button>
+  <button data-tab="chat"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-chat"/></svg></b>Chat<span class="badge hide" id="chatBadge">0</span></button>
+  <button data-tab="play"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-play"/></svg></b>Khel</button>
+  <button data-tab="us"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-us"/></svg></b>Hum</button>
+  <button data-tab="deen"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-deen"/></svg></b>Deen</button>
+  <button data-tab="room"><b><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-room"/></svg></b>Room</button>
 </nav>
 
+<div id="finder" class="finder hide" role="dialog" aria-modal="true" aria-label="Sab features">
+  <div class="finder-in">
+    <div class="finder-top"><input id="fdQ" placeholder="Dhoondein… (jaise: namaz, ludo, diary)" autocomplete="off" aria-label="Feature dhoondein"><button type="button" id="fdX" aria-label="Band karein">✕</button></div>
+    <div id="fdList"></div>
+  </div>
+</div>
 <div id="floaters"></div>
 <div id="toast"></div>
 <div id="greetOv" class="greet hide"><div class="stars" id="greetStars"></div><div class="orb"></div><b id="greetTxt"></b><small id="greetSub"></small></div>
@@ -1936,29 +2470,339 @@
            ['dua', '🤲 Dua · Zikr', 'Tasbeeh, sunnah', ['zikrCard', 'duaCard', 'sunnahCard']],
            ['eid', '🧧 Eid', '', ['eidiCard']]],
     us: [['hum', '💞 Hum dono', 'Din, paltu, roz ka', ['usCard', 'dayCard', 'petCard', 'sherCard']],
-         ['yaad', '📚 Yaadein', 'Diary, khat, goals…', ['memCard']],
+         ['yaad', '📚 Yaadein', 'Diary, khat, goals…', ['memCard', 'dnCard']],
          ['touch', '📳 Chhoo lo', 'Dhadkan, jhappi, doodle', ['pyarCard', 'touchCard', 'tapCard', 'doodleCard', 'lampCard']],
-         ['saath', '⏰ Saath karo', 'Alarm, padhai, warzish', ['alarmCard', 'focusCard', 'woCard', 'llCard', 'nrCard']]],
+         ['saath', '⏰ Saath karo', 'Alarm, padhai, warzish', ['alarmCard', 'focusCard', 'woCard', 'llCard', 'nrCard', 'tzCard', 'rsCard']]],
     watch: [['video', '🎬 Video', '', ['videoCard', 'clipCard']],
             ['pick', '🍿 Kya dekhein', '', ['swCard']],
             ['read', '📖 Saath parho', '', ['rdCard']]]
   };
   const grpSel = (() => { try { return JSON.parse(LS.getItem('grpSel') || '{}'); } catch (e) { return {}; } })();
+  // ---------- 🎶 HumSaaz: one partner picks 4 sur, the other taps 4 taal → a tiny duet. Pass-and-play on ONE phone; nothing is sent. ----------
+  const SAAZ = {
+    FREQ: [261.63, 329.63, 392.0, 440.0],          // 4 coloured sur (C, E, G, A)
+    combine(notes, beats) {                        // -> [{t ms, n}] notes laid on the tapped rhythm
+      const n = (notes || []).slice(0, 4), b = (beats || []).slice(0, 4);
+      if (n.length < 4 || b.length < 4) return [];
+      const out = [{ t: 0, n: n[0] }]; let t = 0;
+      for (let i = 1; i < 4; i++) { const gap = Math.min(900, Math.max(180, (b[i] - b[i - 1]) || 400)); t += gap; out.push({ t, n: n[i] }); }
+      return out;
+    },
+    length: ev => ev.length ? ev[ev.length - 1].t + 600 : 0
+  };
+  (function saazInit() {
+    const K = 'humSaaz';                                       // device-only list of saved duets (not room data, never sent)
+    let notes = [], beats = [], surFirst = true, mute = false, ac = null, timers = [];
+    const nm = i => ($('saazN' + i).value.trim() || 'Saathi ' + i);
+    const surBy = () => surFirst ? nm(1) : nm(2), taalBy = () => surFirst ? nm(2) : nm(1);
+    const dots = (el, a) => { el.textContent = '●'.repeat(a.length) + '○'.repeat(4 - a.length); };
+    function ui() {
+      dots($('saazDN'), notes); dots($('saazDB'), beats);
+      const sDone = notes.length === 4, bDone = beats.length === 4;
+      $('saazStep').textContent = !sDone ? '🎵 ' + surBy() + ': 4 rangeen sur chunein (' + notes.length + '/4)'
+        : !bDone ? '🥁 Ab phone ' + taalBy() + ' ko dein: Thapki 4 baar thapkein (' + beats.length + '/4)'
+        : '✨ Dhun tayyar — "Bajao" dabayein';
+      $('saazPads').classList.toggle('off', sDone); $('saazBeat').classList.toggle('off', !sDone || bDone);
+      $('saazPlay').disabled = !(sDone && bDone); $('saazSave').disabled = !(sDone && bDone);
+    }
+    function stop() { timers.forEach(clearTimeout); timers = []; document.querySelectorAll('#saazCard .hit').forEach(x => x.classList.remove('hit')); }
+    function sound(f, t0, dur, type, vol) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+    function play(n, b) {                                      // only ever called from a button tap
+      stop(); const ev = SAAZ.combine(n, b); if (!ev.length) return;
+      if (!mute) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } }
+      const base = ac && !mute ? ac.currentTime + 0.05 : 0;
+      ev.forEach(e => {
+        if (ac && !mute) { sound(SAAZ.FREQ[e.n], base + e.t / 1000, 0.55, 'triangle', 0.25); sound(90, base + e.t / 1000, 0.18, 'sine', 0.35); }
+        timers.push(setTimeout(() => { const p = document.querySelector('#saazPads .sp' + e.n), d = $('saazBeat'); [p, d].forEach(x => { x.classList.add('hit'); setTimeout(() => x.classList.remove('hit'), 260); }); }, e.t + 50));
+      });
+    }
+    $('saazPads').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b || notes.length >= 4) return; notes.push(+b.dataset.n); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 180); ui(); });
+    $('saazBeat').onclick = () => { if (notes.length < 4 || beats.length >= 4) return; beats.push(performance.now()); $('saazBeat').classList.add('hit'); setTimeout(() => $('saazBeat').classList.remove('hit'), 140); ui(); };
+    $('saazPlay').onclick = () => play(notes, beats);
+    $('saazMute').onclick = () => { mute = !mute; $('saazMute').setAttribute('aria-pressed', String(mute)); $('saazMute').textContent = mute ? '🔇 Bina awaz' : '🔊 Awaz on'; };
+    $('saazReset').onclick = () => { stop(); notes = []; beats = []; ui(); };
+    $('saazSwap').onclick = () => { stop(); surFirst = !surFirst; notes = []; beats = []; ui(); toast('🎵 Ab sur: ' + surBy() + ' · 🥁 taal: ' + taalBy()); };
+    ['saazN1', 'saazN2'].forEach(id => $(id).addEventListener('input', ui));
+    const list = () => { try { const v = JSON.parse(LS.getItem(K) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+    function render() {
+      const box = $('saazList'); box.innerHTML = ''; const L = list();
+      if (!L.length) return;
+      const h = document.createElement('p'); h.className = 'saaz-sub'; h.textContent = '💾 Save ki hui dhunein (sirf is phone par)'; box.appendChild(h);
+      L.forEach((d, i) => {
+        const row = document.createElement('div'); row.className = 'saaz-item';
+        const t = document.createElement('span'); t.textContent = (d.s || '?') + ' & ' + (d.b || '?') + ' · ' + new Date(d.at).toLocaleDateString();
+        const p = document.createElement('button'); p.type = 'button'; p.textContent = '▶'; p.setAttribute('aria-label', 'Bajao'); p.onclick = () => play(d.n, d.t);
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Mitao'); x.onclick = () => { const a = list(); a.splice(i, 1); LS.setItem(K, JSON.stringify(a)); render(); };
+        row.append(t, p, x); box.appendChild(row);
+      });
+    }
+    $('saazSave').onclick = () => {
+      if (notes.length < 4 || beats.length < 4) return;
+      const b0 = beats[0], a = list(); a.unshift({ n: notes.slice(), t: beats.map(x => Math.round(x - b0)), s: surBy(), b: taalBy(), at: Date.now() });
+      LS.setItem(K, JSON.stringify(a.slice(0, 12))); render(); toast('💾 Dhun save ho gayi (sirf is phone par)');
+    };
+    ui(); render();
+  })();
+
+  // ---------- 🧭 Dashboard: page heading per tab + "Sab features" finder (navigation only; changes no data) ----------
+  const TABHEAD = { watch: ['Dekho', 'Saath video, saath waqt'], chat: ['Chat', 'Likhein, bolein, call karein'], play: ['Khel', 'Ek game chunein'],
+    us: ['Hum', 'Aap dono ki cheezein'], deen: ['Deen', 'Namaz, Quran, dua'], room: ['Room', 'Code, lock aur settings'] };
+  function tabHeadUpdate(t) {
+    const x = TABHEAD[t]; $('tabHead').classList.toggle('hide', !x || !room);
+    if (x) { $('thTitle').textContent = x[0]; $('thSub').textContent = x[1]; $('thUse').setAttribute('href', '#hn-' + t); }
+    document.querySelectorAll('#tabs button').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
+  (function homeQuick() {
+    document.querySelectorAll('.hm-qg button[data-go]').forEach(b => b.onclick = () => {
+      const id = b.dataset.go; goTo('us:pyarCard');
+      setTimeout(() => { const t = $(id); if (!t) return; t.scrollIntoView({ block: 'center' }); t.classList.add('hm-flash'); try { t.focus({ preventScroll: true }); } catch (e) { } setTimeout(() => t.classList.remove('hm-flash'), 1600); }, 150);
+    });
+  })();
+  function finderItems() {
+    const out = [];
+    Object.keys(TABHEAD).forEach(t => {
+      const items = [];
+      if (t === 'play') HUB.forEach(([, L]) => L.forEach(([id, e, n]) => items.push([e + ' ' + n, () => { document.querySelector('#tabs button[data-tab=play]').click(); gameStart(id); }])));
+      else document.querySelectorAll('.tabpane[data-tab="' + t + '"]').forEach(c => {
+        if (c.id === 'vchatCard' || c.id === 'gameHub') return;
+        const l = c.querySelector('.label'); const name = l ? l.textContent.trim().replace(/\s+/g, ' ') : ''; if (!name) return;
+        items.push([name, () => goTo(t + ':' + c.id)]);
+        if (c.id === 'memCard') document.querySelectorAll('#memTabs button[data-m]').forEach(b => items.push(['   ↳ ' + b.textContent.trim(), () => goTo('us:memCard:' + b.dataset.m)]));
+      });
+      if (items.length) out.push([TABHEAD[t][0], items]);
+    });
+    return out;
+  }
+  function finderOpen() {
+    const box = $('fdList'); box.innerHTML = '';
+    finderItems().forEach(([title, items]) => {
+      const sec = document.createElement('div'); sec.className = 'fd-sec';
+      const h3 = document.createElement('p'); h3.className = 'fd-h'; h3.textContent = title; sec.appendChild(h3);
+      items.forEach(([name, go]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fd-item'; b.textContent = name; b.onclick = () => { finderClose(); go(); }; sec.appendChild(b); });
+      box.appendChild(sec);
+    });
+    $('fdQ').value = ''; $('finder').classList.remove('hide'); setTimeout(() => $('fdQ').focus(), 50);
+  }
+  function finderClose() { $('finder').classList.add('hide'); }
+  $('thAll').onclick = finderOpen; $('fdX').onclick = finderClose;
+  $('finder').addEventListener('click', e => { if (e.target === $('finder')) finderClose(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('finder').classList.contains('hide')) finderClose(); });
+  $('fdQ').addEventListener('input', () => {
+    const q = $('fdQ').value.trim().toLowerCase();
+    document.querySelectorAll('#fdList .fd-sec').forEach(s => { let any = false; s.querySelectorAll('.fd-item').forEach(b => { const ok = !q || b.textContent.toLowerCase().includes(q); b.classList.toggle('hide', !ok); any = any || ok; }); s.classList.toggle('hide', !any); });
+  });
+
+  // ---------- 🪞 Do Nazariye: two memories of one moment, revealed together only if both agree. One phone, pass-and-play; memory-only unless saved. ----------
+  (function dnInit() {
+    const K = 'doNazariye'; let st = { a: '', b: '', step: 0, shown: false };            // kept only in memory until "Save"
+    const nm = i => ($('dnN' + i).value.trim() || 'Saathi ' + i);
+    function ui() {
+      const writing = st.step < 2;
+      $('dnIn').classList.toggle('hide', !writing); $('dnDone').classList.toggle('hide', !writing);
+      $('dnConsent').classList.toggle('hide', writing || st.shown);
+      $('dnStep').textContent = st.step === 0 ? '✍️ ' + nm(1) + ': apni yaad likhein, phir "Likh liya" dabayein'
+        : st.step === 1 ? '🙈 ' + nm(1) + ' ki yaad chhup gayi. Ab phone ' + nm(2) + ' ko dein'
+        : st.shown ? '🪞 Dono nazariye' : '🤝 Dono raazi hon to hi dikhega';
+      $('dnOk1T').textContent = nm(1) + ' dikhana chahte hain'; $('dnOk2T').textContent = nm(2) + ' dikhana chahte hain';
+      $('dnShow').disabled = !($('dnOk1').checked && $('dnOk2').checked);
+      $('dnSave').disabled = !st.shown;
+    }
+    function pair(m, n1, a, n2, b) {
+      const box = document.createElement('div');
+      const t = document.createElement('p'); t.className = 'dn-m'; t.textContent = m || 'Ek lamha'; box.appendChild(t);
+      const g = document.createElement('div'); g.className = 'dn-two';
+      [[n1, a], [n2, b]].forEach(([n, x]) => { const c = document.createElement('div'); const h = document.createElement('b'); h.textContent = n; const p = document.createElement('p'); p.textContent = x; c.append(h, p); g.appendChild(c); });
+      box.appendChild(g); return box;
+    }
+    $('dnDone').onclick = () => {
+      const v = $('dnIn').value.trim(); if (!v) return toast('Pehle kuch likhein');
+      if (st.step === 0) st.a = v; else st.b = v; st.step++; $('dnIn').value = ''; ui();
+    };
+    ['dnOk1', 'dnOk2', 'dnN1', 'dnN2'].forEach(id => $(id).addEventListener('input', ui)); ['dnOk1', 'dnOk2'].forEach(id => $(id).addEventListener('change', ui));
+    $('dnShow').onclick = () => {
+      if (!($('dnOk1').checked && $('dnOk2').checked)) return;
+      st.shown = true; const o = $('dnOut'); o.innerHTML = ''; o.appendChild(pair($('dnMoment').value.trim(), nm(1), st.a, nm(2), st.b)); o.classList.remove('hide'); ui();
+    };
+    $('dnReset').onclick = () => { st = { a: '', b: '', step: 0, shown: false }; $('dnIn').value = ''; $('dnOk1').checked = $('dnOk2').checked = false; $('dnOut').innerHTML = ''; $('dnOut').classList.add('hide'); ui(); };
+    const list = () => { try { const v = JSON.parse(LS.getItem(K) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+    function render() {
+      const box = $('dnList'); box.innerHTML = ''; const L = list(); if (!L.length) return;
+      const h = document.createElement('p'); h.className = 'saaz-sub'; h.textContent = '💾 Save kiye hue (sirf is phone par)'; box.appendChild(h);
+      L.forEach((d, i) => {
+        const row = document.createElement('div'); row.className = 'saaz-item';
+        const t = document.createElement('span'); t.textContent = (d.m || 'Ek lamha') + ' · ' + new Date(d.at).toLocaleDateString();
+        const v = document.createElement('button'); v.type = 'button'; v.textContent = '👁'; v.setAttribute('aria-label', 'Dekhein');
+        v.onclick = () => { const o = $('dnOut'); o.innerHTML = ''; o.appendChild(pair(d.m, d.n1, d.a, d.n2, d.b)); o.classList.remove('hide'); };
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Mitao');
+        x.onclick = () => { const a = list(); a.splice(i, 1); LS.setItem(K, JSON.stringify(a)); render(); };
+        row.append(t, v, x); box.appendChild(row);
+      });
+    }
+    $('dnSave').onclick = () => {
+      if (!st.shown) return;
+      const a = list(); a.unshift({ m: $('dnMoment').value.trim(), n1: nm(1), a: st.a, n2: nm(2), b: st.b, at: Date.now() });
+      LS.setItem(K, JSON.stringify(a.slice(0, 20))); render(); toast('💾 Save ho gaya (sirf is phone par)');
+    };
+    ui(); render();
+  })();
+
+  // ---------- ⚖️ Tarazu: dono chhupa kar 0-5 dete hain → sab se munsif option. Ek phone, kuch bheja nahi jaata. ----------
+  const TZ = {
+    // opts: names; a, b: ratings 0..5 per option. 0 = veto. Fairest = highest of the lower rating, then the higher total, then the smaller gap.
+    decide(opts, a, b) {
+      const rows = opts.map((o, i) => ({ o, i, a: a[i] | 0, b: b[i] | 0 })).map(x => ({ ...x, lo: Math.min(x.a, x.b), sum: x.a + x.b, gap: Math.abs(x.a - x.b) }));
+      const ok = rows.filter(x => x.lo > 0);
+      if (!ok.length) return { win: null, rows };
+      ok.sort((p, q) => q.lo - p.lo || q.sum - p.sum || p.gap - q.gap || p.i - q.i);
+      const w = ok[0], tie = ok.filter(x => x.lo === w.lo && x.sum === w.sum && x.gap === w.gap).length > 1;
+      return { win: w, tie, rows };
+    }
+  };
+  (function tzInit() {
+    const K = 'tarazu'; let st = null;                                   // in memory only, until "Save"
+    const nm = i => ($('tzN' + i).value.trim() || 'Saathi ' + i);
+    const opts = () => [1, 2, 3, 4].map(i => $('tzO' + i).value.trim()).filter(Boolean);
+    const fields = ['tzQ', 'tzO1', 'tzO2', 'tzO3', 'tzO4', 'tzN1', 'tzN2'];
+    function ui() {
+      const setup = !st;
+      fields.forEach(id => { $(id).disabled = !setup; });
+      $('tzGo').classList.toggle('hide', !!(st && st.done));
+      $('tzRate').classList.toggle('hide', setup || st.done);
+      $('tzGo').textContent = setup ? '⚖️ Shuru karein' : st.turn === 0 ? '✓ Ho gaya — chhupao' : '✓ Ho gaya — faisla dikhao';
+      $('tzStep').textContent = setup ? 'Kam se kam do option likhein'
+        : st.done ? '⚖️ Faisla' : st.turn === 0 ? '🙈 ' + nm(1) + ': har option ko 0–5 dein (' + nm(2) + ' na dekhein)'
+        : '🙈 ' + nm(1) + ' ke number chhup gaye. Ab phone ' + nm(2) + ' ko dein';
+      $('tzSave').disabled = !(st && st.done);
+    }
+    function rateUI() {
+      const box = $('tzRate'); box.innerHTML = ''; const cur = st.turn === 0 ? st.a : st.b;
+      st.opts.forEach((o, i) => {
+        const row = document.createElement('div'); row.className = 'tz-row';
+        const t = document.createElement('span'); t.className = 'tz-o'; t.textContent = o; row.appendChild(t);
+        const g = document.createElement('div'); g.className = 'tz-pick'; g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', o);
+        for (let v = 0; v <= 5; v++) {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', cur[i] === v ? 'true' : 'false');
+          b.setAttribute('aria-label', o + ': ' + (v === 0 ? '0, bilkul nahi' : v));
+          if (cur[i] === v) b.className = 'on';
+          b.onclick = () => { cur[i] = v; rateUI(); };
+          g.appendChild(b);
+        }
+        row.appendChild(g); box.appendChild(row);
+      });
+    }
+    function show(q, o, n1, a, n2, b) {
+      const R = TZ.decide(o, a, b), out = $('tzOut'); out.innerHTML = '';
+      const t = document.createElement('p'); t.className = 'dn-m'; t.textContent = q || 'Hamara faisla'; out.appendChild(t);
+      const w = document.createElement('p'); w.className = 'tz-win';
+      w.textContent = R.win ? (R.tie ? '🤝 Barabar: ' + R.rows.filter(x => x.lo === R.win.lo && x.sum === R.win.sum && x.gap === R.win.gap).map(x => x.o).join(' ya ') + ' — toss kar lein' : '✨ ' + R.win.o)
+        : '🌱 Har option par kisi ne 0 diya — mil kar naye option sochein';
+      out.appendChild(w);
+      if (R.win && !R.tie) { const why = document.createElement('p'); why.className = 'tz-why'; why.textContent = 'Kisi ka bhi kam se kam ' + R.win.lo + '/5 · dono ka jor ' + R.win.sum + '/10'; out.appendChild(why); }
+      R.rows.forEach(x => {
+        const r = document.createElement('div'); r.className = 'tz-res' + (R.win && x.i === R.win.i && !R.tie ? ' win' : '');
+        const l = document.createElement('span'); l.textContent = x.o; r.appendChild(l);
+        [[n1, x.a], [n2, x.b]].forEach(([n, v]) => { const s = document.createElement('small'); s.textContent = n + ' ' + v + (v === 0 ? ' ✕' : ''); r.appendChild(s); });
+        out.appendChild(r);
+      });
+      out.classList.remove('hide');
+    }
+    $('tzGo').onclick = () => {
+      if (!st) {
+        const o = opts(); if (o.length < 2) return toast('Kam se kam do option likhein');
+        st = { q: $('tzQ').value.trim(), opts: o, a: o.map(() => null), b: o.map(() => null), turn: 0, done: false };
+        rateUI(); ui(); return;
+      }
+      const cur = st.turn === 0 ? st.a : st.b; if (cur.some(v => v === null)) return toast('Har option ko number dein');
+      if (st.turn === 0) { st.turn = 1; rateUI(); ui(); return; }
+      st.done = true; show(st.q, st.opts, nm(1), st.a, nm(2), st.b); ui();
+    };
+    fields.forEach(id => $(id).addEventListener('input', () => { if (!st) ui(); }));
+    $('tzReset').onclick = () => { st = null; fields.forEach(id => { if (!/^tzN/.test(id)) $(id).value = ''; }); $('tzRate').innerHTML = ''; $('tzOut').innerHTML = ''; $('tzOut').classList.add('hide'); ui(); };
+    const list = () => { try { const v = JSON.parse(LS.getItem(K) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+    function render() {
+      const box = $('tzList'); box.innerHTML = ''; const L = list(), okE = d => d && typeof d === 'object' && Array.isArray(d.o) && Array.isArray(d.a) && Array.isArray(d.b); if (!L.some(okE)) return;   // unreadable saved entries are skipped, never deleted
+      const h = document.createElement('p'); h.className = 'saaz-sub'; h.textContent = '💾 Save kiye hue (sirf is phone par)'; box.appendChild(h);
+      L.forEach((d, i) => {
+        if (!okE(d)) return;
+        const row = document.createElement('div'); row.className = 'saaz-item';
+        const t = document.createElement('span'); t.textContent = (d.q || 'Faisla') + ' · ' + new Date(d.at).toLocaleDateString();
+        const v = document.createElement('button'); v.type = 'button'; v.textContent = '👁'; v.setAttribute('aria-label', 'Dekhein');
+        v.onclick = () => show(d.q, d.o, d.n1, d.a, d.n2, d.b);
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Mitao');
+        x.onclick = () => { const a = list(); a.splice(i, 1); LS.setItem(K, JSON.stringify(a)); render(); };
+        row.append(t, v, x); box.appendChild(row);
+      });
+    }
+    $('tzSave').onclick = () => {
+      if (!st || !st.done) return;
+      const a = list(); a.unshift({ q: st.q, o: st.opts, n1: nm(1), a: st.a, n2: nm(2), b: st.b, at: Date.now() });
+      LS.setItem(K, JSON.stringify(a.slice(0, 20))); render(); toast('💾 Save ho gaya (sirf is phone par)');
+    };
+    ui(); render();
+  })();
+
+  // ---------- 🕯️ Chhoti rasmein: tiny repeatable things, a quiet "done this week" mark, no counts/streaks/history. This phone only. ----------
+  const RS = {
+    IDEAS: ['Sone se pehle ek dua', 'Ek gaana ek doosre ke liye', 'Do minute: aaj ka din kaisa tha?', 'Ek hi waqt chai', 'Ek shukriya ki baat', 'Saath 10 minute chalna', 'Ek purani tasveer yaad karna', 'Ek choti si tareef'],
+    MAX: 5,
+    week(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); },
+    done: (it, now) => !!it.w && it.w === RS.week(now)
+  };
+  (function rsInit() {
+    const K = 'chhotiRasm';
+    const raw = () => { try { const v = JSON.parse(LS.getItem(K) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+    const okR = x => x && typeof x.t === 'string';
+    const list = () => raw().filter(okR).slice(0, RS.MAX);                 // what is shown (max 5)
+    const at = (r, i) => { let n = -1; return r.findIndex(x => okR(x) && ++n === i); };   // i-th shown ritual → its place in the stored array
+    const put = a => LS.setItem(K, JSON.stringify(a));                       // writes the whole stored array: unreadable/extra entries are kept
+    function add(t) {
+      t = String(t || '').trim().slice(0, 60); if (!t) return toast('Pehle kuch likhein');
+      const a = list(); if (a.some(x => x.t === t)) return toast('Ye pehle se chuna hua hai');
+      if (a.length >= RS.MAX) return toast('5 kaafi hain — pehle koi hata dein');
+      const r = raw(); r.push({ t, w: '' }); put(r); render();
+    }
+    function render() {
+      const now = new Date(), a = list(), box = $('rsList'); box.innerHTML = '';
+      [...$('rsIdeas').children].forEach(b => { const on = a.some(x => x.t === b.dataset.t); b.disabled = on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      if (!a.length) { const p = document.createElement('p'); p.className = 'mute-s'; p.textContent = 'Abhi koi rasm nahi chuni.'; box.appendChild(p); return; }
+      a.forEach((it, i) => {
+        const d = RS.done(it, now), row = document.createElement('div'); row.className = 'rs-item' + (d ? ' done' : '');
+        const t = document.createElement('span'); t.className = 'rs-t'; t.textContent = it.t;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'rs-mark'; b.setAttribute('aria-pressed', d ? 'true' : 'false');
+        b.textContent = d ? '✓ Is hafte ho gaya' : 'Ho gaya';
+        b.onclick = () => { const r = raw(), j = at(r, i); if (j < 0) return; r[j].w = RS.done(r[j], new Date()) ? '' : RS.week(new Date()); put(r); render(); };
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'rs-del'; del.textContent = '✕'; del.setAttribute('aria-label', it.t + ' hatao');
+        del.onclick = () => { const r = raw(), j = at(r, i); if (j < 0) return; r.splice(j, 1); put(r); render(); };
+        row.append(t, b, del); box.appendChild(row);
+      });
+    }
+    RS.IDEAS.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dataset.t = t; b.onclick = () => add(t); $('rsIdeas').appendChild(b); });
+    $('rsAdd').onclick = () => { add($('rsIn').value); $('rsIn').value = ''; };
+    render();
+  })();
+
   // ---------- 🎮 Khel: pehle sab games ki list, tap karo to sirf wohi game ----------
   const HUB = [
     ['🎲 Board games', [['ludoCard', '🎲', 'Ludo'], ['chessCard', '♟️', 'Shatranj'], ['c4Card', '🔴', 'Char ki line'], ['slCard', '🐍', 'Saanp seerhi'], ['dbCard', '🔲', 'Dabbe band karo']]],
     ['⚡ Jaldi wale', [['gTtt', '❌', 'Tic Tac Toe'], ['gRace', '⚡', 'Kaun pehle?'], ['gRps', '✊', 'Pathar kaghaz'], ['gTod', '🎯', 'Sach ya Himmat'], ['gWheel', '🎡', 'Spin wheel'], ['gNum', '🔢', 'Number socho'], ['gCount', '⏱️', '3-2-1 Movie'], ['totCard', '🤔', 'Ye ya Woh?']]],
+    ['🎵 Sur aur taal', [['saazCard', '🎶', 'HumSaaz']]],
     ['💬 Baatein', [['gQa', '💬', 'Sawal-Jawab'], ['gKq', '❓', 'Kitna jaante ho?'], ['gNote', '✉️', 'Khufiya khat'], ['akCard', '🎤', 'Antakshari']]],
     ['🧠 Dimagh aur tasveer', [['pzCard', '🧩', 'Mil kar paheli'], ['wdCard', '🔤', 'Roz ka lafz'], ['dgCard', '🎨', 'Bana kar pehchano'], ['gDraw', '🖌️', 'Saath drawing'], ['mmCard', '🃏', 'Jode milao']]]
   ];
+  const HN_ICONS = ["watch","chat","play","us","deen","room","search","dnCard","saazCard","ludoCard","chessCard","c4Card","slCard","dbCard","gTtt","gRace","gRps","gTod","gWheel","gNum","gCount","totCard","gQa","gKq","gNote","akCard","pzCard","wdCard","dgCard","gDraw","mmCard","pad0","pad1","pad2","pad3","beat"];
   let gameOpen = null;                      // null = list of games; 'cardId' or 'mini' (a small game inside playCard)
   const gameName = k => { for (const [, L] of HUB) for (const [id, e, n] of L) if (id === k) return e + ' ' + n; return '🎮 Game'; };
   function hubRender() {
-    const box = $('gameHub'); box.innerHTML = '<span class="label">🎮 Kya khelein?</span>';
+    const box = $('gameHub'); box.innerHTML = '<span class="label">🎮 Kya khelein?</span><div class="hub-art"><svg class="v3-ill v3-wide" viewBox="0 0 300 120" aria-hidden="true"> <ellipse class="v3-rug" cx="150" cy="100" rx="120" ry="12"/> <g transform="rotate(-10 92 62)"><rect class="v3-card1 v3-ink" x="66" y="26" width="48" height="66" rx="7"/><path class="v3-heart" d="M90 62c-4-6-12-2-7 5l7 6 7-6c5-7-3-11-7-5z"/></g> <g transform="rotate(8 128 60)"><rect class="v3-card2 v3-ink" x="104" y="24" width="48" height="66" rx="7"/><path class="v3-star" d="M128 50l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/></g> <rect class="v3-die v3-ink" x="170" y="50" width="42" height="42" rx="10"/><circle class="v3-eye" cx="181" cy="61" r="3"/><circle class="v3-eye" cx="191" cy="71" r="3"/><circle class="v3-eye" cx="201" cy="81" r="3"/> <circle class="v3-pawn v3-ink" cx="238" cy="48" r="9"/><path class="v3-pawn v3-ink" d="M231 58h14l4 26h-22z"/><rect class="v3-pawn v3-ink" x="224" y="84" width="28" height="8" rx="3"/> </svg><p>Koi bhi game chunein — har game apni alag screen par khulta hai</p></div>';
     HUB.forEach(([title, L]) => {
       const h3 = document.createElement('p'); h3.className = 'hub-h'; h3.textContent = title; box.appendChild(h3);
       const g = document.createElement('div'); g.className = 'hub-grid';
-      L.forEach(([id, e, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hub-tile'; b.innerHTML = '<span>' + e + '</span><b>' + n + '</b>'; b.onclick = () => gameStart(id); g.appendChild(b); });
+      const gk = { '🎲 Board games': 'board', '⚡ Jaldi wale': 'quick', '🎵 Sur aur taal': 'music', '💬 Baatein': 'talk', '🧠 Dimagh aur tasveer': 'brain' }[title] || 'board';
+      L.forEach(([id, e, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hub-tile g-' + gk; b.innerHTML = (HN_ICONS.includes(id) ? '<span class="hub-ic"><svg class="hn" viewBox="0 0 24 24" aria-hidden="true"><use href="#hn-' + id + '"/></svg></span>' : '<span>' + e + '</span>') + '<b>' + n + '</b>'; b.onclick = () => gameStart(id); g.appendChild(b); });
       box.appendChild(g);
     });
   }
@@ -2051,7 +2895,7 @@
     $('tabs').classList.toggle('hide', !on);
     $('callBtn').classList.toggle('hide', !on);
     document.body.classList.toggle('inroom', on);
-    if (!on) { $('stageWrap').classList.add('hide'); $('reactCard').classList.add('hide'); document.querySelectorAll('.tabpane').forEach(p => p.classList.add('hide')); }
+    if (!on) { $('tabHead').classList.add('hide'); $('stageWrap').classList.add('hide'); $('reactCard').classList.add('hide'); document.querySelectorAll('.tabpane').forEach(p => p.classList.add('hide')); }
     else setTab('watch');
   }
   function setTab(t) {
@@ -2063,6 +2907,7 @@
     $('vchatCard').classList.toggle('hide', !watchChat);
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     try { grpApply(t); } catch (e) { }
+    try { tabHeadUpdate(t); } catch (e) { }
     if (t === 'chat') { unread = 0; $('chatBadge').classList.add('hide'); if (typeof markSeen === 'function') setTimeout(markSeen, 200); }
   }
   function bumpUnread() {
@@ -2242,6 +3087,7 @@
   window.onBack = () => {
     const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) { a.blur(); return true; }
     const ov = document.querySelector('.aud-ov'); if (ov) { ov.click(); ov.click(); return true; }
+    if (!$('finder').classList.contains('hide')) { finderClose(); return true; }
     if (tab === 'play' && gameOpen) { gameClose(); return true; }
     if (room && tab !== 'watch') { setTab('watch'); return true; }
     return false;
@@ -4174,11 +5020,38 @@
   $('dkDone').onclick = () => { if (memOf('dk').some(x => x.n === dkI)) return; memNew('dk', { n: dkI }); heartRain(); toast('💞 Date mukammal!'); };
   // ---------- 📚 Kahani mil kar ----------
   $('qsAdd').onclick = () => {
-    const L = memOf('qs').filter(x => x.bk === qsBook()).sort((a, b) => a.at - b.at);
+    const L = memOf('qs').filter(x => (x.bk || (Number.isFinite(x.ts) ? 'b0' : '')) === qsBook()).sort((a, b) => a.at - b.at);   // no book = default book, but only if the partner can receive it (memClean needs a finite ts)
     if (L.length && L[L.length - 1].by === me) { toast('Ab ' + partnerName + ' ki baari hai ✋'); return; }
     const tx = need('qsIn', 'Agli line likhein'); if (!tx) return; memNew('qs', { tx, bk: qsBook() }); $('qsIn').value = '';
   };
   const qsBook = () => { const b = memOf('qsb').sort((a, b2) => b2.at - a.at)[0]; return b ? b.id : 'b0'; };
+  // Kahani extras: symbols go INSIDE the line text (old app versions just show them), panel view is only a display choice on this phone
+  const QS = {
+    SYM: [['🌧️', 'Baarish'], ['☕', 'Chai'], ['🌙', 'Raat'], ['☀️', 'Dhoop'], ['🚆', 'Safar'], ['🏡', 'Ghar'], ['💌', 'Khat'], ['🌸', 'Phool'], ['⭐', 'Sitara'], ['🐈', 'Billi']],
+    view: () => LS.getItem('qsView') === 'pan' ? 'pan' : 'book',
+    add(cur, sym) { const v = (cur || '').trimEnd(); const out = v ? v + ' ' + sym : sym; return out.length > 200 ? v : out; },
+    chunk(L, n) { const out = []; for (let i = 0; i < L.length; i += n) out.push(L.slice(i, i + n)); return out; },
+    panels(box, L, mine) {
+      QS.chunk(L, 2).forEach((part, i, all) => {
+        const p = document.createElement('div'); p.className = 'qs-panel sc' + (i % 4);
+        const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 64 40'); sv.setAttribute('class', 'qs-scene'); sv.setAttribute('aria-hidden', 'true');
+        const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#hn-sc' + (i % 4)); sv.appendChild(u); p.appendChild(sv);
+        const n = document.createElement('small'); n.className = 'qs-pn'; n.textContent = 'Panel ' + (i + 1) + ' / ' + all.length; p.appendChild(n);
+        part.forEach(it => { const t = document.createElement('p'); t.className = 'qs-line' + (it.by === mine ? ' mine' : ''); t.textContent = it.tx; t.title = it.bn; p.appendChild(t); });
+        box.appendChild(p);
+      });
+    }
+  };
+  (function qsExtras() {
+    const strip = $('qsSym');
+    QS.SYM.forEach(([s, n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.setAttribute('aria-label', n + ' jodein'); b.onclick = () => { $('qsIn').value = QS.add($('qsIn').value, s); prev(); }; strip.appendChild(b); });
+    function prev() { const v = $('qsIn').value.trim(), p = $('qsPrev'); p.classList.toggle('hide', !v); p.textContent = v ? 'Aap ki line aise judegi: “' + v + '”' : ''; }
+    $('qsIn').addEventListener('input', prev); $('qsAdd').addEventListener('click', prev);
+    function setView(v) { LS.setItem('qsView', v); $('qsVBook').setAttribute('aria-pressed', v === 'book' ? 'true' : 'false'); $('qsVPan').setAttribute('aria-pressed', v === 'pan' ? 'true' : 'false'); $('qsVBook').classList.toggle('on', v === 'book'); $('qsVPan').classList.toggle('on', v === 'pan'); try { f18Render(); } catch (e) { } }
+    $('qsVBook').onclick = () => setView('book'); $('qsVPan').onclick = () => setView('pan');
+    $('qsVBook').classList.toggle('on', QS.view() === 'book'); $('qsVPan').classList.toggle('on', QS.view() === 'pan');
+    $('qsVBook').setAttribute('aria-pressed', QS.view() === 'book' ? 'true' : 'false'); $('qsVPan').setAttribute('aria-pressed', QS.view() === 'pan' ? 'true' : 'false');
+  })();
   $('qsNew').onclick = () => { const ti = (prompt('Nayi kahani ka naam?', 'Ek din…') || '').trim().slice(0, 40); if (!ti) return; memNew('qsb', { ti }); };
   function f18HumRender() {
     // pasand
@@ -4197,7 +5070,9 @@
     const bk = qsBook(), book = memOf('qsb').find(x => x.id === bk);
     L = memOf('qs').filter(x => (x.bk || 'b0') === bk).sort((a, b) => a.at - b.at); box = $('qsList');
     box.innerHTML = '<b class="qs-ti">📕 ' + esc2(book ? book.ti : 'Hamari kahani') + '</b>' + (L.length ? '' : '<div class="wl-empty">Pehli line aap likhein…</div>');
+    if (QS.view() === 'pan' && L.length) QS.panels(box, L, me); else
     L.forEach(it => { const p = document.createElement('span'); p.className = 'qs-line' + (it.by === me ? ' mine' : ''); p.textContent = it.tx + ' '; p.title = it.bn; box.appendChild(p); });
+    box.classList.toggle('qs-pan', QS.view() === 'pan' && L.length > 0);
     const last = L[L.length - 1]; $('qsIn').placeholder = last && last.by === me ? partnerName + ' ki baari…' : 'Agli line likhein…';
   }
   const MEM_ICON = { diary: '📖', letters: '💌', jar: '🫙', wish: '🎁', dates: '📅', coupon: '🎟️', dua: '🤲', slow: '🐌', song: '🎵', promise: '🤝', xd: '📓', night: '🍿', tl: '📜', goal: '🎯', clip: '⭐', fav: '💚', qs: '📚' };
